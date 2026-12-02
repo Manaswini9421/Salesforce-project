@@ -19,20 +19,21 @@ Part 0 has no Checkpoint box in the guide; it is comprehension work. These are i
 - [x] Written up at `docs/PART-00-Project-Understanding.md`
 - [x] 8-week schedule and weekly gates noted
 
-## Part 1 — Environment and app setup (Week 1, D1–2) 🟡 ALMOST DONE
+## Part 1 — Environment and app setup (Week 1, D1–2) ✅ COMPLETE
 
 Write-up: `docs/PART-01-Environment-Setup.md` · Screenshots: `docs/screenshots/part1/`
 Org: **orgfarm-b7bf90ecdb-dev-ed** (Developer Edition)
+Repo: https://github.com/Manaswini9421/Salesforce-project
 
 Checkpoint items from the guide:
 
 - [x] Org currency INR, time zone India Standard Time — English (India) / Asia/Kolkata / INR
 - [x] My Domain deployed — `orgfarm-b7bf90ecdb-dev-ed.develop.my.salesforce.com`
 - [x] Licence count noted and the user plan chosen — **4 Salesforce licences, 2 free**; rotation plan recorded
-- [ ] `sf org list` shows the org; project pushed to GitHub — **half done**
+- [x] `sf org list` shows the org; project pushed to GitHub
   - [x] `sf org list` shows alias `equipcare` as default
-  - [ ] Git identity set and first commit made (33 files staged, nothing committed)
-  - [ ] GitHub repo created and pushed
+  - [x] Git identity set; Part 0 and Part 1 committed as separate phases
+  - [x] Pushed to `Manaswini9421/Salesforce-project` on branch `main`
 - [x] Quotes enabled — plus related list on all four Opportunity layouts
 - [x] Queue and four Public Groups created — `Unassigned_Service_Cases` + 4 groups
 - [x] "EquipCare 360" app opens from the App Launcher — 9 tabs in guide order

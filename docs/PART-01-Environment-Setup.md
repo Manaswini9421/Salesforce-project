@@ -99,7 +99,16 @@ sfproject/
 └── EquipCare 360 — Complete Step-by-Step Build Guide.pdf
 ```
 
-Git was initialised on branch `main` and all 33 files staged. **No commit has been made yet** — `git config user.name` and `user.email` are unset on this machine, and the commit author becomes public once the repo is pushed, so that identity is yours to choose.
+Git was initialised on branch `main` and the work committed as **two phase commits**, following the guide's "commit after every phase" rule:
+
+| Commit | Contents |
+|---|---|
+| `Part 0: project understanding and build guide` | The build guide PDF and the Part 0 digest |
+| `Part 1: SFDX project, org setup and evidence screenshots` | SFDX scaffold, Part 1 write-up, 14 screenshots, checklist |
+
+These were rebased onto the repo's existing `Initial commit` (which held only a placeholder `README.md`) to keep a linear history, and the placeholder README was replaced with a real project README. Pushed to **https://github.com/Manaswini9421/Salesforce-project** on branch `main`.
+
+Commit identity is repo-local (`git config user.name` / `user.email` set inside this repo only, not globally), so other repositories on this machine are unaffected.
 
 The org was authorised with the CLI:
 
@@ -187,14 +196,15 @@ Evidence: `step-1.8a-new-lightning-app-details.jpg`, `step-1.8b-app-navigation-i
 | Org currency INR, time zone India Standard Time | ✅ |
 | My Domain deployed | ✅ |
 | Licence count noted and the user plan chosen | ✅ (4 total / 2 free — rotation plan above) |
-| `sf org list` shows the org; project pushed to GitHub | ⚠️ Half done — `sf org list` ✅ shows alias `equipcare` as **default**; GitHub repo not created yet |
+| `sf org list` shows the org; project pushed to GitHub | ✅ Alias `equipcare` is the **default** org; pushed to `Manaswini9421/Salesforce-project` |
 | Quotes enabled | ✅ |
 | Queue and four Public Groups created | ✅ |
 | "EquipCare 360" app opens from the App Launcher | ✅ |
 
-### Outstanding before Part 2 is safe to start
+**All seven checkpoint items pass. Part 1 is complete and Part 2 can start.**
 
-1. **Finish `sf org login web`** so `sf org list` shows alias `equipcare` as default.
-2. **Set a Git identity** (`user.name`, `user.email`) and make the first commit — nothing is committed yet.
-3. **Create the GitHub repo** and push.
-4. **Install Java JDK 17 or 21** — not urgent, but needed before Part 6.
+### Carried forward (not blocking Part 2)
+
+1. **Install Java JDK 17 or 21** — needed by the Apex language server in VS Code from **Part 6** onward. Install any OpenJDK 17/21 build and restart VS Code.
+2. **Verify the Salesforce Extension Pack** is installed in VS Code (Command Palette should offer `SFDX:` commands).
+3. **Licence rotation plan** — only 2 Salesforce licences are free, so persona users in **Part 8** must be activated and deactivated in turn rather than all existing at once.
