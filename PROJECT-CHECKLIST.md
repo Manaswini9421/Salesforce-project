@@ -1,0 +1,74 @@
+# EquipCare 360 — Master Build Checklist
+
+Tracks progress against `EquipCare 360 — Complete Step-by-Step Build Guide.pdf`.
+Tick a Part only when its **Checkpoint** in the guide passes.
+
+---
+
+## Part 0 — Read this first ✅ COMPLETE
+
+Part 0 has no Checkpoint box in the guide; it is comprehension work. These are its real deliverables:
+
+- [x] Full guide read and structure mapped (147 pages, Parts 0–12, all Steps indexed)
+- [x] The product story understood: sold → installed → warranty → AMC → breakdown → repair with parts → monitored
+- [x] The four layers understood (Data → Logic → Interface → Control & insight) and why you build bottom-up
+- [x] The six build-order rules recorded (schema before data; data before automation; Flows before Apex; logic before LWCs; security late but designed early; tests alongside Apex)
+- [x] Conventions recorded (exact API names; What/Why/Role; commit after every phase; stop at every Checkpoint)
+- [x] All **14 blueprint gaps and their fixes** written down — these change the schema in Part 2, so they must be known before any object is created
+- [x] Glossary of 22 terms captured
+- [x] Written up at `docs/PART-00-Project-Understanding.md`
+- [x] 8-week schedule and weekly gates noted
+
+## Part 1 — Environment and app setup (Week 1, D1–2) 🟡 ALMOST DONE
+
+Write-up: `docs/PART-01-Environment-Setup.md` · Screenshots: `docs/screenshots/part1/`
+Org: **orgfarm-b7bf90ecdb-dev-ed** (Developer Edition)
+
+Checkpoint items from the guide:
+
+- [x] Org currency INR, time zone India Standard Time — English (India) / Asia/Kolkata / INR
+- [x] My Domain deployed — `orgfarm-b7bf90ecdb-dev-ed.develop.my.salesforce.com`
+- [x] Licence count noted and the user plan chosen — **4 Salesforce licences, 2 free**; rotation plan recorded
+- [ ] `sf org list` shows the org; project pushed to GitHub — **half done**
+  - [x] `sf org list` shows alias `equipcare` as default
+  - [ ] Git identity set and first commit made (33 files staged, nothing committed)
+  - [ ] GitHub repo created and pushed
+- [x] Quotes enabled — plus related list on all four Opportunity layouts
+- [x] Queue and four Public Groups created — `Unassigned_Service_Cases` + 4 groups
+- [x] "EquipCare 360" app opens from the App Launcher — 9 tabs in guide order
+
+Also outstanding (not a checkpoint item, but needed by Part 6):
+
+- [ ] Install Java JDK 17 or 21 — required by the Apex language server in VS Code
+- [ ] Install the Salesforce Extension Pack in VS Code (not verified)
+
+## Part 2 — Data model (Week 1, D3–7) ⬜
+All 12 custom objects and fields exist; ERD matches the guide.
+
+## Part 3 — Validation rules, layouts, Dynamic Forms (Week 2, D1–3) ⬜
+
+## Part 4 — Sample dataset and Data Loader (Week 2, D4–7) ⬜
+Verification numbers all match (20 / 4 / 3 / 2 / 30).
+
+## Part 5 — Flows and the Approval Process (Weeks 3–4) ⬜
+Closed-Won creates a machine; Case reaches the queue; unassigned Case escalates after 4 hours; part usage reduces stock.
+
+## Part 6 — Apex (Week 5) ⬜
+Abnormal reading creates one Preventive Case; the 3rd breakdown flags the machine.
+
+## Part 7 — Lightning Web Components (Week 6) ⬜
+Every row in Step 7.10 passes.
+
+## Part 8 — Multi-tier security (Week 7, D1–5) ⬜
+Login As table passes.
+
+## Part 9 — Reports and Executive Dashboard (Week 7, D6–7) ⬜
+Dashboard numbers match the sample data.
+
+## Part 10 — Testing strategy (Week 8, D1–3) ⬜
+90% coverage.
+
+## Part 11 — Documentation, demo script, viva (Week 8, D4–5) ⬜
+Demo rehearsed twice from a clean reset, under 12 minutes.
+
+## Part 12 — Schedule, troubleshooting, final checklist ⬜
