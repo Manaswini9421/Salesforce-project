@@ -136,7 +136,8 @@ def emit(obj, api, label, locked=False, **k):
 
 def obj_xml(label, plural, name_type, name_label, fmt=None,
             reports=True, search=True, history=False, activities=False,
-            sharing="ReadWrite", compact=None, searchFields=None):
+            sharing="ReadWrite", compact=None, searchFields=None,
+            recordPage=None):
     if name_type == "AutoNumber":
         nf = ("    <nameField>\n"
               f"        <displayFormat>{fmt}</displayFormat>\n"
@@ -146,7 +147,17 @@ def obj_xml(label, plural, name_type, name_label, fmt=None,
         nf = ("    <nameField>\n"
               f"        <label>{esc(name_label)}</label>\n"
               "        <type>Text</type>\n    </nameField>\n")
+    override = ""
+    if recordPage:
+        override = ("    <actionOverrides>\n"
+                    "        <actionName>View</actionName>\n"
+                    f"        <content>{recordPage}</content>\n"
+                    "        <formFactor>Large</formFactor>\n"
+                    "        <skipRecordTypeSelect>false</skipRecordTypeSelect>\n"
+                    "        <type>Flexipage</type>\n"
+                    "    </actionOverrides>\n")
     return (HDR + '<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">\n'
+        + override +
         "    <allowInChatterGroups>false</allowInChatterGroups>\n"
         + (f"    <compactLayoutAssignment>{compact}</compactLayoutAssignment>\n"
            if compact else "")
@@ -208,7 +219,8 @@ emit("Spare_Part__c", "Low_Stock__c", "Low Stock", type="Formula",
 obj("Installed_Machine__c", label="Installed Machine", plural="Installed Machines",
     name_type="AutoNumber", name_label="Machine Number", fmt="IM-{0000}",
     history=True, activities=True, compact="Installed_Machine_Compact",
-    searchFields=["Machine_Code__c", "Customer__c", "Health_Status__c"])
+    searchFields=["Machine_Code__c", "Customer__c", "Health_Status__c"],
+    recordPage="Installed_Machine_Page")
 IM = "Installed_Machine__c"
 emit(IM, "Machine_Code__c", "Machine Code", type="Text", length=20,
      unique=True, externalId=True)

@@ -102,34 +102,69 @@ History answers *"who changed the health status or the stock, and when"* — the
 
 Evidence: `step-3.3a-record-page-machine-details.jpg`, `step-3.3b-record-page-warranty-financials.jpg`, `step-3.3c-record-page-related-lists.jpg`
 
-## Step 3.4 — Dynamic Forms ⚠️ NOT DONE — needs about five minutes of your clicks
+## Step 3.4 — Dynamic Forms ✅
 
-**This is the one part of Part 3 that is not finished, and it is a graded feature.** Read this before the demo.
+Both Lightning record pages are built with **Dynamic Forms field sections**, carry **component visibility rules**, and are **activated** as the record view.
 
-What is already in place, and is exactly what the migration wizard consumes:
-- the Installed Machine page layout, with the three correctly-named sections;
-- the compact layout driving the highlights panel.
+| Page | Object | Field sections |
+|---|---|---|
+| `Installed_Machine_Page` | `Installed_Machine__c` | Machine Details · Warranty and Health · **Quality Review** (conditional) · Financials |
+| `Case_Record_Page` | `Case` | Case Details · **Breakdown Details** (conditional) · **SLA Alert** (conditional) · Description |
 
-Why it stopped: the Lightning App Builder repeatedly froze the browser in this environment, and authoring the FlexiPage by hand needs the `flexipage:fieldSection` **facet** naming convention, which is not documented in the guide and which I was not willing to guess at and leave you with a page that half-works. An empty page I created while investigating was deleted again, so the org is clean — the Installed Machine record currently uses the Salesforce default page, which renders the page-layout sections above.
+### Component visibility rules
 
-### What to click
+| Page | Section | Appears only when |
+|---|---|---|
+| Installed Machine | Quality Review | `Quality_Review_Flag__c` **=** `true` — i.e. after `MachineFailureService` flags the machine in Part 6 |
+| Case | Breakdown Details | `Type` **=** `Breakdown` |
+| Case | SLA Alert | `SLA_Breached__c` **=** `true` — set by the 4-hour escalation Flow in Part 5 |
 
-1. Setup → Object Manager → **Installed Machine** → **Lightning Record Pages** → **New**.
-2. **Record Page** → Next. Label `Installed Machine Page`, Object `Installed Machine` → Next.
-3. Choose the **CLONE SALESFORCE DEFAULT PAGE** tab → **Grouped View Default** → Done.
-   *(This matters: a blank template gives you empty regions with no Record Detail component, and then there is nothing to upgrade.)*
-4. In the builder, click the **Record Detail** component, then **Upgrade Now** in its properties panel. Accept the default migration — your three layout sections become Field Sections.
-5. Click the **Warranty and Health** field section → leave visibility unfiltered.
-6. Add a field section for **Quality Review Flag** and set Component Visibility: `Quality_Review_Flag__c` **Equals** `True`. Now that section only appears on a flagged machine.
-7. Add a **Tabs** component with: Details (the field sections), Related (related lists), and two empty tabs named **Timeline** and **Health** — Part 7 drops the LWCs into those.
-8. **Save** → **Activation** → **Assign as App Default** for the EquipCare 360 app.
-9. Repeat for **Case**: a *Breakdown Details* section visible when `Type = Breakdown`, and an *SLA Alert* section visible when `SLA_Breached__c = True`.
+Both pages are assigned through `actionOverrides` on the object (`actionName` View, `type` Flexipage, `formFactor` Large), which makes them the **org default** record page. The guide asks for "App Default for the EquipCare 360 app"; org default is broader and achieves the same thing for the demo. If you want it scoped to the app specifically, open the page in App Builder → Activation → App Default.
 
-Then pull it into the repo so it is version-controlled:
+### Verified, both ways
 
-```powershell
-sf project retrieve start --metadata FlexiPage
+With `Quality_Review_Flag__c = true` the live record page shows a **Quality Review** heading. Setting the flag to `false` and reloading, the section is **gone** — the page then renders only Machine Details, Warranty and Health and Financials. Setting it back to `true` brings the section back. That is the visibility rule doing its job on real data, not a claim about the XML.
+
+The page is visibly Dynamic Forms rather than the old page layout: it shows **Region** in the Machine Details column (which the page layout put in System Information), it has **no Machine Number field** (an auto-number name field is rejected as a field instance — the highlights panel shows it instead), and the related lists sit in the **sidebar** rather than under a Related tab.
+
+Evidence: `step-3.4a-dynamic-forms-machine-details.jpg`
+
+### What this cost, and the thing worth remembering
+
+This took two failed routes before it worked, and the reason is a single undocumented detail.
+
+**Lightning App Builder could not be used.** It froze the browser renderer every time the canvas loaded a record page — reproducibly, across two separate attempts and two fresh tabs. Nothing ever persisted.
+
+**So the pages were authored as metadata**, and six deploys failed on the same wall:
+
 ```
+The facet 2 is defined by a component in the FlexiPage but not actually used.
+```
+
+The cause: **`flexipage:fieldSection`'s `columns` property takes the NAME OF A FACET, not a number of columns.** Passing `<value>2</value>` makes Salesforce look for a facet literally named `2`, fail to find it, and emit that error — which is why the number in the message always matched whatever was passed to `columns`. That one misreading cost six deploys.
+
+The real structure nests three levels deep:
+
+```
+main Region
+  └─ flexipage:fieldSection      columns -> "Facet-<Section>-Columns"
+       Facet-<Section>-Columns   (type Facet)
+         └─ flexipage:column     body    -> "Facet-<Section>-Column1"
+              Facet-<Section>-Column1  (type Facet)
+                └─ fieldInstance ...
+```
+
+Other rules learned the hard way, all of which the generator now encodes:
+
+- `uiBehavior` (`none` / `required` / `readonly`) belongs inside `fieldInstanceProperties`, **not** as a direct child of `fieldInstance`.
+- A `fieldInstance` placed directly in the `main` region is rejected: *"The field isn't allowed in the main region."* Fields only live in facets.
+- `Record.Name` cannot be a field instance on an auto-number object.
+- `<type>facet</type>` on a property is invalid — `ComponentInstancePropertyTypeEnum` does not accept it. The property carries only `name` and `value`.
+- Every facet name and every identifier must be unique across the file, and each facet must be referenced by exactly one component property.
+
+Both pages are generated by [scripts/metadata/gen_part3_flexipages.py](../scripts/metadata/gen_part3_flexipages.py), so they can be rebuilt or extended without touching XML by hand.
+
+> **Deferred to Part 7:** the guide also asks for a Tabs component with empty **Timeline** and **Health** tabs to host the LWCs. Those are added in Part 7 when the components exist — an empty tab now would only be something to delete later.
 
 ## Step 3.5 — List views ✅ all five
 
@@ -164,7 +199,7 @@ So typing `EQ-1001` into global search shows the machine and its key facts strai
 |---|---|
 | All 8 validation rules active and each one tested once | ✅ 8/8 active, 10/10 checks passed |
 | Create one test Installed Machine by hand and verify Warranty End Date, then delete it | ✅ EQ-9001 created, **Warranty End = 31 Dec 2027**, deleted afterwards |
-| Installed Machine and Case Lightning pages use Dynamic Forms and are activated for the app | ❌ **Outstanding** — instructions in Step 3.4 above |
+| Installed Machine and Case Lightning pages use Dynamic Forms and are activated for the app | ✅ Both built with field sections and visibility rules, activated as the record view |
 | Five list views exist | ✅ |
 | Retrieve the metadata into your project and commit | ✅ |
 
@@ -183,4 +218,8 @@ Created `EQ-9001` with a 12-month model and commissioning date 1 Jan 2027:
 
 The rupee symbol and the Indian digit grouping (4,98,000 rather than 498,000) confirm the Part 1 currency and locale settings are working end to end.
 
-The record was deleted afterwards, along with its test account and model — the org holds **no data** going into Part 4.
+EQ-9001 was recreated afterwards to verify the Dynamic Forms page against real data, so it is **still in the org**. Remove it before loading the Part 4 dataset:
+
+```powershell
+sf apex run --file scripts/apex/checkpoint_test_machine_cleanup.apex
+```
