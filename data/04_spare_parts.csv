@@ -1,0 +1,21 @@
+Part_Code__c,Name,Available_Quantity__c,Reorder_Level__c,Unit_Cost__c
+SP-001,Air Filter Element,48,12,1250
+SP-002,Compressor Oil 20L,36,10,3400
+SP-003,Drive Belt V-Type,60,15,850
+SP-004,Pressure Switch,25,8,2750
+SP-005,Spindle Bearing,18,6,7800
+SP-006,CNC Tool Holder,22,8,5400
+SP-007,Coolant Pump,14,5,6200
+SP-008,Hydraulic Seal Kit,40,12,2100
+SP-009,Hydraulic Hose 2m,33,10,1650
+SP-010,Pressure Relief Valve,19,6,4300
+SP-011,Impeller Assembly,16,5,8900
+SP-012,Mechanical Seal,28,9,3150
+SP-013,Motor Coupling,31,10,2450
+SP-014,Vibration Sensor,3,10,9600
+SP-015,Temperature Probe,26,8,4750
+SP-016,Control Board,11,4,18500
+SP-017,Vacuum Pump Oil 5L,44,12,2900
+SP-018,Heating Element,17,6,6800
+SP-019,Vacuum Gasket,2,8,1950
+SP-020,Door Interlock Switch,29,9,3600

@@ -1,0 +1,11 @@
+Installed_Machine__r.Machine_Code__c,Frequency__c,Next_Service_Date__c,Active__c
+EQ-1001,Quarterly,2026-12-20,true
+EQ-1002,Half-Yearly,2027-01-16,true
+EQ-1003,Quarterly,2026-11-26,true
+EQ-1004,Monthly,2026-12-11,true
+EQ-1005,Quarterly,2026-12-29,true
+EQ-1006,Half-Yearly,2027-02-03,true
+EQ-1007,Monthly,2026-11-29,true
+EQ-1008,Yearly,2027-04-21,true
+EQ-1009,Quarterly,2027-01-06,true
+EQ-1010,Half-Yearly,2027-02-12,true

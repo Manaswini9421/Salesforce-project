@@ -1,0 +1,11 @@
+Account_Code__c,Name,Region__c,Industry,BillingCity,BillingState,BillingCountry
+ACC-001,Sunrise Manufacturing,Gujarat,Manufacturing,Ahmedabad,Gujarat,India
+ACC-002,Shakti Textiles,Gujarat,Apparel,Surat,Gujarat,India
+ACC-003,Deccan Auto Components,Maharashtra,Machinery,Pune,Maharashtra,India
+ACC-004,Konkan Chemicals,Maharashtra,Chemicals,Mumbai,Maharashtra,India
+ACC-005,Marudhar Steel Works,Rajasthan,Manufacturing,Jodhpur,Rajasthan,India
+ACC-006,Aravalli Cement,Rajasthan,Construction,Udaipur,Rajasthan,India
+ACC-007,Narmada Polymers,Gujarat,Chemicals,Vadodara,Gujarat,India
+ACC-008,Godavari Pharma,Maharashtra,Biotechnology,Nashik,Maharashtra,India
+ACC-009,Thar Industrial Gases,Rajasthan,Energy,Jaipur,Rajasthan,India
+ACC-010,Saurashtra Foods,Gujarat,Food & Beverage,Rajkot,Gujarat,India

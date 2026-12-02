@@ -72,10 +72,22 @@ Write-up: `docs/PART-03-Configuration.md` · Screenshots: `docs/screenshots/part
 - [x] Search layouts for Installed Machine and Spare Part
 - [x] Test machine created, Warranty End Date verified as 31 Dec 2027, then deleted
 - [x] **Dynamic Forms pages for Installed Machine and Case**, with component visibility rules, activated as the record view
-- [ ] Remove the EQ-9001 checkpoint record before Part 4 (`scripts/apex/checkpoint_test_machine_cleanup.apex`)
+- [x] Remove the EQ-9001 checkpoint record before Part 4 (`scripts/apex/checkpoint_test_machine_cleanup.apex`)
 - [ ] *Part 7:* add the Timeline and Health tabs to the Installed Machine page when the LWCs exist
 
-## Part 4 — Sample dataset and Data Loader (Week 2, D4–7) ⬜
+## Part 4 — Sample dataset and bulk load (Week 2, D4–7) 🟡 ALMOST DONE
+
+Write-up: `docs/PART-04-Sample-Data.md` · Data: `data/` · Generator: `scripts/data/make_equipcare_data.py`
+
+- [x] Ten CSV files generated from the guide's spec, with dates relative to a reference day
+- [x] 9 of 10 files loaded in order — **130 records, 0 failures**
+- [x] All relationships resolved by External ID, no Salesforce Ids in the dataset
+- [x] Upsert proof: 11 rows in, account count 10 → 11, existing row updated not duplicated
+- [x] All six Step 4.8 verification queries match
+- [x] Two genuine load failures captured in `data/load-results/` as troubleshooting evidence
+- [x] CSV folder committed to Git
+- [ ] **Step 4.3** — enable Set Audit Fields, then reload Cases with their back-dated `CreatedDate`
+- [ ] **Step 4.4** — create the five engineer Users, paste Ids into the skills template and load it
 Verification numbers all match (20 / 4 / 3 / 2 / 30).
 
 ## Part 5 — Flows and the Approval Process (Weeks 3–4) ⬜

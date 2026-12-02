@@ -31,8 +31,8 @@ Built for the fictional **ABC Industrial Machines** (Ahmedabad, trading in INR).
 | 1 | Environment and app setup | ✅ Complete |
 | 2 | Data model — 12 custom objects, relationships, ERD | ✅ Complete |
 | 3 | Validation rules, layouts, Dynamic Forms | ✅ Complete |
-| 4 | Sample dataset and Data Loader | ⬜ Next |
-| 5 | Flows and the Approval Process | ⬜ |
+| 4 | Sample dataset and Data Loader | 🟡 Users and back-dated Cases outstanding |
+| 5 | Flows and the Approval Process | ⬜ Next |
 | 6 | Apex — triggers, services, batch jobs | ⬜ |
 | 7 | Lightning Web Components | ⬜ |
 | 8 | Multi-tier security model | ⬜ |

@@ -1,0 +1,11 @@
+"sf__Id","sf__Error",Account_Code__c,Name,Region__c,Industry,BillingCity,BillingState
+"","FIELD_INTEGRITY_EXCEPTION:A country/territory must be specified before specifying a state value for field: Billing State/Province:BillingState --","ACC-001","Sunrise Manufacturing","Gujarat","Manufacturing","Ahmedabad","Gujarat"
+"","FIELD_INTEGRITY_EXCEPTION:A country/territory must be specified before specifying a state value for field: Billing State/Province:BillingState --","ACC-002","Shakti Textiles","Gujarat","Apparel","Surat","Gujarat"
+"","FIELD_INTEGRITY_EXCEPTION:A country/territory must be specified before specifying a state value for field: Billing State/Province:BillingState --","ACC-003","Deccan Auto Components","Maharashtra","Machinery","Pune","Maharashtra"
+"","FIELD_INTEGRITY_EXCEPTION:A country/territory must be specified before specifying a state value for field: Billing State/Province:BillingState --","ACC-004","Konkan Chemicals","Maharashtra","Chemicals","Mumbai","Maharashtra"
+"","FIELD_INTEGRITY_EXCEPTION:A country/territory must be specified before specifying a state value for field: Billing State/Province:BillingState --","ACC-005","Marudhar Steel Works","Rajasthan","Manufacturing","Jodhpur","Rajasthan"
+"","FIELD_INTEGRITY_EXCEPTION:A country/territory must be specified before specifying a state value for field: Billing State/Province:BillingState --","ACC-006","Aravalli Cement","Rajasthan","Construction","Udaipur","Rajasthan"
+"","FIELD_INTEGRITY_EXCEPTION:A country/territory must be specified before specifying a state value for field: Billing State/Province:BillingState --","ACC-007","Narmada Polymers","Gujarat","Chemicals","Vadodara","Gujarat"
+"","FIELD_INTEGRITY_EXCEPTION:A country/territory must be specified before specifying a state value for field: Billing State/Province:BillingState --","ACC-008","Godavari Pharma","Maharashtra","Biotechnology","Nashik","Maharashtra"
+"","FIELD_INTEGRITY_EXCEPTION:A country/territory must be specified before specifying a state value for field: Billing State/Province:BillingState --","ACC-009","Thar Industrial Gases","Rajasthan","Energy","Jaipur","Rajasthan"
+"","FIELD_INTEGRITY_EXCEPTION:A country/territory must be specified before specifying a state value for field: Billing State/Province:BillingState --","ACC-010","Saurashtra Foods","Gujarat","Food & Beverage","Rajkot","Gujarat"

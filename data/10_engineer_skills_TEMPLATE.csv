@@ -1,0 +1,16 @@
+EngineerName,UserId__PASTE_HERE,Machine_Type__c,Skill_Level__c,Years_Experience__c,Base_Region__c,Is_Available__c
+Rakesh Patel,,Air Compressor,5,9.5,Gujarat,true
+Rakesh Patel,,Industrial Pump,4,9.5,Gujarat,true
+Rakesh Patel,,Vacuum Dryer,3,9.5,Gujarat,true
+Neha Joshi,,CNC Machine,5,7.0,Maharashtra,true
+Neha Joshi,,Hydraulic Press,4,7.0,Maharashtra,true
+Neha Joshi,,Air Compressor,3,7.0,Maharashtra,true
+Vikram Singh,,Hydraulic Press,5,11.0,Rajasthan,true
+Vikram Singh,,CNC Machine,3,11.0,Rajasthan,true
+Vikram Singh,,Industrial Pump,4,11.0,Rajasthan,true
+Pooja Mehta,,Vacuum Dryer,5,5.5,Gujarat,true
+Pooja Mehta,,Air Compressor,4,5.5,Gujarat,false
+Pooja Mehta,,CNC Machine,2,5.5,Gujarat,true
+Sanjay Kulkarni,,Industrial Pump,5,13.0,Maharashtra,true
+Sanjay Kulkarni,,Vacuum Dryer,4,13.0,Maharashtra,true
+Sanjay Kulkarni,,Hydraulic Press,3,13.0,Maharashtra,true

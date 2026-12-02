@@ -1,0 +1,16 @@
+Account.Account_Code__c,FirstName,LastName,Title,Email,Phone
+ACC-001,Rohit,Desai,Plant Head,rohit.desai@sunrisemfg.example.in,+91 79 2550 1001
+ACC-001,Meera,Shah,Maintenance Manager,meera.shah@sunrisemfg.example.in,+91 79 2550 1002
+ACC-002,Alpesh,Trivedi,Operations Lead,alpesh.trivedi@shaktitex.example.in,+91 261 244 2001
+ACC-002,Kavita,Rana,Procurement Officer,kavita.rana@shaktitex.example.in,+91 261 244 2002
+ACC-003,Sameer,Kulkarni,Works Manager,sameer.kulkarni@deccanauto.example.in,+91 20 2612 3001
+ACC-003,Anita,Deshpande,Quality Head,anita.deshpande@deccanauto.example.in,+91 20 2612 3002
+ACC-004,Faisal,Shaikh,Site Engineer,faisal.shaikh@konkanchem.example.in,+91 22 2834 4001
+ACC-005,Devendra,Rathore,Plant Head,devendra.rathore@marudharsteel.example.in,+91 291 251 5001
+ACC-005,Sunita,Chouhan,Shift Supervisor,sunita.chouhan@marudharsteel.example.in,+91 291 251 5002
+ACC-006,Mahesh,Jain,Maintenance Manager,mahesh.jain@aravallicement.example.in,+91 294 241 6001
+ACC-007,Priya,Nair,Production Manager,priya.nair@narmadapoly.example.in,+91 265 235 7001
+ACC-008,Girish,Pawar,Facilities Head,girish.pawar@godavaripharma.example.in,+91 253 227 8001
+ACC-008,Rekha,Bhosale,Compliance Officer,rekha.bhosale@godavaripharma.example.in,+91 253 227 8002
+ACC-009,Arjun,Shekhawat,Plant Engineer,arjun.shekhawat@tharigases.example.in,+91 141 220 9001
+ACC-010,Nisha,Vora,Operations Head,nisha.vora@saurashtrafoods.example.in,+91 281 246 1001
