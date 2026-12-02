@@ -278,7 +278,7 @@ emit(MP, "Overdue__c", "Overdue", type="Checkbox")
 # ================================================================ MACHINE READING
 obj("Machine_Reading__c", label="Machine Reading", plural="Machine Readings",
     name_type="AutoNumber", name_label="Reading Number", fmt="RD-{00000}",
-    search=False, sharing="ControlledByParent")
+    sharing="ControlledByParent")
 MR = "Machine_Reading__c"
 emit(MR, "Installed_Machine__c", "Installed Machine", type="MasterDetail", refTo=IM,
      relName="Machine_Readings", relLabel="Machine Readings")
@@ -290,7 +290,7 @@ emit(MR, "Reading_Timestamp__c", "Reading Timestamp", type="DateTime", default="
 # ================================================================ MACHINE HEALTH
 obj("Machine_Health__c", label="Machine Health", plural="Machine Health Records",
     name_type="AutoNumber", name_label="Health Number", fmt="MH-{0000}",
-    search=False, history=True)
+    history=True)
 MH = "Machine_Health__c"
 emit(MH, "Installed_Machine__c", "Installed Machine", type="Lookup", refTo=IM,
      relName="Machine_Health_Records", relLabel="Machine Health Records")
@@ -303,7 +303,7 @@ emit(MH, "Reason__c", "Reason", type="Text", length=255)
 
 # ================================================================ ENGINEER SKILL
 obj("Engineer_Skill__c", label="Engineer Skill", plural="Engineer Skills",
-    name_type="AutoNumber", name_label="Skill Number", fmt="ES-{0000}", search=False)
+    name_type="AutoNumber", name_label="Skill Number", fmt="ES-{0000}")
 ES = "Engineer_Skill__c"
 emit(ES, "Engineer__c", "Engineer", type="Lookup", refTo="User",
      relName="Engineer_Skills", relLabel="Engineer Skills")
@@ -316,7 +316,7 @@ emit(ES, "Is_Available__c", "Is Available", type="Checkbox", default=True)
 # ================================================================ ENGINEER ALLOCATION
 obj("Engineer_Allocation__c", label="Engineer Allocation",
     plural="Engineer Allocations", name_type="AutoNumber",
-    name_label="Allocation Number", fmt="EA-{0000}", search=False, history=True)
+    name_label="Allocation Number", fmt="EA-{0000}", history=True)
 EA = "Engineer_Allocation__c"
 emit(EA, "Case__c", "Case", type="Lookup", refTo="Case",
      relName="Engineer_Allocations", relLabel="Engineer Allocations")
@@ -353,7 +353,7 @@ emit(SV, "First_Time_Fix__c", "First Time Fix", type="Checkbox")
 # ================================================================ SERVICE PART USAGE
 obj("Service_Part_Usage__c", label="Service Part Usage",
     plural="Service Part Usages", name_type="AutoNumber",
-    name_label="Usage Number", fmt="SPU-{00000}", search=False,
+    name_label="Usage Number", fmt="SPU-{00000}",
     sharing="ControlledByParent")
 SPU = "Service_Part_Usage__c"
 emit(SPU, "Service_Visit__c", "Service Visit", type="MasterDetail", refTo=SV,
@@ -371,7 +371,7 @@ emit(SPU, "Total_Cost__c", "Total Cost", type="Formula", returns="Currency",
 # ================================================================ INVENTORY TRANSACTION
 obj("Inventory_Transaction__c", label="Inventory Transaction",
     plural="Inventory Transactions", name_type="AutoNumber",
-    name_label="Transaction Number", fmt="IT-{00000}", search=False,
+    name_label="Transaction Number", fmt="IT-{00000}",
     sharing="ControlledByParent")
 IT = "Inventory_Transaction__c"
 emit(IT, "Spare_Part__c", "Spare Part", type="MasterDetail", refTo="Spare_Part__c",

@@ -58,7 +58,7 @@ Built as metadata source and deployed with `sf project deploy start`.
 - [x] `Machine_Threshold__mdt` with 7 fields and **5 records**, verified by SOQL
 - [x] 12 custom tabs added to the EquipCare 360 app (21 tabs total)
 - [x] ERD produced from the deployed metadata + Schema Builder capture
-- [ ] *Optional:* turn on Allow Search for the six child objects where it was deliberately left off
+- [x] Allow Search on **all 12** objects — verified `searchable = true` for every one
 
 ## Part 3 — Validation rules, layouts, Dynamic Forms (Week 2, D1–3) ⬜
 

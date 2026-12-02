@@ -59,13 +59,13 @@ Evidence: `step-2.2-global-value-sets.jpg`
 | 3 | **Installed Machine** | `Installed_Machine__c` | Auto `IM-{0000}` | **18** | ✅ | ✅ | ✅ | ✅ |
 | 4 | AMC Contract | `AMC_Contract__c` | Auto `AMC-{0000}` | 9 | ✅ | ✅ | ✅ | ✅ |
 | 5 | Maintenance Plan | `Maintenance_Plan__c` | Auto `MP-{0000}` | 5 | ✅ | ✅ | — | — |
-| 6 | Machine Reading | `Machine_Reading__c` | Auto `RD-{00000}` | 5 | ✅ | — | — | — |
-| 7 | Machine Health | `Machine_Health__c` | Auto `MH-{0000}` | 5 | ✅ | — | ✅ | — |
-| 8 | Engineer Skill | `Engineer_Skill__c` | Auto `ES-{0000}` | 6 | ✅ | — | — | — |
-| 9 | Engineer Allocation | `Engineer_Allocation__c` | Auto `EA-{0000}` | 9 | ✅ | — | ✅ | — |
+| 6 | Machine Reading | `Machine_Reading__c` | Auto `RD-{00000}` | 5 | ✅ | ✅ | — | — |
+| 7 | Machine Health | `Machine_Health__c` | Auto `MH-{0000}` | 5 | ✅ | ✅ | ✅ | — |
+| 8 | Engineer Skill | `Engineer_Skill__c` | Auto `ES-{0000}` | 6 | ✅ | ✅ | — | — |
+| 9 | Engineer Allocation | `Engineer_Allocation__c` | Auto `EA-{0000}` | 9 | ✅ | ✅ | ✅ | — |
 | 10 | Service Visit | `Service_Visit__c` | Auto `SV-{00000}` | 9 | ✅ | ✅ | ✅ | ✅ |
-| 11 | Service Part Usage (junction) | `Service_Part_Usage__c` | Auto `SPU-{00000}` | 5 | ✅ | — | — | — |
-| 12 | Inventory Transaction | `Inventory_Transaction__c` | Auto `IT-{00000}` | 5 | ✅ | — | — | — |
+| 11 | Service Part Usage (junction) | `Service_Part_Usage__c` | Auto `SPU-{00000}` | 5 | ✅ | ✅ | — | — |
+| 12 | Inventory Transaction | `Inventory_Transaction__c` | Auto `IT-{00000}` | 5 | ✅ | ✅ | — | — |
 
 **86 custom fields on the 12 custom objects**, plus 10 on standard objects = **96 custom fields** in total.
 
@@ -164,16 +164,36 @@ Evidence: `step-2.15a-app-tabs-all-12-objects.jpg`
 
 | Guide checkpoint item | Status |
 |---|---|
-| 12 custom objects exist with Allow Reports and Allow Search ticked | ⚠️ 12 objects ✅, Allow Reports ✅ on all 12. **Allow Search is on for 6**, deliberately off for the six pure child/detail objects (readings, health, skills, allocations, part usages, transactions) |
+| 12 custom objects exist with Allow Reports and Allow Search ticked | ✅ All 12 have both |
 | Every Lookup / Master-Detail matches Step 2.1; junction has Visit as first master | ✅ Verified — `Service_Visit__c` has `relationshipOrder 0`, `Spare_Part__c` has `1` |
 | Case, Opportunity, Quote and Account have the added fields | ✅ 10 fields plus 6 picklist values |
 | Five 🔒 financial fields visible only to System Administrator | ✅ via deployed `Admin.profile` field permissions |
 | `Machine_Threshold__mdt` has five records | ✅ verified by SOQL |
 | Retrieve metadata and `git commit` | ✅ source authored in the repo and deployed from it |
 
-### The one deviation, and your call
+### Allow Search — verification
 
-The guide says to tick **Allow Search** on every object. It is on for the six objects a user would search by name (Installed Machine, Machine Model, Spare Part, AMC Contract, Service Visit, Maintenance Plan) and off for the six that are pure child data with auto-number names — searching for "RD-00042" is not something anyone does. If you would rather match the guide literally, say so and it is a one-line change per object plus a redeploy.
+Allow Search was initially left off for the six pure child objects with auto-number names, on the reasoning that nobody searches for "RD-00042". That was changed to **match the guide literally**: `enableSearch` is now `true` on all twelve objects.
+
+Verified against the org, not just the source:
+
+```
+Object                   Searchable  Queryable
+Installed_Machine__c          True       True
+Machine_Model__c              True       True
+Spare_Part__c                 True       True
+AMC_Contract__c               True       True
+Maintenance_Plan__c           True       True
+Machine_Reading__c            True       True
+Machine_Health__c             True       True
+Engineer_Skill__c             True       True
+Engineer_Allocation__c        True       True
+Service_Visit__c              True       True
+Service_Part_Usage__c         True       True
+Inventory_Transaction__c      True       True
+```
+
+> 📌 **Note for the viva.** The guide tells you to tick **Allow Search** in the object wizard. On a custom object that already exists, that checkbox is **no longer on the Object Manager edit page** — the Optional Features section there now offers only Allow Reports, Allow Activities, Track Field History, Allow in Chatter Groups and Enable Licensing. Allow Search is still a real object setting (`enableSearch` in metadata); Salesforce has simply stopped exposing it in that screen after creation. Setting it through metadata, as here, is the supported route.
 
 ### Carried into Part 3
 
