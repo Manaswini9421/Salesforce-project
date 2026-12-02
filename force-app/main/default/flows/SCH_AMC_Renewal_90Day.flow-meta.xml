@@ -1,6 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>62.0</apiVersion>
+    <actionCalls>
+        <name>Calculate_Price</name>
+        <label>Calculate AMC Price</label>
+        <locationX>176</locationX>
+        <locationY>314</locationY>
+        <actionName>AMCPricingService</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Create_Renewal_Opp</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Handle_Fault</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>machineId</name>
+            <value>
+                <elementReference>Get_Machine.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>AMCPricingService</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
     <decisions>
         <name>In_Window</name>
         <label>In Window</label>
@@ -57,7 +80,7 @@ The window test lives in a Decision rather than the Start filter because Start f
         <name>Create_Draft_Quote</name>
         <label>Create Draft Quote</label>
         <locationX>176</locationX>
-        <locationY>614</locationY>
+        <locationY>674</locationY>
         <connector>
             <targetReference>Mark_AMC_Handled</targetReference>
         </connector>
@@ -89,6 +112,12 @@ The window test lives in a Decision rather than the Start filter because Start f
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Proposed_Amount__c</field>
+            <value>
+                <elementReference>Calculate_Price.annualFee</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Status</field>
             <value>
                 <stringValue>Draft</stringValue>
@@ -101,7 +130,7 @@ The window test lives in a Decision rather than the Start filter because Start f
         <name>Create_Renewal_Opp</name>
         <label>Create Renewal Opp</label>
         <locationX>176</locationX>
-        <locationY>494</locationY>
+        <locationY>554</locationY>
         <connector>
             <targetReference>Create_Draft_Quote</targetReference>
         </connector>
@@ -112,6 +141,12 @@ The window test lives in a Decision rather than the Start filter because Start f
             <field>AccountId</field>
             <value>
                 <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Amount</field>
+            <value>
+                <elementReference>Calculate_Price.annualFee</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -172,7 +207,7 @@ The window test lives in a Decision rather than the Start filter because Start f
         <locationY>374</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Create_Renewal_Opp</targetReference>
+            <targetReference>Calculate_Price</targetReference>
         </connector>
         <faultConnector>
             <targetReference>Handle_Fault</targetReference>
@@ -221,6 +256,12 @@ The window test lives in a Decision rather than the Start filter because Start f
         <faultConnector>
             <targetReference>Handle_Fault</targetReference>
         </faultConnector>
+        <inputAssignments>
+            <field>Renewal_Priority_Score__c</field>
+            <value>
+                <elementReference>Calculate_Price.priorityScore</elementReference>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>Renewal_Opp_Created__c</field>
             <value>

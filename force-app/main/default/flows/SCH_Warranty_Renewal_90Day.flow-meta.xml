@@ -1,6 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>62.0</apiVersion>
+    <actionCalls>
+        <name>Calculate_Price</name>
+        <label>Calculate AMC Price</label>
+        <locationX>176</locationX>
+        <locationY>314</locationY>
+        <actionName>AMCPricingService</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Create_Renewal_Opp</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Handle_Fault</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>machineId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>AMCPricingService</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
     <decisions>
         <name>In_Window</name>
         <label>In Window</label>
@@ -55,7 +78,7 @@ Warranty_End_Date__c is a formula field, so the window test has to live in a Dec
         <name>Create_Draft_Quote</name>
         <label>Create Draft Quote</label>
         <locationX>176</locationX>
-        <locationY>494</locationY>
+        <locationY>554</locationY>
         <connector>
             <targetReference>Mark_Machine_Handled</targetReference>
         </connector>
@@ -81,6 +104,12 @@ Warranty_End_Date__c is a formula field, so the window test has to live in a Dec
             </value>
         </inputAssignments>
         <inputAssignments>
+            <field>Proposed_Amount__c</field>
+            <value>
+                <elementReference>Calculate_Price.annualFee</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Status</field>
             <value>
                 <stringValue>Draft</stringValue>
@@ -93,7 +122,7 @@ Warranty_End_Date__c is a formula field, so the window test has to live in a Dec
         <name>Create_Renewal_Opp</name>
         <label>Create Renewal Opp</label>
         <locationX>176</locationX>
-        <locationY>374</locationY>
+        <locationY>434</locationY>
         <connector>
             <targetReference>Create_Draft_Quote</targetReference>
         </connector>
@@ -104,6 +133,12 @@ Warranty_End_Date__c is a formula field, so the window test has to live in a Dec
             <field>AccountId</field>
             <value>
                 <elementReference>Get_Account.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Amount</field>
+            <value>
+                <elementReference>Calculate_Price.annualFee</elementReference>
             </value>
         </inputAssignments>
         <inputAssignments>
@@ -158,7 +193,7 @@ Warranty_End_Date__c is a formula field, so the window test has to live in a Dec
         <locationY>254</locationY>
         <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
         <connector>
-            <targetReference>Create_Renewal_Opp</targetReference>
+            <targetReference>Calculate_Price</targetReference>
         </connector>
         <faultConnector>
             <targetReference>Handle_Fault</targetReference>

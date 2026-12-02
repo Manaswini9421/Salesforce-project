@@ -98,7 +98,7 @@ write("02_contacts.csv",
 # --------------------------------------------------------- 3 machine models
 # (code, name, type, base price, warranty months)
 MODELS = [
-    ("MM-AC500", "ABC AirMax 500", "Air Compressor", 950000, 12),
+    ("MM-AC500", "ABC AirMax 500", "Air Compressor", 1000000, 12),
     ("MM-CNC200", "ABC PrecisionCNC 200", "CNC Machine", 2280000, 24),
     ("MM-HP750", "ABC HydroPress 750", "Hydraulic Press", 1650000, 18),
     ("MM-IP300", "ABC FlowPump 300", "Industrial Pump", 420000, 12),

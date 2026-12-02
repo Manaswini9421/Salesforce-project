@@ -89,7 +89,7 @@ Write-up: `docs/PART-04-Sample-Data.md` · Data: `data/` · Generator: `scripts/
 - [x] Two genuine load failures captured in `data/load-results/` as troubleshooting evidence
 - [x] CSV folder committed to Git
 - [ ] **Step 4.3** — enable Set Audit Fields, then reload Cases with their back-dated `CreatedDate`
-- [ ] *Part 6 reminder:* do **not** filter on `Engineer__r.IsActive` in `EngineerAssignmentService` — four of the five engineers are inactive
+- [x] *Part 6 reminder:* do **not** filter on `Engineer__r.IsActive` in `EngineerAssignmentService` — four of the five engineers are inactive (honoured, and recorded as a comment in the class)
 Verification numbers all match (20 / 4 / 3 / 2 / 30).
 
 ## Part 5 — Flows and the Approval Process (Weeks 3–4) ✅ COMPLETE
@@ -104,11 +104,29 @@ Write-up: `docs/PART-05-Automation.md` · Flows: `force-app/main/default/flows/`
 - [x] Flow 4 — price frozen, Out movement, stock reduced, restock Task raised
 - [x] Approval Process — 10% entry criteria, manager approver, lock on submit
 - [x] All 10 Flows verified Active by query
-- [ ] *Part 6:* add the Calculate AMC Price action to both renewal Flows
+- [x] *Part 6:* add the Calculate AMC Price action to both renewal Flows
 - [ ] *Part 8:* set the Sales Executive's Manager, and add members to the manager groups
 Closed-Won creates a machine; Case reaches the queue; unassigned Case escalates after 4 hours; part usage reduces stock.
 
-## Part 6 — Apex (Week 5) ⬜
+## Part 6 — Apex (Week 5) ✅ COMPLETE
+
+Write-up: `docs/PART-06-Apex.md` · Classes: `force-app/main/default/classes/` · Triggers: `force-app/main/default/triggers/`
+
+- [x] **14 classes and 3 triggers deploy without errors** — 17/17 components, first attempt
+- [x] One trigger per object, handler pattern, bulkified, `WITH USER_MODE` / `as user` throughout
+- [x] Two deliberate `without sharing` classes (`SystemAccess`, `MachineFailureService`), each with its reason in a comment
+- [x] No hard-coded thresholds — all limits read from `Machine_Threshold__mdt`
+- [x] Step 6.12 catch-up batch run — all six expected results match (10 health records, EQ-1004/EQ-1009 Critical, EQ-1006 Warning, 2 preventive Cases, EQ-1007 flagged, EQ-1005 not)
+- [x] Step 6.13 live reading test — EQ-1001 went Critical, score **15**, Preventive Case raised, then restored to Healthy/76
+- [x] Step 6.13 ranked assignment — all five engineers scored; the location weight decides between two equally skilled engineers
+- [x] Stock block tested, including the bulk case (two lines fine apart, blocked together)
+- [x] Pricing verified — EQ-1001 at exactly **₹60,000**
+- [x] Nightly job scheduled — `EquipCare Nightly Maintenance`, now genuinely 01:00 IST
+- [x] `Calculate AMC Price` wired into both renewal Flows, feeding Opportunity `Amount`, Quote `Proposed_Amount__c` and `Renewal_Priority_Score__c`
+- [x] Admin user moved to Asia/Kolkata / en_IN — Part 1 set the org default, but this user predated it
+- [x] Both renewal Flows run end to end — 8 priced renewals, EQ-1001 Opportunity at **₹60,000**, all 4 contracts scored
+- [x] `Proposed_Amount__c` and `Source_AMC__c` added to the Quote page layout (Part 3 never covered Quote)
+- [x] Ten screenshots captured — `docs/screenshots/part6/`
 Abnormal reading creates one Preventive Case; the 3rd breakdown flags the machine.
 
 ## Part 7 — Lightning Web Components (Week 6) ⬜

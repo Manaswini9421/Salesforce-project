@@ -18,6 +18,7 @@ Built for the fictional **ABC Industrial Machines** (Ahmedabad, trading in INR).
 ├── docs/
 │   ├── PART-00-Project-Understanding.md   Project digest, 14 blueprint fixes, glossary
 │   ├── PART-01-Environment-Setup.md       Org and tooling setup, with evidence
+│   ├── PART-02..06-*.md                   One write-up per build phase, with findings
 │   └── screenshots/                       Step-named screenshots for documentation
 ├── PROJECT-CHECKLIST.md      Master progress tracker across Parts 0-12
 └── EquipCare 360 — Complete Step-by-Step Build Guide.pdf
@@ -33,8 +34,8 @@ Built for the fictional **ABC Industrial Machines** (Ahmedabad, trading in INR).
 | 3 | Validation rules, layouts, Dynamic Forms | ✅ Complete |
 | 4 | Sample dataset and Data Loader | 🟡 Users and back-dated Cases outstanding |
 | 5 | Flows and the Approval Process | ✅ Complete |
-| 6 | Apex — triggers, services, batch jobs | ⬜ Next |
-| 7 | Lightning Web Components | ⬜ |
+| 6 | Apex — triggers, services, batch jobs | ✅ Complete |
+| 7 | Lightning Web Components | ⬜ Next |
 | 8 | Multi-tier security model | ⬜ |
 | 9 | Reports and the Executive Dashboard | ⬜ |
 | 10 | Testing strategy (90% coverage target) | ⬜ |
