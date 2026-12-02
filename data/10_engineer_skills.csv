@@ -1,0 +1,16 @@
+Engineer__c,Machine_Type__c,Skill_Level__c,Years_Experience__c,Base_Region__c,Is_Available__c
+005g700000ItRurAAF,Air Compressor,5,9.5,Gujarat,true
+005g700000ItRurAAF,Industrial Pump,4,9.5,Gujarat,true
+005g700000ItRurAAF,Vacuum Dryer,3,9.5,Gujarat,true
+005g700000ItIEAAA3,CNC Machine,5,7.0,Maharashtra,true
+005g700000ItIEAAA3,Hydraulic Press,4,7.0,Maharashtra,true
+005g700000ItIEAAA3,Air Compressor,3,7.0,Maharashtra,true
+005g700000ItRy5AAF,Hydraulic Press,5,11.0,Rajasthan,true
+005g700000ItRy5AAF,CNC Machine,3,11.0,Rajasthan,true
+005g700000ItRy5AAF,Industrial Pump,4,11.0,Rajasthan,true
+005g700000Ist65AAB,Vacuum Dryer,5,5.5,Gujarat,true
+005g700000Ist65AAB,Air Compressor,4,5.5,Gujarat,false
+005g700000Ist65AAB,CNC Machine,2,5.5,Gujarat,true
+005g700000ItS1JAAV,Industrial Pump,5,13.0,Maharashtra,true
+005g700000ItS1JAAV,Vacuum Dryer,4,13.0,Maharashtra,true
+005g700000ItS1JAAV,Hydraulic Press,3,13.0,Maharashtra,true

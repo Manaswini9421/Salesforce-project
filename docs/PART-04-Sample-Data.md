@@ -90,10 +90,10 @@ Parents first, because a child row whose parent does not exist yet simply fails.
 | 6 | `06_amc_contracts.csv` | AMC_Contract__c | Insert | — | 10 ✅ |
 | 7 | `07_machine_readings.csv` | Machine_Reading__c | Insert | — | 30 ✅ |
 | 8 | `09_maintenance_plans.csv` | Maintenance_Plan__c | Insert | — | 10 ✅ |
-| 9 | Users + `10_engineer_skills.csv` | User, Engineer_Skill__c | Manual, then Insert | — | ⏳ see below |
+| 9 | Users + `10_engineer_skills.csv` | User, Engineer_Skill__c | Create, then Insert | — | 5 users + 15 skills ✅ |
 | 10 | `08_cases.csv` | Case | Insert | — | 10 ✅ (without `CreatedDate`) |
 
-**130 records loaded, 0 failures** on the final run.
+**145 records loaded, 0 failures** on the final run.
 
 ### Two real failures on the way, both kept as evidence
 
@@ -148,23 +148,63 @@ REVERTED: accounts = 10;  ACC-001 name = Sunrise Manufacturing
 
 The warranty and low-stock results are doing double duty: they also prove the **formula fields from Part 2 calculate correctly against real data**, including the cross-object formulas that reach through the model and customer lookups.
 
+## Step 4.4 — Engineer users and skills ✅
+
+Five engineer Users were created on the **Minimum Access - Salesforce** profile, with India locale and Asia/Kolkata time zone. Usernames follow the guide's pattern; all five activation emails route to one inbox using the `+alias` trick.
+
+| Engineer | Username | Active |
+|---|---|---|
+| Rakesh Patel | `rakesh.patel@equipcare.manaswini.demo` | ✅ **yes** |
+| Neha Joshi | `neha.joshi@equipcare.manaswini.demo` | deactivated |
+| Vikram Singh | `vikram.singh@equipcare.manaswini.demo` | deactivated |
+| Pooja Mehta | `pooja.mehta@equipcare.manaswini.demo` | deactivated |
+| Sanjay Kulkarni | `sanjay.kulkarni@equipcare.manaswini.demo` | deactivated |
+
+### The licence juggle, in practice
+
+Part 1 found only **2 free Salesforce licences**, and five users were needed. The Step 1.3 workaround was applied literally: create a user, then deactivate it before creating the next, because deactivating returns the licence while leaving every lookup to that user intact.
+
+End state: **3 of 4 licences used** (two System Administrators plus Rakesh Patel), leaving **one free** for rotating through the other personas in Part 8.
+
+All five were added to the **Service Engineers** public group, so the Part 5 notification Flows have a stable recipient.
+
+> ⚠️ **Carry this into Part 6.** Four of the five engineers are inactive. `EngineerAssignmentService` must therefore **not** filter on `Engineer__r.IsActive`, exactly as Step 1.3 warns. Say in the viva that production code would filter on it, and that it was left off only because of the Developer Edition licence ceiling.
+
+### The skill matrix — 15 records
+
+Three machine-type skills per engineer, which is what the weighted assignment in Part 6 scores against:
+
+| Engineer | Skills (level) | Base region |
+|---|---|---|
+| Rakesh Patel | Air Compressor (5), Industrial Pump (4), Vacuum Dryer (3) | Gujarat |
+| Neha Joshi | CNC Machine (5), Hydraulic Press (4), Air Compressor (3) | Maharashtra |
+| Vikram Singh | Hydraulic Press (5), Industrial Pump (4), CNC Machine (3) | Rajasthan |
+| Pooja Mehta | Vacuum Dryer (5), **Air Compressor (4) — unavailable**, CNC Machine (2) | Gujarat |
+| Sanjay Kulkarni | Industrial Pump (5), Vacuum Dryer (4), Hydraulic Press (3) | Maharashtra |
+
+Pooja Mehta's Air Compressor row has `Is_Available__c = false` on purpose: without it, the 30 % availability dimension of the scoring has nothing to exclude and the demo cannot show it working.
+
+The skills loaded cleanly, which incidentally re-proves the Part 3 validation rule — `Skill_Level_1_to_5` accepted every value because they are all inside 1–5.
+
 ---
 
 ## Checkpoint — end of Part 4
 
 | Guide checkpoint item | Status |
 |---|---|
-| All 10 files loaded in the order of Step 4.2; each success file reviewed | ⚠️ 9 of 10 — engineer skills need Users first |
+| All 10 files loaded in the order of Step 4.2; each success file reviewed | ✅ 10 of 10 |
 | Verification queries in Step 4.8 match | ✅ 6 of 6 |
-| Five engineer Users exist and their skill records are loaded | ❌ Outstanding — needs your decision, see below |
+| Five engineer Users exist (or fewer, with the licence workaround) and their skill records are loaded | ✅ 5 users, 15 skills |
 | Upsert proof done once | ✅ |
 | Commit the CSV folder to `data/` in Git | ✅ |
 
-### Two things still open
+**145 records loaded in total, 0 failures on the final run.**
 
-**1. Step 4.3 — back-dated Cases.** The Cases loaded without their `CreatedDate`, so all ten currently show as created today. The counts are unaffected and every checkpoint query passes, but the Part 6 demo is weaker: with real dates, one Case sits *outside* the 90-day window and proves the rolling count is exact.
+### One item carried forward
 
-To fix, enable the setting and reload:
+**Step 4.3 — back-dated Cases.** The ten Cases loaded without their `CreatedDate`, so they all show as created today. Every checkpoint number is unaffected, but the Part 6 demo is weaker: with real dates, one Case falls *outside* the 90-day window and proves the rolling count is exact rather than just counting everything.
+
+To fix it:
 
 1. Setup → **User Interface** → tick **"Enable 'Set Audit Fields upon Record Creation' and 'Update Records with Inactive Owners' User Permissions"** → Save.
 2. Setup → Permission Sets → New → `Data Load Admin` → System Permissions → tick **Set Audit Fields upon Record Creation** → Save → Manage Assignments → add yourself.
@@ -176,16 +216,4 @@ sf data delete bulk --sobject Case --file cases.csv --wait 10
 sf data import bulk --sobject Case --file data/08_cases.csv --wait 10
 ```
 
-This could not be done here because the org preference in step 1 is **not exposed as deployable metadata** — it exists only on that Setup page — and the browser was unusable at the time.
-
-**2. Step 4.4 — the five engineer Users.** Creating `Rakesh Patel`, `Neha Joshi`, `Vikram Singh`, `Pooja Mehta` and `Sanjay Kulkarni` means creating five real user identities with usernames and email addresses, and Salesforce emails an activation link for each one. That is your call to make, not mine, so it is waiting on you — particularly the email address to use, since the guide's `yourname+rakesh@gmail.com` trick routes all five to one inbox.
-
-Remember the **licence constraint from Part 1**: only 2 Salesforce licences are free. The Step 1.3 workaround is to create each user, create their skill records, then deactivate them before creating the next — deactivating frees the licence and leaves the lookups intact.
-
-Once the Users exist, paste their Ids into `10_engineer_skills_TEMPLATE.csv`, save it as `10_engineer_skills.csv` and load:
-
-```powershell
-sf data import bulk --sobject Engineer_Skill__c --file data/10_engineer_skills.csv --wait 10
-```
-
-The template already carries the skill matrix: each engineer has three machine-type skills rated 1–5, a base region and an availability flag — the four inputs the weighted assignment in Part 6 scores on. Pooja Mehta's Air Compressor row is deliberately `Is_Available__c = false`, so the availability dimension has something to exclude.
+The blocker is that the org preference in step 1 is **not exposed as deployable metadata** — it exists only on that Setup page — and the browser was unusable throughout this part.
