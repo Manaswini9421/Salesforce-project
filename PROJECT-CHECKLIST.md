@@ -43,8 +43,22 @@ Also outstanding (not a checkpoint item, but needed by Part 6):
 - [ ] Install Java JDK 17 or 21 — required by the Apex language server in VS Code
 - [ ] Install the Salesforce Extension Pack in VS Code (not verified)
 
-## Part 2 — Data model (Week 1, D3–7) ⬜
-All 12 custom objects and fields exist; ERD matches the guide.
+## Part 2 — Data model (Week 1, D3–7) ✅ COMPLETE
+
+Write-up: `docs/PART-02-Data-Model.md` · ERD: `docs/ERD-EquipCare360.md` · Screenshots: `docs/screenshots/part2/`
+Built as metadata source and deployed with `sf project deploy start`.
+
+- [x] Two Global Value Sets (`Machine_Types`, `Regions`)
+- [x] Account gains `Region__c` and `Account_Code__c` (External ID)
+- [x] **12 custom objects** created — 86 custom fields on them
+- [x] Every relationship matches Step 2.1; junction has Service Visit as the **first** master
+- [x] Four roll-up summaries / dependent formulas (`Total_Labour_Cost__c`, `Parts_Cost__c`, `Total_Used__c`, `Profit__c`)
+- [x] Case / Opportunity / Quote gain 10 fields; Case.Type and Opportunity.Type gain 6 picklist values
+- [x] Five 🔒 financial fields restricted to System Administrator via deployed `Admin.profile`
+- [x] `Machine_Threshold__mdt` with 7 fields and **5 records**, verified by SOQL
+- [x] 12 custom tabs added to the EquipCare 360 app (21 tabs total)
+- [x] ERD produced from the deployed metadata + Schema Builder capture
+- [ ] *Optional:* turn on Allow Search for the six child objects where it was deliberately left off
 
 ## Part 3 — Validation rules, layouts, Dynamic Forms (Week 2, D1–3) ⬜
 

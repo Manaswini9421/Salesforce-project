@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Machine__c</fullName>
+    <label>Source Machine</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Installed_Machine__c</referenceTo>
+    <relationshipLabel>Opportunities</relationshipLabel>
+    <relationshipName>Opportunities</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

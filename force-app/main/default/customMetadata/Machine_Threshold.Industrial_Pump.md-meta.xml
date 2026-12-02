@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <label>Industrial Pump</label>
+    <protected>false</protected>
+    <values>
+        <field>Machine_Type__c</field>
+        <value xsi:type="xsd:string">Industrial Pump</value>
+    </values>
+    <values>
+        <field>Max_Temperature__c</field>
+        <value xsi:type="xsd:double">80</value>
+    </values>
+    <values>
+        <field>Max_Vibration__c</field>
+        <value xsi:type="xsd:double">5.5</value>
+    </values>
+    <values>
+        <field>Failure_Threshold_Count__c</field>
+        <value xsi:type="xsd:double">3</value>
+    </values>
+    <values>
+        <field>Failure_Window_Days__c</field>
+        <value xsi:type="xsd:double">90</value>
+    </values>
+    <values>
+        <field>Warning_Percent__c</field>
+        <value xsi:type="xsd:double">80</value>
+    </values>
+    <values>
+        <field>Preventive_Case_Score__c</field>
+        <value xsi:type="xsd:double">55</value>
+    </values>
+</CustomMetadata>

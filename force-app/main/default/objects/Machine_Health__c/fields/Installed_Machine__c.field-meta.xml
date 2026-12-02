@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Installed_Machine__c</fullName>
+    <label>Installed Machine</label>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <referenceTo>Installed_Machine__c</referenceTo>
+    <relationshipLabel>Machine Health Records</relationshipLabel>
+    <relationshipName>Machine_Health_Records</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

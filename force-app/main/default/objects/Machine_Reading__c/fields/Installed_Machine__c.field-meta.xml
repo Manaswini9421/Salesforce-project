@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Installed_Machine__c</fullName>
+    <label>Installed Machine</label>
+    <referenceTo>Installed_Machine__c</referenceTo>
+    <relationshipLabel>Machine Readings</relationshipLabel>
+    <relationshipName>Machine_Readings</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

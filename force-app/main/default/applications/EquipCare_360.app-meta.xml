@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0070D2</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Equipment lifecycle CRM for ABC Industrial Machines</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>EquipCare 360</label>
+    <navType>Standard</navType>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-Lead</tabs>
+    <tabs>standard-Opportunity</tabs>
+    <tabs>standard-Quote</tabs>
+    <tabs>standard-Case</tabs>
+    <tabs>standard-Task</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <tabs>Installed_Machine__c</tabs>
+    <tabs>Machine_Model__c</tabs>
+    <tabs>AMC_Contract__c</tabs>
+    <tabs>Service_Visit__c</tabs>
+    <tabs>Engineer_Allocation__c</tabs>
+    <tabs>Machine_Health__c</tabs>
+    <tabs>Machine_Reading__c</tabs>
+    <tabs>Spare_Part__c</tabs>
+    <tabs>Inventory_Transaction__c</tabs>
+    <tabs>Maintenance_Plan__c</tabs>
+    <tabs>Engineer_Skill__c</tabs>
+    <tabs>Service_Part_Usage__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>EquipCare_360_UtilityBar</utilityBar>
+</CustomApplication>

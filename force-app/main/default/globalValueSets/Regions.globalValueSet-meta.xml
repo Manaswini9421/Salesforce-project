@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Gujarat</fullName>
+        <default>false</default>
+        <label>Gujarat</label>
+    </customValue>
+    <customValue>
+        <fullName>Maharashtra</fullName>
+        <default>false</default>
+        <label>Maharashtra</label>
+    </customValue>
+    <customValue>
+        <fullName>Rajasthan</fullName>
+        <default>false</default>
+        <label>Rajasthan</label>
+    </customValue>
+    <masterLabel>Regions</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

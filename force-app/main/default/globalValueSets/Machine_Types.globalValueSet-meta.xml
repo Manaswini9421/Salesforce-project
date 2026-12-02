@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Air Compressor</fullName>
+        <default>false</default>
+        <label>Air Compressor</label>
+    </customValue>
+    <customValue>
+        <fullName>CNC Machine</fullName>
+        <default>false</default>
+        <label>CNC Machine</label>
+    </customValue>
+    <customValue>
+        <fullName>Hydraulic Press</fullName>
+        <default>false</default>
+        <label>Hydraulic Press</label>
+    </customValue>
+    <customValue>
+        <fullName>Industrial Pump</fullName>
+        <default>false</default>
+        <label>Industrial Pump</label>
+    </customValue>
+    <customValue>
+        <fullName>Vacuum Dryer</fullName>
+        <default>false</default>
+        <label>Vacuum Dryer</label>
+    </customValue>
+    <masterLabel>Machine Types</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>
