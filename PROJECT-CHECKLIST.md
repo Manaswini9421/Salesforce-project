@@ -60,7 +60,18 @@ Built as metadata source and deployed with `sf project deploy start`.
 - [x] ERD produced from the deployed metadata + Schema Builder capture
 - [x] Allow Search on **all 12** objects — verified `searchable = true` for every one
 
-## Part 3 — Validation rules, layouts, Dynamic Forms (Week 2, D1–3) ⬜
+## Part 3 — Validation rules, layouts, Dynamic Forms (Week 2, D1–3) 🟡 ALMOST DONE
+
+Write-up: `docs/PART-03-Configuration.md` · Screenshots: `docs/screenshots/part3/`
+
+- [x] All 8 validation rules active, each tested once (10/10 checks passed)
+- [x] Field history tracking confirmed on 6 objects
+- [x] Installed Machine, Case and Service Visit page layouts rebuilt
+- [x] Compact layout assigned (highlights panel)
+- [x] Five list views created
+- [x] Search layouts for Installed Machine and Spare Part
+- [x] Test machine created, Warranty End Date verified as 31 Dec 2027, then deleted
+- [ ] **Dynamic Forms pages for Installed Machine and Case, activated for the app** — see Step 3.4 in the write-up for the exact clicks
 
 ## Part 4 — Sample dataset and Data Loader (Week 2, D4–7) ⬜
 Verification numbers all match (20 / 4 / 3 / 2 / 30).

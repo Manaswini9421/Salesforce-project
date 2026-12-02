@@ -30,7 +30,7 @@ Built for the fictional **ABC Industrial Machines** (Ahmedabad, trading in INR).
 | 0 | Project understanding, build order, blueprint fixes | ✅ Complete |
 | 1 | Environment and app setup | ✅ Complete |
 | 2 | Data model — 12 custom objects, relationships, ERD | ✅ Complete |
-| 3 | Validation rules, layouts, Dynamic Forms | ⬜ Next |
+| 3 | Validation rules, layouts, Dynamic Forms | 🟡 Dynamic Forms outstanding |
 | 4 | Sample dataset and Data Loader | ⬜ |
 | 5 | Flows and the Approval Process | ⬜ |
 | 6 | Apex — triggers, services, batch jobs | ⬜ |

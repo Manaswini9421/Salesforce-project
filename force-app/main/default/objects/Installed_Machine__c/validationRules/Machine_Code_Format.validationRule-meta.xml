@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Machine_Code_Format</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISBLANK(Machine_Code__c)), NOT(REGEX(Machine_Code__c, "EQ-[0-9]{4,}")))</errorConditionFormula>
+    <errorDisplayField>Machine_Code__c</errorDisplayField>
+    <errorMessage>Machine Code must look like EQ-1001.</errorMessage>
+</ValidationRule>

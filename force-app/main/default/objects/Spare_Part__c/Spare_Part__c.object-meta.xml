@@ -16,6 +16,10 @@
         <type>Text</type>
     </nameField>
     <pluralLabel>Spare Parts</pluralLabel>
+    <searchLayouts>
+        <searchResultsAdditionalFields>Part_Code__c</searchResultsAdditionalFields>
+        <searchResultsAdditionalFields>Available_Quantity__c</searchResultsAdditionalFields>
+    </searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>
 </CustomObject>

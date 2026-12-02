@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Machines_At_Risk</fullName>
+    <columns>NAME</columns>
+    <columns>Machine_Code__c</columns>
+    <columns>Customer__c</columns>
+    <columns>Machine_Type__c</columns>
+    <columns>Health_Status__c</columns>
+    <columns>Warranty_Status__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Health_Status__c</field>
+        <operation>notEqual</operation>
+        <value>Healthy</value>
+    </filters>
+    <label>Machines At Risk</label>
+</ListView>

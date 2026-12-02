@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Low_Stock</fullName>
+    <columns>NAME</columns>
+    <columns>Part_Code__c</columns>
+    <columns>Available_Quantity__c</columns>
+    <columns>Reorder_Level__c</columns>
+    <columns>Unit_Cost__c</columns>
+    <columns>Low_Stock__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Low_Stock__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Low Stock</label>
+</ListView>

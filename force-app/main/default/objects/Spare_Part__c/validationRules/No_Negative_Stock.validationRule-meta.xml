@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Negative_Stock</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(Available_Quantity__c &lt; 0, Reorder_Level__c &lt; 0)</errorConditionFormula>
+    <errorDisplayField>Available_Quantity__c</errorDisplayField>
+    <errorMessage>Stock and reorder level cannot be negative.</errorMessage>
+</ValidationRule>

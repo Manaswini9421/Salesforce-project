@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AMC_Expiring_in_90_Days</fullName>
+    <columns>NAME</columns>
+    <columns>Installed_Machine__c</columns>
+    <columns>End_Date__c</columns>
+    <columns>Days_Remaining__c</columns>
+    <columns>Status__c</columns>
+    <columns>Annual_Fee__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Active</value>
+    </filters>
+    <filters>
+        <field>Days_Remaining__c</field>
+        <operation>lessOrEqual</operation>
+        <value>90</value>
+    </filters>
+    <label>AMC Expiring in 90 Days</label>
+</ListView>

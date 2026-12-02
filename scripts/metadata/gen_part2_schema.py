@@ -136,7 +136,7 @@ def emit(obj, api, label, locked=False, **k):
 
 def obj_xml(label, plural, name_type, name_label, fmt=None,
             reports=True, search=True, history=False, activities=False,
-            sharing="ReadWrite"):
+            sharing="ReadWrite", compact=None, searchFields=None):
     if name_type == "AutoNumber":
         nf = ("    <nameField>\n"
               f"        <displayFormat>{fmt}</displayFormat>\n"
@@ -148,7 +148,9 @@ def obj_xml(label, plural, name_type, name_label, fmt=None,
               "        <type>Text</type>\n    </nameField>\n")
     return (HDR + '<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">\n'
         "    <allowInChatterGroups>false</allowInChatterGroups>\n"
-        "    <deploymentStatus>Deployed</deploymentStatus>\n"
+        + (f"    <compactLayoutAssignment>{compact}</compactLayoutAssignment>\n"
+           if compact else "")
+        + "    <deploymentStatus>Deployed</deploymentStatus>\n"
         f"    <enableActivities>{str(activities).lower()}</enableActivities>\n"
         "    <enableBulkApi>true</enableBulkApi>\n"
         "    <enableFeeds>false</enableFeeds>\n"
@@ -160,7 +162,10 @@ def obj_xml(label, plural, name_type, name_label, fmt=None,
         f"    <label>{esc(label)}</label>\n"
         + nf +
         f"    <pluralLabel>{esc(plural)}</pluralLabel>\n"
-        f"    <sharingModel>{sharing}</sharingModel>\n"
+        + ("    <searchLayouts>\n" + "".join(
+            f"        <searchResultsAdditionalFields>{f}</searchResultsAdditionalFields>\n"
+            for f in searchFields) + "    </searchLayouts>\n" if searchFields else "")
+        + f"    <sharingModel>{sharing}</sharingModel>\n"
         "    <visibility>Public</visibility>\n"
         "</CustomObject>\n")
 
@@ -186,7 +191,8 @@ emit("Machine_Model__c", "Warranty_Months__c", "Warranty Months", type="Number",
 
 # ================================================================ SPARE PART
 obj("Spare_Part__c", label="Spare Part", plural="Spare Parts",
-    name_type="Text", name_label="Part Name", history=True)
+    name_type="Text", name_label="Part Name", history=True,
+    searchFields=["Part_Code__c", "Available_Quantity__c"])
 emit("Spare_Part__c", "Part_Code__c", "Part Code", type="Text", length=30,
      unique=True, externalId=True)
 emit("Spare_Part__c", "Available_Quantity__c", "Available Quantity", type="Number",
@@ -201,7 +207,8 @@ emit("Spare_Part__c", "Low_Stock__c", "Low Stock", type="Formula",
 # ================================================================ INSTALLED MACHINE
 obj("Installed_Machine__c", label="Installed Machine", plural="Installed Machines",
     name_type="AutoNumber", name_label="Machine Number", fmt="IM-{0000}",
-    history=True, activities=True)
+    history=True, activities=True, compact="Installed_Machine_Compact",
+    searchFields=["Machine_Code__c", "Customer__c", "Health_Status__c"])
 IM = "Installed_Machine__c"
 emit(IM, "Machine_Code__c", "Machine Code", type="Text", length=20,
      unique=True, externalId=True)
