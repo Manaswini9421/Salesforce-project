@@ -1,0 +1,13 @@
+.case-item {
+    cursor: pointer;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.case-item:hover {
+    background: #f3f3f3;
+}
+
+.case-item.selected {
+    background: #eef4ff;
+    border-left: 3px solid #0176d3;
+}

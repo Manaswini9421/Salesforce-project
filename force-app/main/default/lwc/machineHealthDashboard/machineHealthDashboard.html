@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="Machine Health" icon-name="standard:performance">
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium slds-is-relative">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={health}>
+                <div class="slds-grid slds-grid_vertical-align-center slds-gutters">
+                    <div class="slds-col slds-size_1-of-3 slds-text-align_center">
+                        <lightning-progress-ring value={score} variant={ringVariant} size="large">
+                        </lightning-progress-ring>
+                        <!-- The score sits under the ring, not in its default slot:
+                             lightning-progress-ring drops slotted content, so the number
+                             would never appear. -->
+                        <p class="slds-text-heading_large slds-var-m-top_x-small">{scoreLabel}</p>
+                        <p class="slds-text-body_small slds-text-color_weak">health score</p>
+                        <p class="slds-var-m-top_x-small">
+                            <span class={statusBadgeClass}>{health.healthStatus}</span>
+                        </p>
+                        <template lwc:if={health.qualityFlag}>
+                            <p class="slds-var-m-top_xx-small">
+                                <span class="slds-badge slds-theme_warning">Quality review flagged</span>
+                            </p>
+                        </template>
+                    </div>
+                    <div class="slds-col slds-size_2-of-3">
+                        <dl class="slds-dl_horizontal">
+                            <dt class="slds-dl_horizontal__label">Temperature</dt>
+                            <dd class="slds-dl_horizontal__detail">{health.temperature} &deg;C (limit {health.maxTemperature})</dd>
+                            <dt class="slds-dl_horizontal__label">Vibration</dt>
+                            <dd class="slds-dl_horizontal__detail">{health.vibration} mm/s (limit {health.maxVibration})</dd>
+                            <dt class="slds-dl_horizontal__label">Operating hours</dt>
+                            <dd class="slds-dl_horizontal__detail">{health.operatingHours}</dd>
+                            <dt class="slds-dl_horizontal__label">Risk level</dt>
+                            <dd class="slds-dl_horizontal__detail">{health.riskLevel}</dd>
+                            <dt class="slds-dl_horizontal__label">Reason</dt>
+                            <dd class="slds-dl_horizontal__detail">{health.reason}</dd>
+                            <dt class="slds-dl_horizontal__label">Last assessed</dt>
+                            <dd class="slds-dl_horizontal__detail">
+                                <lightning-formatted-date-time value={health.lastAssessment} year="numeric"
+                                    month="short" day="2-digit" hour="2-digit" minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+                <div class="slds-var-m-top_medium">
+                    <p class="slds-text-title slds-var-m-bottom_x-small">Simulate IoT Reading (demo)</p>
+                    <lightning-button-group>
+                        <lightning-button label="Normal" data-scenario="Normal" onclick={handleSimulate}></lightning-button>
+                        <lightning-button label="Warning" data-scenario="Warning" onclick={handleSimulate}></lightning-button>
+                        <lightning-button label="Abnormal" variant="destructive" data-scenario="Abnormal"
+                            onclick={handleSimulate}></lightning-button>
+                    </lightning-button-group>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

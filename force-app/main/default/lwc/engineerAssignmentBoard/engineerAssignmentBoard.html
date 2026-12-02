@@ -1,0 +1,54 @@
+<template>
+    <lightning-card title="Engineer Assignment Board" icon-name="standard:team_member">
+        <lightning-button-icon slot="actions" icon-name="utility:refresh"
+            alternative-text="Refresh cases" onclick={handleRefresh}></lightning-button-icon>
+        <div class="slds-var-p-around_medium">
+            <template lwc:if={error}>
+                <p class="slds-text-color_error slds-var-m-bottom_small">{error}</p>
+            </template>
+            <lightning-layout multiple-rows>
+                <lightning-layout-item size="12" medium-device-size="4" padding="around-small">
+                    <div class="slds-is-relative">
+                        <template lwc:if={isLoadingCases}>
+                            <lightning-spinner alternative-text="Loading cases" size="small"></lightning-spinner>
+                        </template>
+                        <h3 class="slds-text-heading_small slds-var-m-bottom_small">Unassigned cases ({caseCount})</h3>
+                        <template lwc:if={hasCases}>
+                            <ul>
+                                <template for:each={caseItems} for:item="c">
+                                    <li key={c.caseId} class={c.itemClass} data-id={c.caseId}
+                                        onclick={handleSelectCase}>
+                                        <p><strong>{c.caseNumber}</strong> &middot; {c.priority}</p>
+                                        <p>{c.subject}</p>
+                                        <p class="slds-text-body_small slds-text-color_weak">{c.machineCode} &middot; {c.accountName}</p>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                        <template lwc:if={noCases}>
+                            <p class="slds-text-color_weak">Every case is assigned.</p>
+                        </template>
+                    </div>
+                </lightning-layout-item>
+                <lightning-layout-item size="12" medium-device-size="8" padding="around-small">
+                    <div class="slds-is-relative">
+                        <template lwc:if={isLoadingRecs}>
+                            <lightning-spinner alternative-text="Scoring engineers" size="small"></lightning-spinner>
+                        </template>
+                        <h3 class="slds-text-heading_small slds-var-m-bottom_small">Recommended engineers</h3>
+                        <template lwc:if={hasRecommendations}>
+                            <lightning-datatable key-field="engineerId" data={recommendations} columns={columns}
+                                hide-checkbox-column onrowaction={handleRowAction}></lightning-datatable>
+                            <p class="slds-text-body_small slds-text-color_weak slds-var-m-top_small">
+                                Total = 40% skill + 30% availability + 20% location + 10% workload.
+                            </p>
+                        </template>
+                        <template lwc:else>
+                            <p class="slds-text-color_weak">Select a case to see ranked engineers.</p>
+                        </template>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+</template>

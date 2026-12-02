@@ -29,6 +29,8 @@ public with sharing class EngineerAssignmentService {
         'Rajasthan' => new Set<String>{ 'Gujarat' }
     };
 
+    public class AssignmentException extends Exception {}
+
     public class Recommendation implements Comparable {
         @AuraEnabled public Id engineerId;
         @AuraEnabled public String engineerName;
@@ -153,6 +155,18 @@ public with sharing class EngineerAssignmentService {
 
     // One-click assign: owner, allocation rows and a scheduled visit for tomorrow 10:00.
     public static void assign(Id caseId, Id engineerId) {
+        // Ranking deliberately includes deactivated engineers (see the note above), but
+        // Salesforce refuses to make an inactive user a record owner. Catch that here so
+        // the board shows a sentence the user can act on instead of a raw DML error.
+        List<User> engineers = [SELECT Id, Name, IsActive FROM User WHERE Id = :engineerId LIMIT 1];
+        if (engineers.isEmpty()) {
+            throw new AssignmentException('That engineer no longer exists.');
+        }
+        if (!engineers[0].IsActive) {
+            throw new AssignmentException(engineers[0].Name + ' is a deactivated user, so Salesforce '
+                + 'will not make them the owner of a case. Activate the user first, or pick an active engineer.');
+        }
+
         Case c = [SELECT Id, Installed_Machine__c FROM Case WHERE Id = :caseId WITH USER_MODE LIMIT 1];
         c.OwnerId = engineerId;
         c.Status = 'Working';

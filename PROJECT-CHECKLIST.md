@@ -73,7 +73,7 @@ Write-up: `docs/PART-03-Configuration.md` · Screenshots: `docs/screenshots/part
 - [x] Test machine created, Warranty End Date verified as 31 Dec 2027, then deleted
 - [x] **Dynamic Forms pages for Installed Machine and Case**, with component visibility rules, activated as the record view
 - [x] Remove the EQ-9001 checkpoint record before Part 4 (`scripts/apex/checkpoint_test_machine_cleanup.apex`)
-- [ ] *Part 7:* add the Timeline and Health tabs to the Installed Machine page when the LWCs exist
+- [x] *Part 7:* Timeline and Health tabs added to the Installed Machine page
 
 ## Part 4 — Sample dataset and bulk load (Week 2, D4–7) 🟡 ALMOST DONE
 
@@ -129,7 +129,20 @@ Write-up: `docs/PART-06-Apex.md` · Classes: `force-app/main/default/classes/` �
 - [x] Ten screenshots captured — `docs/screenshots/part6/`
 Abnormal reading creates one Preventive Case; the 3rd breakdown flags the machine.
 
-## Part 7 — Lightning Web Components (Week 6) ⬜
+## Part 7 — Lightning Web Components (Week 6) ✅ COMPLETE
+
+Write-up: `docs/PART-07-Lightning-Web-Components.md` · Components: `force-app/main/default/lwc/` · Screenshots: `docs/screenshots/part7/`
+
+- [x] Five Apex controllers deployed
+- [x] Six component bundles deployed — timeline, health dashboard, assignment board, inventory, QR code, scanner
+- [x] `QR_Server` CSP Trusted Site deployed as metadata; the QR image renders
+- [x] Installed Machine record page rebuilt with a **Details / Timeline / Health** tabset, QR in the sidebar
+- [x] Two App Pages + tabs — Service Control Room, Inventory Desk — with profile tab visibility
+- [x] **Every row in Step 7.10 passes** (see the write-up for the one caveat on Assign)
+- [x] Simulate **Abnormal** drives EQ-1001 Healthy → Critical and raises a Preventive Case, live
+- [x] Test side effects reverted — Part 4 numbers still hold (30 readings, 2 low-stock parts)
+- [ ] **Utility bar** — `machineScanner` is on the Service Control Room page; adding it to the utility bar is one manual step in App Manager
+- [ ] *For the user:* the EquipCare 360 nav still shows a personalised 21-item list this session — next login, or nav pencil → Reset Navigation to Default
 Every row in Step 7.10 passes.
 
 ## Part 8 — Multi-tier security (Week 7, D1–5) ⬜

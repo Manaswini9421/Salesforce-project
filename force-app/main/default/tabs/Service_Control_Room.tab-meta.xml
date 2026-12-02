@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flexiPage>Service_Control_Room</flexiPage>
+    <label>Service Control Room</label>
+    <motif>Custom53: Hammer</motif>
+</CustomTab>

@@ -1,0 +1,48 @@
+<template>
+    <lightning-card title="Machine Timeline" icon-name="standard:timeline">
+        <lightning-button-icon slot="actions" icon-name="utility:refresh"
+            alternative-text="Refresh timeline" onclick={handleRefresh}></lightning-button-icon>
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium slds-is-relative">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading timeline" size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={noEvents}>
+                <p class="slds-text-color_weak">No history recorded for this machine yet.</p>
+            </template>
+            <template lwc:if={hasEvents}>
+                <ul class="slds-timeline">
+                    <template for:each={events} for:item="ev">
+                        <li key={ev.key}>
+                            <div class="slds-timeline__item_expandable">
+                                <div class="slds-media">
+                                    <div class="slds-media__figure">
+                                        <lightning-icon icon-name={ev.iconName} size="small"
+                                            alternative-text={ev.category}></lightning-icon>
+                                    </div>
+                                    <div class="slds-media__body">
+                                        <div class="slds-grid slds-grid_align-spread">
+                                            <p><strong>{ev.title}</strong>
+                                                <template lwc:if={ev.upcoming}>
+                                                    <span class="slds-badge slds-var-m-left_x-small">Upcoming</span>
+                                                </template>
+                                            </p>
+                                            <p class="slds-text-color_weak">
+                                                <lightning-formatted-date-time value={ev.eventDate}
+                                                    year="numeric" month="short" day="2-digit">
+                                                </lightning-formatted-date-time>
+                                            </p>
+                                        </div>
+                                        <p class="slds-text-body_small">{ev.description}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+    </lightning-card>
+</template>

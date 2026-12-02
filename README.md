@@ -35,8 +35,8 @@ Built for the fictional **ABC Industrial Machines** (Ahmedabad, trading in INR).
 | 4 | Sample dataset and Data Loader | 🟡 Users and back-dated Cases outstanding |
 | 5 | Flows and the Approval Process | ✅ Complete |
 | 6 | Apex — triggers, services, batch jobs | ✅ Complete |
-| 7 | Lightning Web Components | ⬜ Next |
-| 8 | Multi-tier security model | ⬜ |
+| 7 | Lightning Web Components | ✅ Complete |
+| 8 | Multi-tier security model | ⬜ Next |
 | 9 | Reports and the Executive Dashboard | ⬜ |
 | 10 | Testing strategy (90% coverage target) | ⬜ |
 | 11 | Documentation, demo script, viva prep | ⬜ |

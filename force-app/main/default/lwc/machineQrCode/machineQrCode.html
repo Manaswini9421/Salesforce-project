@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Machine QR Code" icon-name="standard:product">
+        <div class="slds-var-p-around_medium slds-text-align_center">
+            <template lwc:if={hasCode}>
+                <img src={qrUrl} alt={altText} width="220" height="220" />
+                <p class="slds-text-heading_small slds-var-m-top_x-small">{machineCode}</p>
+                <p class="slds-text-body_small slds-text-color_weak">
+                    Scan with the Salesforce mobile app to open this machine.
+                </p>
+            </template>
+            <template lwc:else>
+                <p class="slds-text-color_weak">No machine code yet.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

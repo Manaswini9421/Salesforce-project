@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Find a machine" icon-name="standard:search">
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium slds-is-relative">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Looking up" size="small"></lightning-spinner>
+            </template>
+            <lightning-input label="Lookup by Machine Code" placeholder="EQ-1001" value={code}
+                onchange={handleCodeChange} onkeyup={handleKeyUp}></lightning-input>
+            <div class="slds-var-m-top_small">
+                <lightning-button variant="brand" label="Open machine" onclick={handleLookup}></lightning-button>
+                <template lwc:if={scannerAvailable}>
+                    <lightning-button class="slds-var-m-left_small" label="Scan QR code"
+                        onclick={handleScan}></lightning-button>
+                </template>
+            </div>
+            <template lwc:if={scannerUnavailable}>
+                <p class="slds-text-body_small slds-text-color_weak slds-var-m-top_small">
+                    QR scanning works in the Salesforce mobile app. On a computer, type the machine code.
+                </p>
+            </template>
+        </div>
+    </lightning-card>
+</template>
