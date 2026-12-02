@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>Freeze_Unit_Cost</name>
+        <label>Freeze Unit Cost</label>
+        <locationX>176</locationX>
+        <locationY>167</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Unit_Cost_At_Use__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Spare_Part__r.Unit_Cost__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Copies the part price onto the usage row at the moment of use. This is blueprint fix 7: without a frozen price, a later price change would silently rewrite the cost of every historical repair, and a roll-up summary cannot reliably roll up a cross-object formula anyway. Before save, so it costs no extra DML.</description>
+    <environments>Default</environments>
+    <interviewLabel>RT_PartUsage_Before_SetCost {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RT_PartUsage_Before_SetCost</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Freeze_Unit_Cost</targetReference>
+        </connector>
+        <object>Service_Part_Usage__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>Fills Machine_Code__c as EQ-{Machine_Seq__c} on a new Installed Machine that has no code yet. This is a second Flow rather than part of the Closed Won Flow because the auto-number Machine_Seq__c only receives its value when the record is saved, so the code can only be built after the save.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>MachineCodeValue</name>
+        <dataType>String</dataType>
+        <expression>"EQ-" &amp; {!$Record.Machine_Seq__c}</expression>
+    </formulas>
+    <interviewLabel>RT_Machine_Assign_Code {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>RT_Machine_Assign_Code</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Set_Machine_Code</name>
+        <label>Set Machine Code</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <faultConnector>
+            <targetReference>Handle_Fault</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Machine_Code__c</field>
+            <value>
+                <elementReference>MachineCodeValue</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Machine_Code</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Machine_Code__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Installed_Machine__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <subflows>
+        <name>Handle_Fault</name>
+        <label>Handle Fault</label>
+        <locationX>440</locationX>
+        <locationY>287</locationY>
+        <flowName>SF_Log_Flow_Fault</flowName>
+        <inputAssignments>
+            <name>FaultMessage</name>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>FlowName</name>
+            <value>
+                <stringValue>RT_Machine_Assign_Code</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <name>RecordId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+    </subflows>
+</Flow>

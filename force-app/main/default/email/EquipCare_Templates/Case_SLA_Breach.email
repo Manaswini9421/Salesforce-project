@@ -1,0 +1,11 @@
+A service Case has been sitting unassigned for four hours and has breached its SLA.
+
+Case Number : {!Case.CaseNumber}
+Subject     : {!Case.Subject}
+Machine     : {!Case.Installed_Machine__c}
+Priority    : {!Case.Priority}
+Opened      : {!Case.CreatedDate}
+
+Please assign an engineer.
+
+EquipCare 360

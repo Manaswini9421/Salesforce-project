@@ -1,0 +1,11 @@
+A spare part has fallen to or below its reorder level.
+
+Part        : {!Spare_Part__c.Name}
+Part Code   : {!Spare_Part__c.Part_Code__c}
+Available   : {!Spare_Part__c.Available_Quantity__c}
+Reorder at  : {!Spare_Part__c.Reorder_Level__c}
+Unit Cost   : {!Spare_Part__c.Unit_Cost__c}
+
+Please raise a purchase order.
+
+EquipCare 360

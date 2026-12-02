@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fieldUpdates>
+        <fullName>Quote_Status_Approved</fullName>
+        <description>Final approval sets the Quote to Approved.</description>
+        <field>Status</field>
+        <literalValue>Approved</literalValue>
+        <name>Quote Status Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Quote_Status_Denied</fullName>
+        <description>Final rejection sets the Quote to Denied.</description>
+        <field>Status</field>
+        <literalValue>Denied</literalValue>
+        <name>Quote Status Denied</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Quote_Status_Needs_Review</fullName>
+        <description>Submitting for approval sets the Quote to Needs Review.</description>
+        <field>Status</field>
+        <literalValue>Needs Review</literalValue>
+        <name>Quote Status Needs Review</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>

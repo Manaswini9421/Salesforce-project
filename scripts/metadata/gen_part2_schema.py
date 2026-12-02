@@ -202,7 +202,7 @@ emit("Machine_Model__c", "Warranty_Months__c", "Warranty Months", type="Number",
 
 # ================================================================ SPARE PART
 obj("Spare_Part__c", label="Spare Part", plural="Spare Parts",
-    name_type="Text", name_label="Part Name", history=True,
+    name_type="Text", name_label="Part Name", history=True, activities=True,
     searchFields=["Part_Code__c", "Available_Quantity__c"])
 emit("Spare_Part__c", "Part_Code__c", "Part Code", type="Text", length=30,
      unique=True, externalId=True)

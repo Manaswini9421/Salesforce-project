@@ -92,7 +92,20 @@ Write-up: `docs/PART-04-Sample-Data.md` · Data: `data/` · Generator: `scripts/
 - [ ] *Part 6 reminder:* do **not** filter on `Engineer__r.IsActive` in `EngineerAssignmentService` — four of the five engineers are inactive
 Verification numbers all match (20 / 4 / 3 / 2 / 30).
 
-## Part 5 — Flows and the Approval Process (Weeks 3–4) ⬜
+## Part 5 — Flows and the Approval Process (Weeks 3–4) ✅ COMPLETE
+
+Write-up: `docs/PART-05-Automation.md` · Flows: `force-app/main/default/flows/`
+
+- [x] Step 5.0 groundwork — custom label, 2 notification types, email folder + 2 templates + 2 alerts
+- [x] `SF_Log_Flow_Fault` subflow, wired as the fault path of every element in every Flow
+- [x] Flow 1 — Closed Won creates the machine, codes it, links back, raises a Task; **no duplicate on re-save**
+- [x] Flow 2 — both scheduled renewal Flows active, cron registered for 02:00 IST
+- [x] Flow 3 — new Cases land in the queue; unassigned escalates, assigned does not (**tested both ways**)
+- [x] Flow 4 — price frozen, Out movement, stock reduced, restock Task raised
+- [x] Approval Process — 10% entry criteria, manager approver, lock on submit
+- [x] All 10 Flows verified Active by query
+- [ ] *Part 6:* add the Calculate AMC Price action to both renewal Flows
+- [ ] *Part 8:* set the Sales Executive's Manager, and add members to the manager groups
 Closed-Won creates a machine; Case reaches the queue; unassigned Case escalates after 4 hours; part usage reduces stock.
 
 ## Part 6 — Apex (Week 5) ⬜
