@@ -140,12 +140,6 @@ logged-in-able at once.
 
 Screenshots `8.1` to `8.4` in `docs/screenshots/part8/`.
 
-> **Note:** these four screenshots were taken before the first engineer was renamed from
-> Rakesh Patel to Manaswini Prathuru, so the Login As banner and the Case Owner Alias in
-> them still read the old name and `rpatel`. Everything else they show is unchanged — the
-> user Id, role, permission set and record access are all the same. Retake them when
-> convenient so the submission reads consistently.
-
 ### Record-level access, proved for all five personas
 
 `UserRecordAccess` answers "what access does this user have to this record" — the combined
