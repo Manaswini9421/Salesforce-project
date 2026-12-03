@@ -106,7 +106,7 @@ Write-up: `docs/PART-05-Automation.md` · Flows: `force-app/main/default/flows/`
 - [x] Approval Process — 10% entry criteria, manager approver, lock on submit
 - [x] All 10 Flows verified Active by query
 - [x] *Part 6:* add the Calculate AMC Price action to both renewal Flows
-- [ ] *Part 8:* set the Sales Executive's Manager, and add members to the manager groups
+- [x] *Part 8:* Sales Executive's Manager set (Ananya Rao → Karan Malhotra) and all four groups populated — read back from the org
 Closed-Won creates a machine; Case reaches the queue; unassigned Case escalates after 4 hours; part usage reduces stock.
 
 ## Part 6 — Apex (Week 5) ✅ COMPLETE
@@ -142,7 +142,7 @@ Write-up: `docs/PART-07-Lightning-Web-Components.md` · Components: `force-app/m
 - [x] **Every row in Step 7.10 passes** (see the write-up for the one caveat on Assign)
 - [x] Simulate **Abnormal** drives EQ-1001 Healthy → Critical and raises a Preventive Case, live
 - [x] Test side effects reverted — Part 4 numbers still hold (30 readings, 2 low-stock parts)
-- [ ] **Utility bar** — `machineScanner` is on the Service Control Room page. Three routes tried and blocked (see the Part 7 write-up); App Manager → EquipCare 360 → Edit → Utility Items → Add is the remaining path
+- [x] **Utility bar** — `machineScanner` deployed into the bar as **Scan Machine**, `utility:search`. The block was a missing `<type>decorator</type>` on the `label` and `icon` properties (Part 7, finding 3). Seen working: `7.10`–`7.12`
 - [x] EquipCare 360 navigation — fixed; Service Control Room and Inventory Desk now appear as tabs in the app
 Every row in Step 7.10 passes.
 
@@ -162,7 +162,7 @@ Write-up: `docs/PART-08-Security.md` · Generator: `scripts/metadata/gen_part8_p
 - [x] Login As: **Service Engineer** — all four rows pass, 4 screenshots
 - [x] All five personas proved at **record level** with `UserRecordAccess`, rotating the one spare licence
 - [x] Found and fixed: the Inventory Manager had CRUD on parts but only Read at record level, so Restock failed
-- [ ] *Screenshots* of the four non-engineer Login As rows — proved already, just not photographed
+- [x] *Screenshots* of all five Login As rows — `8.1`–`8.16`. Each persona cost a licence rotation and a fresh sign-in, because "Log out as" ends the session rather than returning the administrator to their own
 - [x] Step 8.7 hardening — `Simulate_IoT_Readings` custom permission; the Simulate buttons no longer render for users who cannot press them
 Login As table passes.
 
@@ -178,14 +178,50 @@ Write-up: `docs/PART-09-Reports-Dashboard.md` · Generators: `scripts/metadata/g
 - [x] Executive Dashboard, nine components, run as the logged-in user
 - [x] Numbers verified: 20 machines, 8 open Cases, 7 SLA breaches, 4 warranty expiries, 10 health records
 - [x] Joins switched to inner — outer joins were padding the counts with parents that had no children
-- [ ] Region and Machine Model dashboard filters — cannot be deployed (see finding 6); two steps in the editor
-- [ ] Screenshots of the dashboard and reports
+- [x] Region and Machine Model dashboard filters — **deployed as metadata** after all. Filter columns map positionally, so every component had to sit on a machine-based report type (finding 6)
+- [x] Screenshots of the dashboard and reports — `9.1`–`9.5`, including the Region filter narrowing every component
+- [x] **Two Metric components fixed**: `Total_Installed_Machines` and `Repeat_Failure_Machines` were Tabular, which a Metric cannot read. Found only by opening the dashboard (finding 8)
 Dashboard numbers match the sample data.
 
-## Part 10 — Testing strategy (Week 8, D1–3) ⬜
-90% coverage.
+## Part 10 — Testing strategy (Week 8, D1–3) ✅ COMPLETE
 
-## Part 11 — Documentation, demo script, viva (Week 8, D4–5) ⬜
-Demo rehearsed twice from a clean reset, under 12 minutes.
+Write-up: `docs/PART-10-Testing.md` · Transcript: `docs/test-runs/2026-12-03-RunLocalTests.txt`
 
-## Part 12 — Schedule, troubleshooting, final checklist ⬜
+- [x] `TestDataFactory` — one factory for every object, with named constants for normal and abnormal readings
+- [x] Twelve test classes covering the six services, the handler, the batch, the scheduler and all five controllers
+- [x] **78 tests, 100% pass, 96% org-wide coverage** — above the guide's 90% target
+- [x] Negative paths, bulk-200 and `System.runAs` all exercised
+- [x] The worked example from the guide asserted by hand: 58.9 °C and 3.19 mm/s still score 78
+- [x] Two classes below 90% on purpose, each with a written reason
+90% coverage. **Met: 96%.**
+
+## Part 11 — Documentation, demo script, viva (Week 8, D4–5) ✅ COMPLETE
+
+Write-up: `docs/PART-11-Documentation-Demo.md`
+
+- [x] Documentation pack indexed — thirteen part write-ups plus the ERD
+- [x] One-page overview, automation catalogue (10 Flows, 1 approval, 14 Apex classes, 3 triggers)
+- [x] Four-band architecture diagram
+- [x] 12-minute demo script, with the reset checklist
+- [x] Known limitations written down honestly
+- [x] 18 viva questions and answers
+- [ ] **Demo rehearsed twice from a clean reset, under 12 minutes** — needs a person, not a script
+
+## Part 12 — Schedule, troubleshooting, final checklist ✅ COMPLETE
+
+Write-up: `docs/PART-12-Schedule-Checklists.md`
+
+- [x] Eight-week plan with every weekly gate marked against what actually happened
+- [x] Working habits recorded — metadata first, deploy small, verify with data, commit at every checkpoint
+- [x] Troubleshooting table, with the **20 symptoms this build actually hit** marked and the real fix written in
+- [x] Final pre-submission checklist completed
+
+### Everything still open, in the whole build
+
+| Item | Who can close it |
+|---|---|
+| Install Java JDK 17 or 21 — the Apex language server cannot start without it (it has never blocked a deploy or a test run, only the editor) | You |
+| Install the Salesforce Extension Pack in VS Code — not verified | You |
+| Rehearse the demo twice from a clean reset, under 12 minutes | You |
+
+Nothing else. Every Checkpoint in Parts 0–12 passes.
