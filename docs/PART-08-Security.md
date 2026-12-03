@@ -259,8 +259,8 @@ an evaluator asks whether hiding a button is "real" security.
 
 ## Step 8.7 — Ananya Rao photographed, and the cost of each one
 
-The Sales Executive and Service Manager rows were captured on 03-Dec-2026 and both match the
-matrix exactly:
+The Sales Executive, Service Manager and Inventory Manager rows were captured on
+03-Dec-2026 and all three match the matrix exactly:
 
 | File | What it shows |
 |---|---|
@@ -270,6 +270,9 @@ matrix exactly:
 | `8.8-karan-malhotra-edits-EQ-1001-with-financials.jpg` | The Service Manager on EQ-1001: an **Edit** button, a pencil on every field, and the **Financials** section visible (Sale Value ₹9,30,000) — the contrast with `8.2`, where the engineer's financials are hidden |
 | `8.9-karan-malhotra-opens-admin-owned-case.jpg` | Case 00001048 *Tool changer jammed*, owned by the administrator, open and editable — **Modify All** reaching down past OWD. The engineer cannot open this case at all (`8.1`) |
 | `8.10-karan-malhotra-no-access-to-amc.jpg` | The same denial Ananya got on a machine, now on an AMC contract. Note the **AMC Contracts tab is in his navigation bar** while the record refuses to open: tab visibility is not record access, and the two are configured in different places |
+| `8.11-divya-menon-full-crud-on-spare-part.jpg` | The Inventory Manager on SP-014 with **Edit, Delete and Clone** — the full CRUD that Master-Detail forced, explained in Step 8.5 |
+| `8.12-divya-menon-spare-parts-list-SP-014.jpg` | Her Spare Parts list: SP-014 *Vibration Sensor*, Available Quantity 3 |
+| `8.13-divya-menon-no-access-to-EQ-1001.jpg` | Refused on the machine — the mirror image of Karan, who edits machines and is refused on inventory |
 
 **Each persona costs one sign-in.** The *"Log out as …"* link in the impersonation banner
 does **not** hand the session back to the administrator in this browser — it ends the
@@ -280,8 +283,8 @@ photograph, and lose the session again on the way out.
 
 ## Still to do in Part 8
 
-- [ ] **Screenshots** of the Login As rows for Divya Menon and Rohan Gupta.
-      Both are already proved at record level by the table in Step 8.6; what is
+- [ ] **Screenshot** of the Login As row for Rohan Gupta (Executive).
+      He is already proved at record level by the table in Step 8.6; what is
       missing is the photograph, and each one costs a licence rotation plus a fresh
       administrator sign-in
 - [ ] Security Matrix copied into the final documentation (the table above)
