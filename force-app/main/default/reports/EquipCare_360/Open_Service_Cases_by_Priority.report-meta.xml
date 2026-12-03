@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Report xmlns="http://soap.sforce.com/2006/04/metadata">
     <columns>
-        <field>CASE_NUMBER</field>
+        <field>Installed_Machine__c.Cases__r$CaseNumber</field>
     </columns>
     <columns>
-        <field>SUBJECT</field>
+        <field>Installed_Machine__c.Cases__r$Subject</field>
     </columns>
     <columns>
-        <field>TYPE</field>
+        <field>Installed_Machine__c.Cases__r$Type</field>
     </columns>
     <columns>
-        <field>STATUS</field>
+        <field>Installed_Machine__c$Machine_Code__c</field>
     </columns>
     <columns>
-        <field>Case.Installed_Machine__c</field>
+        <field>Installed_Machine__c$Region__c</field>
     </columns>
     <columns>
-        <field>CREATED_DATE</field>
+        <field>Installed_Machine__c.Cases__r$CreatedDate</field>
     </columns>
-    <description>Every open Case grouped by priority then owner. The workload view a Service Manager starts the day on.</description>
+    <description>Every open Case grouped by priority then status. The workload view a Service Manager starts the day on. Built on the machine report type so the dashboard Region and Machine Model filters reach it.</description>
     <filter>
         <criteriaItems>
-            <column>CLOSED</column>
+            <column>Installed_Machine__c.Cases__r$IsClosed</column>
             <operator>equals</operator>
             <value>false</value>
         </criteriaItems>
@@ -29,16 +29,20 @@
     <format>Summary</format>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>PRIORITY</field>
+        <field>Installed_Machine__c.Cases__r$Priority</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <groupingsDown>
         <dateGranularity>Day</dateGranularity>
-        <field>OWNER</field>
+        <field>Installed_Machine__c.Cases__r$Status</field>
         <sortOrder>Asc</sortOrder>
     </groupingsDown>
     <name>Open Service Cases by Priority</name>
-    <reportType>CaseList</reportType>
+    <reportType>Machines_with_Cases__c</reportType>
     <scope>organization</scope>
     <showDetails>true</showDetails>
+    <timeFrameFilter>
+        <dateColumn>Installed_Machine__c$Commissioning_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
 </Report>

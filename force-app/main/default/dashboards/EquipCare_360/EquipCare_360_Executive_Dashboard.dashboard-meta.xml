@@ -3,13 +3,60 @@
     <backgroundEndColor>#FFFFFF</backgroundEndColor>
     <backgroundFadeDirection>Diagonal</backgroundFadeDirection>
     <backgroundStartColor>#FFFFFF</backgroundStartColor>
+    <dashboardFilters>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Gujarat</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Maharashtra</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>Rajasthan</values>
+        </dashboardFilterOptions>
+        <name>Region</name>
+    </dashboardFilters>
+    <dashboardFilters>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>ABC AirMax 500</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>ABC FlowPump 300</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>ABC HydroPress 750</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>ABC PrecisionCNC 200</values>
+        </dashboardFilterOptions>
+        <dashboardFilterOptions>
+            <operator>equals</operator>
+            <values>ABC VacuDry 400</values>
+        </dashboardFilterOptions>
+        <name>Machine Model</name>
+    </dashboardFilters>
     <dashboardType>LoggedInUser</dashboardType>
     <description>The finale of the demo. Every component is driven by one report, and the Region filter re-runs them all. Run as the logged-in user, so each viewer sees only the records their permissions allow.</description>
+    <isGridLayout>false</isGridLayout>
     <leftSection>
         <columnSize>Medium</columnSize>
         <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
             <componentType>Metric</componentType>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c.Region__c</column>
+            </dashboardFilterColumns>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c.Machine_Model__c</column>
+            </dashboardFilterColumns>
             <footer>Every machine in the fleet</footer>
+            <groupingSortProperties/>
             <header>Fleet</header>
             <indicatorBreakpoint1>10.0</indicatorBreakpoint1>
             <indicatorBreakpoint2>25.0</indicatorBreakpoint2>
@@ -17,11 +64,19 @@
             <indicatorLowColor>#C23934</indicatorLowColor>
             <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
             <report>EquipCare_360/Total_Installed_Machines</report>
-            <title>Total Installed Machines</title>
+            <showRange>false</showRange>
         </components>
         <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
             <componentType>Metric</componentType>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Region__c</column>
+            </dashboardFilterColumns>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Machine_Model__c</column>
+            </dashboardFilterColumns>
             <footer>Active contracts ending inside 90 days</footer>
+            <groupingSortProperties/>
             <header>Pipeline</header>
             <indicatorBreakpoint1>10.0</indicatorBreakpoint1>
             <indicatorBreakpoint2>25.0</indicatorBreakpoint2>
@@ -29,23 +84,47 @@
             <indicatorLowColor>#C23934</indicatorLowColor>
             <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
             <report>EquipCare_360/AMC_Renewals_Due_Next_90_Days</report>
-            <title>AMC Renewals Due</title>
+            <showRange>false</showRange>
         </components>
         <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
             <chartAxisRange>Auto</chartAxisRange>
             <componentType>Column</componentType>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Region__c</column>
+            </dashboardFilterColumns>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Machine_Model__c</column>
+            </dashboardFilterColumns>
+            <drillEnabled>false</drillEnabled>
+            <drillToDetailEnabled>false</drillToDetailEnabled>
+            <enableHover>false</enableHover>
+            <expandOthers>false</expandOthers>
             <footer>Sum of annual fee by region</footer>
+            <groupingSortProperties/>
             <header>Revenue</header>
             <report>EquipCare_360/AMC_Revenue_by_Region</report>
+            <showPercentage>false</showPercentage>
+            <showValues>false</showValues>
             <sortBy>RowValueDescending</sortBy>
+            <sortLegendValues>false</sortLegendValues>
             <title>AMC Revenue by Region</title>
+            <useReportChart>false</useReportChart>
         </components>
     </leftSection>
     <middleSection>
         <columnSize>Medium</columnSize>
         <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
             <componentType>Metric</componentType>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Region__c</column>
+            </dashboardFilterColumns>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Machine_Model__c</column>
+            </dashboardFilterColumns>
             <footer>Everything not yet closed</footer>
+            <groupingSortProperties/>
             <header>Service load</header>
             <indicatorBreakpoint1>10.0</indicatorBreakpoint1>
             <indicatorBreakpoint2>25.0</indicatorBreakpoint2>
@@ -53,32 +132,75 @@
             <indicatorLowColor>#C23934</indicatorLowColor>
             <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
             <report>EquipCare_360/Open_Service_Cases_by_Priority</report>
-            <title>Open Cases</title>
+            <showRange>false</showRange>
         </components>
         <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
             <chartAxisRange>Auto</chartAxisRange>
             <componentType>Donut</componentType>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Region__c</column>
+            </dashboardFilterColumns>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Machine_Model__c</column>
+            </dashboardFilterColumns>
+            <drillEnabled>false</drillEnabled>
+            <drillToDetailEnabled>false</drillToDetailEnabled>
+            <enableHover>false</enableHover>
+            <expandOthers>false</expandOthers>
             <footer>Open cases by priority</footer>
+            <groupingSortProperties/>
             <header>Service load</header>
             <report>EquipCare_360/Open_Service_Cases_by_Priority</report>
+            <showPercentage>false</showPercentage>
+            <showTotal>false</showTotal>
+            <showValues>false</showValues>
             <sortBy>RowValueDescending</sortBy>
+            <sortLegendValues>false</sortLegendValues>
             <title>Open Cases by Priority</title>
+            <useReportChart>false</useReportChart>
         </components>
         <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
             <chartAxisRange>Auto</chartAxisRange>
             <componentType>Bar</componentType>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Region__c</column>
+            </dashboardFilterColumns>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Machine_Model__c</column>
+            </dashboardFilterColumns>
+            <drillEnabled>false</drillEnabled>
+            <drillToDetailEnabled>false</drillToDetailEnabled>
+            <enableHover>false</enableHover>
+            <expandOthers>false</expandOthers>
             <footer>Breakdowns in the last 12 months</footer>
+            <groupingSortProperties/>
             <header>Quality</header>
             <report>EquipCare_360/Machine_Failures_by_Model</report>
+            <showPercentage>false</showPercentage>
+            <showPicturesOnCharts>false</showPicturesOnCharts>
+            <showValues>false</showValues>
             <sortBy>RowValueDescending</sortBy>
+            <sortLegendValues>false</sortLegendValues>
             <title>Failures by Model</title>
+            <useReportChart>false</useReportChart>
         </components>
     </middleSection>
+    <owner>23p61a67f2.3fe63d84ec0a@agentforce.com</owner>
     <rightSection>
         <columnSize>Medium</columnSize>
         <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
             <componentType>Metric</componentType>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c.Region__c</column>
+            </dashboardFilterColumns>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c.Machine_Model__c</column>
+            </dashboardFilterColumns>
             <footer>Flagged by the 3-failures rule</footer>
+            <groupingSortProperties/>
             <header>Quality</header>
             <indicatorBreakpoint1>10.0</indicatorBreakpoint1>
             <indicatorBreakpoint2>25.0</indicatorBreakpoint2>
@@ -86,11 +208,19 @@
             <indicatorLowColor>#C23934</indicatorLowColor>
             <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
             <report>EquipCare_360/Repeat_Failure_Machines</report>
-            <title>Repeat-Failure Machines</title>
+            <showRange>false</showRange>
         </components>
         <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
             <componentType>Metric</componentType>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Region__c</column>
+            </dashboardFilterColumns>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Machine_Model__c</column>
+            </dashboardFilterColumns>
             <footer>Cases the 4-hour escalation caught</footer>
+            <groupingSortProperties/>
             <header>Service level</header>
             <indicatorBreakpoint1>10.0</indicatorBreakpoint1>
             <indicatorBreakpoint2>25.0</indicatorBreakpoint2>
@@ -98,18 +228,36 @@
             <indicatorLowColor>#C23934</indicatorLowColor>
             <indicatorMiddleColor>#FFB75D</indicatorMiddleColor>
             <report>EquipCare_360/SLA_Breaches_4_Hour_Escalations</report>
-            <title>SLA Breaches</title>
+            <showRange>false</showRange>
         </components>
         <components>
+            <autoselectColumnsFromReport>true</autoselectColumnsFromReport>
             <chartAxisRange>Auto</chartAxisRange>
             <componentType>Donut</componentType>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Region__c</column>
+            </dashboardFilterColumns>
+            <dashboardFilterColumns>
+                <column>Installed_Machine__c$Machine_Model__c</column>
+            </dashboardFilterColumns>
+            <drillEnabled>false</drillEnabled>
+            <drillToDetailEnabled>false</drillToDetailEnabled>
+            <enableHover>false</enableHover>
+            <expandOthers>false</expandOthers>
             <footer>Critical 0-40, Warning 41-70, Healthy 71-100</footer>
+            <groupingSortProperties/>
             <header>Condition</header>
             <report>EquipCare_360/Machine_Risk_Tiers</report>
+            <showPercentage>false</showPercentage>
+            <showTotal>false</showTotal>
+            <showValues>false</showValues>
             <sortBy>RowValueDescending</sortBy>
+            <sortLegendValues>false</sortLegendValues>
             <title>Machine Risk Tiers</title>
+            <useReportChart>false</useReportChart>
         </components>
     </rightSection>
+    <runningUser>23p61a67f2.3fe63d84ec0a@agentforce.com</runningUser>
     <textColor>#000000</textColor>
     <title>EquipCare 360 Executive Dashboard</title>
     <titleColor>#000000</titleColor>

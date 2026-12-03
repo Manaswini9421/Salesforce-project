@@ -17,7 +17,7 @@ build was metadata-first rather than click-first.
 | 4 | 5 (second half) | A case reaches the queue; an unassigned case escalates after 4 hours; part usage reduces stock | ✅ |
 | 5 | 6 | Abnormal reading creates one preventive case; the third breakdown flags the machine | ✅ |
 | 6 | 7 | Every row in Step 7.10 passes | ✅ except the utility-bar placement |
-| 7 | 8–9 | Login As table passes; dashboard numbers match | ✅ at record level; persona screenshots and two dashboard filters outstanding |
+| 7 | 8–9 | Login As table passes; dashboard numbers match | ✅ at record level; persona screenshots outstanding |
 | 8 | 10–11 | 90% coverage; demo under 12 minutes | ✅ 96% coverage; demo not yet rehearsed |
 
 **The one rule worth repeating:** never build Apex before the data and Flows exist. Part 6
@@ -97,7 +97,7 @@ written in.
 
 ### Analytics and testing
 - [x] 14 reports (the guide asks for nine) and one dashboard with nine components
-- [ ] The dashboard's **Region** and **Machine Model** filters — editor-only step
+- [x] The dashboard's **Region** and **Machine Model** filters, deployed as metadata
 - [x] Coverage above 90% — **96%**, 78 tests, all passing
 
 ### Presentation
@@ -112,7 +112,6 @@ written in.
 |---|---|---|
 | Utility-bar placement | Three routes exhausted: the Metadata API rejects every property combination, App Builder refuses UtilityBar pages, and App Manager's Edit opens a blocked popup | Manual, in App Manager |
 | Four persona screenshots | Each needs a licence rotation and a signed-in browser | Manual, one persona at a time |
-| Two dashboard filters | The Metadata API rejects what the editor allows — `CaseList` has no Region field | Manual, in the dashboard editor |
 | Part 9 and 10 screenshots | The browser pane is signed out | Sign in, then they can be taken |
 | JDK 17 or 21 | `JAVA_HOME` points at a deleted Android Studio folder, so the Apex language server cannot start | Install a JDK |
 | Demo rehearsal | Needs a person, not a script | — |

@@ -142,7 +142,7 @@ December 2026**, so EQ-1001's warranty ends on **31 December 2026** — a few we
 | 8:30 | Predictive maintenance | Open EQ-1001's **Health** tab; press **Normal**, then **Abnormal** | "Simulated IoT reading. The score falls into the red and a Preventive Maintenance case appears. The thresholds live in Custom Metadata, so an admin changes them without code." |
 | 10:00 | Spare parts | Add a Service Part Usage of **SP-014** on a visit; open the **Inventory Desk** | "Using a part writes a stock transaction and reduces stock; the low-stock alert fires." |
 | 10:45 | Security proof | Login As **Manaswini Prathuru** (Service Engineer): only her cases, no AMC tab, no dashboard | "Least privilege, enforced by sharing rules and permission sets." |
-| 11:30 | Finale | Open the **Executive Dashboard** | "Revenue, renewals due, SLA breaches and repeat-failure models on one screen." |
+| 11:30 | Finale | Open the **Executive Dashboard**, then filter by **Region** | "Revenue, renewals due, SLA breaches and repeat-failure models — for one region or all." |
 
 If something fails live, say so calmly, show the matching record in the data, and move on.
 Evaluators mark recovery well.

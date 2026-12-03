@@ -37,7 +37,7 @@ assumptions.
 | AMC Renewals Due (Next 90 Days) | 5 | Active contracts ending inside 90 days |
 | AMC Renewal Rate | 6 | Summary formula, grouped by region |
 | Machine Failures by Model | **7** | Six loaded breakdowns plus the EQ-1009 one raised in Part 7 |
-| Open Service Cases by Priority | **8** | Matches the open Case count exactly |
+| Open Service Cases by Priority | **8** | Matches the open Case count exactly; rebuilt on `Machines_with_Cases__c` so the filters reach it (finding 6) |
 | Engineer Performance and First-Time Fix | 0 | Correct: no visit is `Completed` yet |
 | Spare-Parts Consumption and Low Stock | 0 | Correct: the Part 7 part-usage test was rolled back |
 | SLA Breaches (4-Hour Escalations) | **7** | Exactly the seven breached Cases |
@@ -64,8 +64,8 @@ chart for AMC revenue by region, a bar chart for failures by model, and donuts f
 cases by priority and machine risk tiers. `dashboardType` is **LoggedInUser**, so each
 viewer sees only the records their permissions allow and the security model stays honest.
 
-The **Region and Machine Model filters are not in the metadata** — see finding 6. They are
-two short steps in the dashboard editor.
+Both **Region** and **Machine Model** filters are in the metadata and deployed — see
+finding 6 for what it took. Selecting a region re-runs all nine components.
 
 ---
 
@@ -125,13 +125,27 @@ invalid or not supported"*. The 1/0 conversion moved onto the object as a formul
 `First_Time_Fix_Num__c`, and the summary formula sums that instead. Same result, one field
 more.
 
-**6. A dashboard filter cannot be deployed unless every component can be filtered.**
-`dashboardFilterColumns` belongs on each **component**, not on the filter — and Salesforce
-rejects the dashboard with *"Missing dashboardFilterColumn"* if any report-based component
-lacks one. Open Cases by Priority is built on the standard Cases report type, which has no
-Region field, so the Region filter cannot be expressed in metadata at all. **The dashboard
-editor is happy with this mismatch — it simply leaves that component unfiltered, exactly as
-the guide describes — but the Metadata API is not.** The filters are therefore a UI step.
+**6. A dashboard filter cannot be deployed unless *every* component can be filtered.**
+`dashboardFilterColumns` belongs on each **component**, not on the filter, and the mapping
+is **positional**: the Nth `dashboardFilterColumns` on a component is the Nth
+`dashboardFilters` on the dashboard. Salesforce rejects the whole dashboard with
+*"Missing dashboardFilterColumn"* if a single component is short an entry — leaving one out
+is not allowed, even at the end of the list.
+
+Open Cases by Priority was built on the standard `CaseList` report type, which has no route
+to the machine and therefore no Region or Machine Model field. **The dashboard editor is
+happy with that mismatch — it simply marks the component "not affected by this filter" —
+but the Metadata API is not.**
+
+The fix was to rebuild that one report on `Machines_with_Cases__c`, the custom report type
+the other case components already use. All eight open cases have a machine, so the inner
+join changes nothing: the report still returns **8** (5 High, 2 Medium, 1 Low), verified by
+running it through `Reports.ReportManager` after the deploy. With all nine components on a
+machine-based report type, both filters deploy.
+
+The column name differs by report type, which `scripts/metadata/add_dashboard_filters.py`
+handles: a custom report type uses `Installed_Machine__c$Region__c`, a standard object
+report uses `Installed_Machine__c.Region__c` — a dollar sign against a dot.
 
 **7. Small limits worth knowing.** A report **name** is capped at 40 characters (the
 guide's "Engineer Performance and First-Time Fix Rate" is 43, so it is shortened here) and
@@ -156,7 +170,6 @@ components need both `sortBy` and `chartAxisRange`.
 
 ## Still to do in Part 9
 
-- [ ] Region and Machine Model dashboard filters — two steps in the dashboard editor (finding 6)
 - [ ] Screenshots of the dashboard and a couple of reports
 
 ## Checkpoint — end of Part 9
@@ -166,4 +179,4 @@ components need both `sortBy` and `chartAxisRange`.
 - [x] Both Step 9.3 techniques present: two summary formulas and a bucket field
 - [x] Executive Dashboard with nine components, run as the logged-in user
 - [x] Folders shared with Executives and Service Managers, not with engineers
-- [ ] Dashboard filters (UI step)
+- [x] Region and Machine Model dashboard filters, deployed as metadata
