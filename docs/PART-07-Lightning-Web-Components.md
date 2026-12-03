@@ -58,7 +58,7 @@ metadata rather than clicked in Setup.
 | **Installed Machine record page** | A **Details / Timeline / Health** tabset in the main region, and `machineQrCode` in the right sidebar |
 | **Service Control Room** (App Page + tab) | `machineScanner`, then `engineerAssignmentBoard` |
 | **Inventory Desk** (App Page + tab) | `sparePartsInventory` |
-| Utility bar | **Not placed** — see finding 3 |
+| Utility bar | **Placed** — `Scan Machine`, `utility:search` (finding 3) |
 
 The Part 3 record page had no tabs; the four field sections were moved into a **Details**
 tab so the two new tabs sit beside them rather than below the fields.
@@ -114,24 +114,38 @@ sidebar. Nothing was wrong: opening it in a fresh browser tab showed the tabs co
 The same session-level caching hit the Quote layout in Part 6. **Do not conclude the
 metadata is broken from a blank page; reload in a new tab first.**
 
-**3. Utility bar items resist metadata deployment.** Placing `machineScanner` on the
-utility bar needs properties on the component instance, but `height`, `icon` and `width`
-are each rejected as *"Invalid property … in component [c:machineScanner]"*, while
-omitting them fails with *"missing required decorator property [label]"* — and supplying
-`label` alone is then itself called invalid. App Builder refuses to open a UtilityBar page
-at all. The component is placed on the **Service Control Room** App Page instead, which
-the guide explicitly allows ("it also works on an App Page for a projector demo"). To add
-it to the utility bar as well: Setup → App Manager → EquipCare 360 → Edit → Utility Items
-→ Add → Machine Scanner.
+**3. A utility bar item's label and icon are `decorator` properties, not component
+properties.** This one took three attempts to see. Placing `machineScanner` on the utility
+bar needs `label` and `icon` on the component instance, but setting them the ordinary way
+gives *"Invalid property [label] in component [c:machineScanner]"*, and leaving them out
+gives *"missing required decorator property [label]"*. Both messages are true at once,
+which is what made it look unsolvable.
 
-Revisited on 3 December with a signed-in browser, and blocked three ways: declaring `label`
-in a `lightning__UtilityBar` `targetConfig` (plus an `@api label` on the component) still
-produced *"missing required decorator property [label]"* on the FlexiPage; App Builder
-refuses to open a UtilityBar page at all; and App Manager's **Edit** opens the app wizard
-in a popup, which the browser pane blocks. The `targetConfig` could not then be removed
-again — *"You can't remove the property tag named 'label' … The component is in use on one
-or more Lightning pages"* — so it stays, declared and harmless. The one remaining route is
-a human clicking through App Manager.
+The answer is the optional `<type>` element on `componentInstanceProperties`. A property
+with no `type` is a **pass-through** property and must be an `@api` field the component
+declares; a property marked `decorator` is one the *utility bar* consumes — the label on
+the button, the icon beside it. So:
+
+```xml
+<componentInstanceProperties>
+    <name>label</name>
+    <type>decorator</type>
+    <value>Scan Machine</value>
+</componentInstanceProperties>
+```
+
+Deployed and confirmed by retrieving the page back out of the org. Two caveats:
+
+- `panelWidth` and `panelHeight` are **not** valid decorators here — *"Invalid decorator
+  property panelHeight"*. Only `label` and `icon` are accepted, so the panel keeps its
+  default size.
+- The `label` property declared in the component's `lightning__UtilityBar` `targetConfig`,
+  added during an earlier attempt, **cannot be removed** while the component sits on a
+  Lightning page: *"You can't remove the property tag named 'label' … The component is in
+  use on one or more Lightning pages"*. It stays, declared and harmless.
+
+The component is also on the **Service Control Room** App Page, which the guide explicitly
+allows ("it also works on an App Page for a projector demo"), so it is reachable two ways.
 
 **4. A new tab is invisible if the user has personalised the app navigation.** After
 deploying both tabs into `CustomApplication EquipCare_360`, `/lightning/n/Service_Control_Room`
@@ -211,6 +225,6 @@ Static Resource and draw the code locally.
 
 - [x] Five Apex controllers and five components deployed (six bundles)
 - [x] Components placed on the record page and two App Pages
-- [ ] **Utility bar** — not deployable by any route found; one manual step in App Manager (finding 3)
+- [x] **Utility bar** — `machineScanner` placed as a decorator-typed item (finding 3)
 - [x] Every test in Step 7.10 passes, including the Abnormal reading test
 - [x] Committed to Git

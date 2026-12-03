@@ -16,7 +16,7 @@ build was metadata-first rather than click-first.
 | 3 | 5 (first half) | Closed Won creates a machine; both 90-day Flows run; approval routes to the Manager | ✅ |
 | 4 | 5 (second half) | A case reaches the queue; an unassigned case escalates after 4 hours; part usage reduces stock | ✅ |
 | 5 | 6 | Abnormal reading creates one preventive case; the third breakdown flags the machine | ✅ |
-| 6 | 7 | Every row in Step 7.10 passes | ✅ except the utility-bar placement |
+| 6 | 7 | Every row in Step 7.10 passes | ✅ |
 | 7 | 8–9 | Login As table passes; dashboard numbers match | ✅ at record level; persona screenshots outstanding |
 | 8 | 10–11 | 90% coverage; demo under 12 minutes | ✅ 96% coverage; demo not yet rehearsed |
 
@@ -47,6 +47,7 @@ written in.
 |---|---|---|
 | ★ Deploy succeeds, record page renders **completely blank** | Lightning session cache | Open a fresh browser tab. Nothing is wrong with the metadata. |
 | ★ FlexiPage: "Facet … is not used anywhere" | A **wrong property name**, not a missing facet | The tab component is `flexipage:tab` with `body` + `title`. A FlexiPage reports a bad property as an unused facet. |
+| ★ Utility bar: "missing required decorator property [label]" **and** "Invalid property [label]" | The property needs `<type>decorator</type>` | A decorator property is consumed by the utility bar; a pass-through one must be an `@api` field |
 | ★ Apex deploy blocked: "allow deployments with Apex jobs" | A scheduled job is running | Deploy `DeploymentSettings.doesSkipAsyncApexValidation = true` |
 | ★ Permission set: "Element fieldPermissions is duplicated" | Ordering | All `fieldPermissions` must be grouped **before** `objectPermissions` |
 | ★ Permission set: "Invalid field permission field name BillingPostalCode" | Compound sub-field | Filter out anything with a `compoundFieldName` |
@@ -88,7 +89,7 @@ written in.
 ### Apex and LWC
 - [x] Six services, handlers, batch, scheduler, Custom Metadata thresholds
 - [x] Five LWC components working on pages (six bundles; the sixth is the QR code)
-- [ ] `machineScanner` in the app's **utility bar** — manual step, App Manager → EquipCare 360 → Edit → Utility Items
+- [x] `machineScanner` in the app's **utility bar**, deployed as metadata
 
 ### Security
 - [x] OWD, roles, sharing rules, five permission sets
@@ -110,7 +111,6 @@ written in.
 
 | Item | Why it is open | Who can close it |
 |---|---|---|
-| Utility-bar placement | Three routes exhausted: the Metadata API rejects every property combination, App Builder refuses UtilityBar pages, and App Manager's Edit opens a blocked popup | Manual, in App Manager |
 | Four persona screenshots | Each needs a licence rotation and a signed-in browser | Manual, one persona at a time |
 | Part 9 and 10 screenshots | The browser pane is signed out | Sign in, then they can be taken |
 | JDK 17 or 21 | `JAVA_HOME` points at a deleted Android Studio folder, so the Apex language server cannot start | Install a JDK |

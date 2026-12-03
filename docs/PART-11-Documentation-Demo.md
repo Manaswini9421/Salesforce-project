@@ -176,7 +176,6 @@ Say these before they are asked.
 | **QR image from a public service** | The machine code leaves the org in the image URL. Production would bundle a QR library as a static resource. |
 | **Developer Edition licence ceiling** | Four Salesforce licences, three taken. The five personas are created inactive and rotated; the Login As evidence was collected one persona at a time. |
 | **Single currency, single time zone** | INR and IST only, by design. |
-| **The utility bar entry for the scanner is manual** | The `machineScanner` component is deployed and works on its page; placing it in the app's utility bar is the one step the Metadata API would not take — App Manager → EquipCare 360 → Edit → Utility Items. |
 | **Two dashboard filters are editor-only** | Region and Machine Model filters are added in the dashboard editor; the Metadata API rejects what the editor allows, because `CaseList` has no Region field to filter on. |
 | **Two classes sit below 90%** | `TriggerHandler` (76%) and `SparePartsController` (86%). The uncovered lines are trigger contexts no trigger in the project uses, and a `catch` that only fires if the SOQL itself fails. Overall coverage is **96%**. |
 
