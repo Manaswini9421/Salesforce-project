@@ -1,10 +1,13 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { getBarcodeScanner } from 'lightning/mobileCapabilities';
 import findByCode from '@salesforce/apex/MachineLookupController.findByCode';
 
 export default class MachineScanner extends NavigationMixin(LightningElement) {
+    // Design-time property the utility bar target requires; unused on an App Page.
+    @api label;
+
     code = '';
     isLoading = false;
     scanner;

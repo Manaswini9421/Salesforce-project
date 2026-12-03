@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Grants Set Audit Fields upon Record Creation so historical records can be loaded with their real CreatedDate. Assign for the load, then unassign. Requires the org preference of the same name (Setup - User Interface), which is not deployable metadata.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Data Load Admin</label>
+    <userPermissions>
+        <enabled>true</enabled>
+        <name>CreateAuditFields</name>
+    </userPermissions>
+</PermissionSet>

@@ -200,7 +200,7 @@ The skills loaded cleanly, which incidentally re-proves the Part 3 validation ru
 
 **145 records loaded in total, 0 failures on the final run.**
 
-### One item carried forward
+### Step 4.3 — back-dated Cases (completed 3 December 2026)
 
 **Step 4.3 — back-dated Cases.** The ten Cases loaded without their `CreatedDate`, so they all show as created today. Every checkpoint number is unaffected, but the Part 6 demo is weaker: with real dates, one Case falls *outside* the 90-day window and proves the rolling count is exact rather than just counting everything.
 
@@ -216,4 +216,31 @@ sf data delete bulk --sobject Case --file cases.csv --wait 10
 sf data import bulk --sobject Case --file data/08_cases.csv --wait 10
 ```
 
-The blocker is that the org preference in step 1 is **not exposed as deployable metadata** — it exists only on that Setup page — and the browser was unusable throughout this part.
+The blocker was that the org preference in step 1 is **not exposed as deployable metadata**. That was confirmed rather than assumed: `Settings:UserInterface` retrieves 22 keys and none of them is this one, and deploying a permission set containing `CreateAuditFields` fails with **"Unknown user permission: CreateAuditFields"** until the preference is ticked. The permission does not exist in the org before then.
+
+**What was actually done.** The preference was ticked in Setup, `Data_Load_Admin.permissionset` deployed and assigned, the ten loaded Cases deleted (matched on subject, so the Cases that Apex and the Flows had created since were left alone), and `data/08_cases.csv` reloaded — **10 of 10, 0 failures**. The permission set was then **unassigned**: the ability to forge `CreatedDate` is not something to leave switched on, and Part 8's whole argument is least privilege. It stays in the repo to re-assign for the next load.
+
+The dates are now real:
+
+| Created | Case | Machine | Type |
+|---|---|---|---|
+| 18 Sep 2026 | 00001046 | EQ-1007 | Breakdown |
+| 03 Oct 2026 | 00001049 | EQ-1005 | Breakdown |
+| 08 Oct 2026 | 00001052 | EQ-1003 | Preventive Maintenance |
+| 23 Oct 2026 | 00001047 | EQ-1007 | Breakdown |
+| 02 Nov 2026 | 00001051 | EQ-1001 | Breakdown |
+| 07 Nov 2026 | 00001053 | EQ-1006 | Preventive Maintenance |
+| 12 Nov 2026 | 00001050 | EQ-1005 | Breakdown |
+| 20 Nov 2026 | 00001048 | EQ-1007 | Breakdown |
+| 24 Nov 2026 | 00001054 | EQ-1010 | Preventive Maintenance |
+| 27 Nov 2026 | 00001055 | EQ-1009 | Mechanical |
+
+Re-running `MachineFailureService.evaluate` against those real dates gives **EQ-1007 three breakdowns in 90 days (flagged), EQ-1005 two (not flagged), EQ-1001 one (not flagged)** — the same verdicts as before, but for the first time the rolling window is doing real work instead of counting records that were all created the same morning. All the Part 4 checkpoint numbers still hold: 20 machines, 10 AMC contracts, 30 readings, 2 low-stock parts.
+
+### A defect the reload exposed
+
+Reloading put every Case through Flow 3, which had **no entry criteria at all** — it queued any new Case with a machine, including the six loaded as already `Closed`. Six closed Cases landed in the live Unassigned Service Cases queue, and because their `CreatedDate` is weeks in the past the 4-hour SLA scheduled path fired immediately and marked them breached.
+
+Flow 3 now carries `Status != Closed` on its start element, and the six rows were repaired (`scripts/apex/part4_step43_fix_closed_cases.apex`). The seven genuinely open, genuinely old unassigned Cases are left flagged as breached, because that is true.
+
+**The general lesson:** a record-triggered Flow written for live data behaves differently when a data load replays history through it. Any Flow that routes, escalates or notifies on create needs an entry condition that excludes records loaded in a terminal state.

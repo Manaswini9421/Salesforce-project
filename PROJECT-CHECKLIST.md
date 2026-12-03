@@ -40,7 +40,7 @@ Checkpoint items from the guide:
 
 Also outstanding (not a checkpoint item, but needed by Part 6):
 
-- [ ] Install Java JDK 17 or 21 — required by the Apex language server in VS Code
+- [ ] Install Java JDK 17 or 21 — still missing; `JAVA_HOME` points at a deleted Android Studio folder
 - [ ] Install the Salesforce Extension Pack in VS Code (not verified)
 
 ## Part 2 — Data model (Week 1, D3–7) ✅ COMPLETE
@@ -75,7 +75,7 @@ Write-up: `docs/PART-03-Configuration.md` · Screenshots: `docs/screenshots/part
 - [x] Remove the EQ-9001 checkpoint record before Part 4 (`scripts/apex/checkpoint_test_machine_cleanup.apex`)
 - [x] *Part 7:* Timeline and Health tabs added to the Installed Machine page
 
-## Part 4 — Sample dataset and bulk load (Week 2, D4–7) 🟡 ALMOST DONE
+## Part 4 — Sample dataset and bulk load (Week 2, D4–7) ✅ COMPLETE
 
 Write-up: `docs/PART-04-Sample-Data.md` · Data: `data/` · Generator: `scripts/data/make_equipcare_data.py`
 
@@ -88,7 +88,8 @@ Write-up: `docs/PART-04-Sample-Data.md` · Data: `data/` · Generator: `scripts/
 - [x] All six Step 4.8 verification queries match
 - [x] Two genuine load failures captured in `data/load-results/` as troubleshooting evidence
 - [x] CSV folder committed to Git
-- [ ] **Step 4.3** — enable Set Audit Fields, then reload Cases with their back-dated `CreatedDate`
+- [x] **Step 4.3** — Set Audit Fields enabled, `Data_Load_Admin` deployed and assigned, 10 Cases reloaded with their real `CreatedDate`, permission set then unassigned
+- [x] Flow 3 gained `Status != Closed` entry criteria — the reload exposed that it queued historical closed Cases
 - [x] *Part 6 reminder:* do **not** filter on `Engineer__r.IsActive` in `EngineerAssignmentService` — four of the five engineers are inactive (honoured, and recorded as a comment in the class)
 Verification numbers all match (20 / 4 / 3 / 2 / 30).
 
@@ -141,8 +142,8 @@ Write-up: `docs/PART-07-Lightning-Web-Components.md` · Components: `force-app/m
 - [x] **Every row in Step 7.10 passes** (see the write-up for the one caveat on Assign)
 - [x] Simulate **Abnormal** drives EQ-1001 Healthy → Critical and raises a Preventive Case, live
 - [x] Test side effects reverted — Part 4 numbers still hold (30 readings, 2 low-stock parts)
-- [ ] **Utility bar** — `machineScanner` is on the Service Control Room page; adding it to the utility bar is one manual step in App Manager
-- [ ] *For the user:* the EquipCare 360 nav still shows a personalised 21-item list this session — next login, or nav pencil → Reset Navigation to Default
+- [ ] **Utility bar** — `machineScanner` is on the Service Control Room page. Three routes tried and blocked (see the Part 7 write-up); App Manager → EquipCare 360 → Edit → Utility Items → Add is the remaining path
+- [x] EquipCare 360 navigation — fixed; Service Control Room and Inventory Desk now appear as tabs in the app
 Every row in Step 7.10 passes.
 
 ## Part 8 — Multi-tier security (Week 7, D1–5) ⬜

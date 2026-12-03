@@ -8,4 +8,12 @@
         <target>lightning__HomePage</target>
         <target>lightning__UtilityBar</target>
     </targets>
+    <targetConfigs>
+        <!-- The utility bar requires a declared `label` property on the component before a
+             FlexiPage may set one. Salesforce will not let this tag be removed while the
+             component is placed on a Lightning page. -->
+        <targetConfig targets="lightning__UtilityBar">
+            <property name="label" type="String" label="Label" default="Machine Finder"/>
+        </targetConfig>
+    </targetConfigs>
 </LightningComponentBundle>

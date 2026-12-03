@@ -124,14 +124,24 @@ the guide explicitly allows ("it also works on an App Page for a projector demo"
 it to the utility bar as well: Setup → App Manager → EquipCare 360 → Edit → Utility Items
 → Add → Machine Scanner.
 
+Revisited on 3 December with a signed-in browser, and blocked three ways: declaring `label`
+in a `lightning__UtilityBar` `targetConfig` (plus an `@api label` on the component) still
+produced *"missing required decorator property [label]"* on the FlexiPage; App Builder
+refuses to open a UtilityBar page at all; and App Manager's **Edit** opens the app wizard
+in a popup, which the browser pane blocks. The `targetConfig` could not then be removed
+again — *"You can't remove the property tag named 'label' … The component is in use on one
+or more Lightning pages"* — so it stays, declared and harmless. The one remaining route is
+a human clicking through App Manager.
+
 **4. A new tab is invisible if the user has personalised the app navigation.** After
 deploying both tabs into `CustomApplication EquipCare_360`, `/lightning/n/Service_Control_Room`
 answered *"Page doesn't exist"* inside EquipCare 360 while working perfectly in the Sales
 app. The app metadata was correct — the nav bar's `* More` marker showed this user had a
 personalised 21-item navigation that predated the change. `isNavPersonalizationDisabled`
 is now **true** for the app, which is the right setting for a demo whose navigation must
-be predictable. An existing personalisation still lingers for the current session; it
-clears on next login, or via the pencil on the nav bar → **Reset Navigation to Default**.
+be predictable. **Confirmed fixed on the next login**: Service Control Room and Inventory
+Desk now appear as tabs inside EquipCare 360 (`7.9-service-control-room-tab-in-app.jpg`).
+The lingering personalisation only survives the session it was made in.
 
 **5. Lightning Page tabs also need profile tab visibility.** Deploying the `CustomTab` and
 adding it to the app is not enough — the tab defaults to Hidden on every profile.
@@ -201,6 +211,6 @@ Static Resource and draw the code locally.
 
 - [x] Five Apex controllers and five components deployed (six bundles)
 - [x] Components placed on the record page and two App Pages
-- [ ] **Utility bar** — not deployable; one manual step in App Manager (finding 3)
+- [ ] **Utility bar** — not deployable by any route found; one manual step in App Manager (finding 3)
 - [x] Every test in Step 7.10 passes, including the Abnormal reading test
 - [x] Committed to Git
