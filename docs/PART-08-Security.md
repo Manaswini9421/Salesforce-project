@@ -113,7 +113,7 @@ reports to whom. This also closes the Part 5 carry-over.
 | Persona | User | Role | Permission set | Group | Manager |
 |---|---|---|---|---|---|
 | Sales Executive | Ananya Rao | Sales Executive | EquipCare - Sales Executive | – | Karan Malhotra |
-| Service Engineer ×5 | Rakesh Patel, Neha Joshi, Vikram Singh, Pooja Mehta, Sanjay Kulkarni | Service Engineer | EquipCare - Service Engineer | Service Engineers | Karan Malhotra |
+| Service Engineer ×5 | Manaswini Prathuru, Neha Joshi, Vikram Singh, Pooja Mehta, Sanjay Kulkarni | Service Engineer | EquipCare - Service Engineer | Service Engineers | Karan Malhotra |
 | Service Manager | Karan Malhotra | Service Manager | EquipCare - Service Manager | Service Managers | Rohan Gupta |
 | Inventory Manager | Divya Menon | Inventory Manager | EquipCare - Inventory Manager | Inventory Managers | Rohan Gupta |
 | Executive | Rohan Gupta | Executive | EquipCare - Executive | Executives | – |
@@ -123,7 +123,7 @@ reports to whom. This also closes the Part 5 carry-over.
 ### The licence ceiling, again
 
 Developer Edition gives **four Salesforce licences and three are already spent** — two
-admin users and Rakesh Patel. So the four new personas were created **inactive**, which
+admin users and Manaswini Prathuru. So the four new personas were created **inactive**, which
 costs no licence, and Login As testing rotates **one persona active at a time**. This is
 the Part 1 workaround applied in earnest, and it is worth saying out loud in the viva: the
 security model is complete and provable, the edition just will not let five people be
@@ -133,12 +133,18 @@ logged-in-able at once.
 
 | Log in as | Try | Expected | Result |
 |---|---|---|---|
-| **Rakesh Patel** | Open Cases list | Only Cases he owns | ✅ "All Open Cases" shows **1** record, owner `rpatel`. The admin sees 8. |
+| **Manaswini Prathuru** | Open Cases list | Only Cases they own | ✅ "All Open Cases" shows **1** record, owner `mprathur`. The admin sees 8. |
 | | Open EQ-1001 | Visible; no Sale Value, Profit or cost fields | ✅ Machine opens via the sharing rule; the **Financials section renders completely empty**; no Edit button |
 | | Timeline | Visits and cases, **no AMC events** | ✅ Shows commissioning and warranty only — no AMC, and not even the EQ-1001 breakdown, because that Case belongs to someone else |
 | | Open AMC Contracts | Not available | ✅ "You don't have access to this record"; the tab is gone from the nav |
 
 Screenshots `8.1` to `8.4` in `docs/screenshots/part8/`.
+
+> **Note:** these four screenshots were taken before the first engineer was renamed from
+> Rakesh Patel to Manaswini Prathuru, so the Login As banner and the Case Owner Alias in
+> them still read the old name and `rpatel`. Everything else they show is unchanged — the
+> user Id, role, permission set and record access are all the same. Retake them when
+> convenient so the submission reads consistently.
 
 ### Record-level access, proved for all five personas
 
@@ -148,7 +154,7 @@ users, so `scripts/apex/part8_activate_persona.apex` rotates the one spare licen
 each persona in turn and `part8_verify_record_access.apex` reads the answer. No
 impersonation, no guessing:
 
-| Record | Rakesh (Engineer) | Karan (Service Mgr) | Divya (Inventory) | Ananya (Sales) | Rohan (Executive) |
+| Record | Manaswini (Engineer) | Karan (Service Mgr) | Divya (Inventory) | Ananya (Sales) | Rohan (Executive) |
 |---|---|---|---|---|---|
 | Installed Machine EQ-1001 | **Read** | **Edit** | None | None | **Read** |
 | Case *Tool changer jammed* (admin-owned) | **None** | **All** | None | None | **Read** |
@@ -158,12 +164,12 @@ impersonation, no guessing:
 
 Read that table against the blueprint:
 
-- The **engineer cannot read a Case he does not own** — the blueprint rule, at record level.
+- The **engineer cannot read a Case they do not own** — the blueprint rule, at record level.
 - The **Service Manager has `All` on that same Case** — Modify All reaching down past OWD.
 - **Only Sales reads AMC Contracts**, through the `AMC_To_Sales` rule. Layer 5 working.
 - The **Executive reads everything and edits nothing** — View All without View All Data.
 - The engineer reads EQ-1001 but **cannot edit it**, even though the sharing rule grants
-  Read/Write, because his object permission is Read. The guide predicted exactly this
+  Read/Write, because their object permission is Read. The guide predicted exactly this
   combination and it holds.
 
 ### Visual Login As rows still to capture
@@ -207,7 +213,7 @@ wraps every exception hides exactly the information you need when a persona misb
 
 **5. The timeline is sharing-aware for free.** The engineer's timeline omits the EQ-1001
 breakdown Case, not because of any code in the component, but because `WITH USER_MODE` on
-the Case query returns nothing he may read. Two users on the same record page genuinely
+the Case query returns nothing they may read. Two users on the same record page genuinely
 see different histories. That is a good thing to demonstrate live.
 
 **6. An object permission with no sharing path grants nothing — and one of those broke a

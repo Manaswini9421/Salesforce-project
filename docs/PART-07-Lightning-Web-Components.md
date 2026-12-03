@@ -72,8 +72,8 @@ tab so the two new tabs sit beside them rather than below the fields.
 | `machineTimeline` | Open EQ-1001 | **Pass.** Warranty ends 31 Dec 2026 badged *Upcoming*, breakdown Case 00001031 on 02 Dec 2026, commissioned 01 Jan 2026 — newest first |
 | `machineHealthDashboard` | Press **Abnormal** on EQ-1001 | **Pass.** Toast *Reading logged*, ring turned red, header chip flipped **Healthy → Critical**, score 25, reason *Temperature 109.2 vs limit 95.0; Vibration 8.16 vs limit 7.1*, and Preventive Maintenance Case **00001044** created |
 | | Press **Normal** | **Pass.** Back to Healthy, score 78, risk Low |
-| `engineerAssignmentBoard` | Breakdown Case on EQ-1009, open the board | **Pass.** Case 00001045 listed; selecting it ranked **Vikram Singh 84.0, Neha Joshi 80.0, Rakesh Patel 48.0** and stored three `Engineer_Allocation__c` rows |
-| | Press **Assign** | **Pass, with a caveat** — see finding 7. Assigning the top-ranked engineer fails because he is a deactivated user. Assigning the active engineer sets the Case to **Working**, owner **Rakesh Patel**, marks the other two allocations *Rejected*, and creates visit **SV-00004** scheduled for tomorrow 10:00 IST |
+| `engineerAssignmentBoard` | Breakdown Case on EQ-1009, open the board | **Pass.** Case 00001045 listed; selecting it ranked **Vikram Singh 84.0, Neha Joshi 80.0, Manaswini Prathuru 48.0** and stored three `Engineer_Allocation__c` rows |
+| | Press **Assign** | **Pass, with a caveat** — see finding 7. Assigning the top-ranked engineer fails because that user is deactivated. Assigning the active engineer sets the Case to **Working**, owner **Manaswini Prathuru**, marks the other two allocations *Rejected*, and creates visit **SV-00004** scheduled for tomorrow 10:00 IST |
 | `sparePartsInventory` | Toggle **Low stock only** | **Pass.** Only SP-019 *Vacuum Gasket* (2 of 8) and SP-014 *Vibration Sensor* (3 of 10) show, both red |
 | | Restock SP-014 by 20 | **Pass.** Stock 3 → 23 via an `In` transaction (IT-00005), low-stock flag cleared, badge fell **2 → 1** |
 | `machineQrCode` | Open any machine | **Pass.** QR image renders on the record page — the CSP Trusted Site is working |
@@ -159,7 +159,7 @@ distance during a demo.
 top-ranked engineer failed with **`INACTIVE_OWNER_OR_USER`**: four of the five engineers
 are deactivated to stay inside the Developer Edition's four-licence limit, and Salesforce
 refuses to make an inactive user a record owner. Ranking them is correct and deliberate —
-without them the algorithm has one candidate and nothing to demonstrate — but only Rakesh
+without them the algorithm has one candidate and nothing to demonstrate — but only Manaswini
 Patel can actually be assigned. `EngineerAssignmentService.assign` now checks `IsActive`
 first and throws a sentence the board can show, instead of a raw DML error. **This is a
 good thing to raise yourself in the viva:** it is a real constraint of the edition, the

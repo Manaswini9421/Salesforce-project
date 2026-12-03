@@ -134,7 +134,7 @@ counts untouched.
 ```
 --- Case 00001030 on EQ-1005 (Industrial Pump, Maharashtra)
 Sanjay Kulkarni = 100.00 | Skill 100, availability 100, location 100, workload 100
-Rakesh Patel    =  80.00 | Skill  80, availability 100, location  40, workload 100
+Manaswini Prathuru    =  80.00 | Skill  80, availability 100, location  40, workload 100
 Vikram Singh    =  72.00 | Skill  80, availability 100, location   0, workload 100
 Neha Joshi      =  60.00 | Skill   0, availability 100, location 100, workload 100
 Pooja Mehta     =  18.00 | Skill   0, availability   0, location  40, workload 100
@@ -143,13 +143,13 @@ Pooja Mehta     =  18.00 | Skill   0, availability   0, location  40, workload 1
 Neha Joshi      = 100.00 | Skill 100, availability 100, location 100, workload 100
 Vikram Singh    =  64.00 | Skill  60, availability 100, location   0, workload 100
 Sanjay Kulkarni =  60.00 | Skill   0, availability 100, location 100, workload 100
-Rakesh Patel    =  48.00 | Skill   0, availability 100, location  40, workload 100
+Manaswini Prathuru    =  48.00 | Skill   0, availability 100, location  40, workload 100
 Pooja Mehta     =  34.00 | Skill  40, availability   0, location  40, workload 100
 ```
 
 The guide's worked example reads *"Sanjay wins even with lower skill because he is
-local"*. It reproduces here on EQ-1005: **Rakesh Patel and Vikram Singh both hold skill 4
-on Industrial Pumps and both score 80 on skill, yet Rakesh beats Vikram 80 to 72 purely
+local"*. It reproduces here on EQ-1005: **Manaswini Prathuru and Vikram Singh both hold skill 4
+on Industrial Pumps and both score 80 on skill, yet Manaswini beats Vikram 80 to 72 purely
 because Gujarat neighbours Maharashtra while Rajasthan does not.** That 8-point gap is the
 location weight doing its job, and it is the cleanest way to explain weighted scoring in
 the viva.
@@ -256,7 +256,7 @@ Eight things worth recording, most of them absent from the guide.
 
 **1. The dataset's EQ-1009 is not the guide's EQ-1009.** The guide's Step 6.13 worked
 example describes EQ-1009 as an Air Compressor in Mumbai, Maharashtra, and predicts Sanjay
-92 / Rakesh 88 / Neha 84. This project's dataset was generated from the guide's written
+92 / Manaswini 88 / Neha 84. This project's dataset was generated from the guide's written
 *spec* because the sample zip was not available (Part 4), and the spec only required
 "EQ-1009 with a critical vibration" — which it has. Here EQ-1009 is a CNC Machine in
 Rajasthan with no open breakdown, so those three numbers cannot reproduce. The ranking
@@ -290,7 +290,7 @@ whole failure evaluation — including the nightly batch. Added a guard that fal
 schedule of `'0 0 1 * * ?'` registered a next fire time of **09:00 UTC**, which is 01:00
 *Pacific*, not 01:00 India. The cause: Part 1 set the **org default** to Asia/Kolkata and
 en_IN, but the admin user predates that change and was still on America/Los_Angeles and
-en_US — new users such as Rakesh Patel had picked up the India defaults correctly, which is
+en_US — new users such as Manaswini Prathuru had picked up the India defaults correctly, which is
 what made the gap easy to miss. The admin user was switched to Asia/Kolkata / en_IN and the
 job re-registered; it now fires at **19:30 UTC = 01:00 IST**. This also means every record
 page, date and currency in subsequent screenshots renders in Indian format, which Part 1's

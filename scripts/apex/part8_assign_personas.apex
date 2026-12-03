@@ -16,7 +16,7 @@ for (Group g : [SELECT Id, DeveloperName FROM Group WHERE Type = 'Regular']) {
 }
 
 List<String> engineers = new List<String>{
-    'Rakesh Patel', 'Neha Joshi', 'Vikram Singh', 'Pooja Mehta', 'Sanjay Kulkarni' };
+    'Manaswini Prathuru', 'Neha Joshi', 'Vikram Singh', 'Pooja Mehta', 'Sanjay Kulkarni' };
 
 Map<String, String> managerOf = new Map<String, String>{
     'Ananya Rao' => 'Karan Malhotra',

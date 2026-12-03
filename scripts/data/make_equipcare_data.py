@@ -274,9 +274,9 @@ write("09_maintenance_plans.csv",
 # Engineer__c is a lookup to User, so the Ids can only be filled in once the
 # five users exist. Paste each engineer's Id into the UserId column.
 SKILLS = [
-    ("Rakesh Patel", "Air Compressor", 5, 9.5, "Gujarat", "true"),
-    ("Rakesh Patel", "Industrial Pump", 4, 9.5, "Gujarat", "true"),
-    ("Rakesh Patel", "Vacuum Dryer", 3, 9.5, "Gujarat", "true"),
+    ("Manaswini Prathuru", "Air Compressor", 5, 9.5, "Gujarat", "true"),
+    ("Manaswini Prathuru", "Industrial Pump", 4, 9.5, "Gujarat", "true"),
+    ("Manaswini Prathuru", "Vacuum Dryer", 3, 9.5, "Gujarat", "true"),
     ("Neha Joshi", "CNC Machine", 5, 7.0, "Maharashtra", "true"),
     ("Neha Joshi", "Hydraulic Press", 4, 7.0, "Maharashtra", "true"),
     ("Neha Joshi", "Air Compressor", 3, 7.0, "Maharashtra", "true"),

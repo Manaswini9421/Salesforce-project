@@ -2,7 +2,7 @@
 // manager wiring for all nine users.
 //
 // Developer Edition gives four Salesforce licences and three are already spent (two admins
-// and Rakesh Patel), so the personas are created INACTIVE. An inactive user costs no
+// and Manaswini Prathuru), so the personas are created INACTIVE. An inactive user costs no
 // licence. Step 8.6 then activates exactly one at a time to run its Login As row.
 
 Id minAccess = [SELECT Id FROM Profile WHERE Name = 'Minimum Access - Salesforce' LIMIT 1].Id;

@@ -81,7 +81,7 @@ Write-up: `docs/PART-04-Sample-Data.md` · Data: `data/` · Generator: `scripts/
 
 - [x] Ten CSV files generated from the guide's spec, with dates relative to a reference day
 - [x] All 10 files loaded in order — **145 records, 0 failures**
-- [x] Five engineer Users created (Rakesh Patel active, four deactivated to free licences) and added to the Service Engineers group
+- [x] Five engineer Users created (Manaswini Prathuru active, four deactivated to free licences) and added to the Service Engineers group
 - [x] 15 Engineer_Skill__c records loaded, three per engineer
 - [x] All relationships resolved by External ID, no Salesforce Ids in the dataset
 - [x] Upsert proof: 11 rows in, account count 10 → 11, existing row updated not duplicated

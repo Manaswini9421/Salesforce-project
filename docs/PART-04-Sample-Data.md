@@ -154,7 +154,7 @@ Five engineer Users were created on the **Minimum Access - Salesforce** profile,
 
 | Engineer | Username | Active |
 |---|---|---|
-| Rakesh Patel | `rakesh.patel@equipcare.manaswini.demo` | ✅ **yes** |
+| Manaswini Prathuru | `manaswini.prathuru@equipcare.manaswini.demo` | ✅ **yes** |
 | Neha Joshi | `neha.joshi@equipcare.manaswini.demo` | deactivated |
 | Vikram Singh | `vikram.singh@equipcare.manaswini.demo` | deactivated |
 | Pooja Mehta | `pooja.mehta@equipcare.manaswini.demo` | deactivated |
@@ -164,7 +164,7 @@ Five engineer Users were created on the **Minimum Access - Salesforce** profile,
 
 Part 1 found only **2 free Salesforce licences**, and five users were needed. The Step 1.3 workaround was applied literally: create a user, then deactivate it before creating the next, because deactivating returns the licence while leaving every lookup to that user intact.
 
-End state: **3 of 4 licences used** (two System Administrators plus Rakesh Patel), leaving **one free** for rotating through the other personas in Part 8.
+End state: **3 of 4 licences used** (two System Administrators plus Manaswini Prathuru), leaving **one free** for rotating through the other personas in Part 8.
 
 All five were added to the **Service Engineers** public group, so the Part 5 notification Flows have a stable recipient.
 
@@ -176,7 +176,7 @@ Three machine-type skills per engineer, which is what the weighted assignment in
 
 | Engineer | Skills (level) | Base region |
 |---|---|---|
-| Rakesh Patel | Air Compressor (5), Industrial Pump (4), Vacuum Dryer (3) | Gujarat |
+| Manaswini Prathuru | Air Compressor (5), Industrial Pump (4), Vacuum Dryer (3) | Gujarat |
 | Neha Joshi | CNC Machine (5), Hydraulic Press (4), Air Compressor (3) | Maharashtra |
 | Vikram Singh | Hydraulic Press (5), Industrial Pump (4), CNC Machine (3) | Rajasthan |
 | Pooja Mehta | Vacuum Dryer (5), **Air Compressor (4) — unavailable**, CNC Machine (2) | Gujarat |

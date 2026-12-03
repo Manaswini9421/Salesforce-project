@@ -2,7 +2,7 @@
 // Developer Edition has four Salesforce licences and three are spent (two admins and
 // whoever is currently active), so exactly one persona can be logged-in-able at a time.
 // Edit TARGET, run, then use Login As on that user.
-String TARGET = 'Rakesh Patel';
+String TARGET = 'Manaswini Prathuru';
 
 List<User> personas = [SELECT Id, Name, IsActive FROM User
                        WHERE Username LIKE '%@equipcare.manaswini.demo'];

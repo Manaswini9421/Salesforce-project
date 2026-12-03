@@ -1,5 +1,5 @@
 // Step 7.10 - what the Assign button on the board calls.
-// Only Rakesh Patel is an active user: the other four engineers are deactivated to stay
+// Only Manaswini Prathuru is an active user: the other four engineers are deactivated to stay
 // inside the Developer Edition licence ceiling (Part 4), and Salesforce will not make an
 // inactive user a record owner. The guard in EngineerAssignmentService says so plainly.
 Case c = [SELECT Id, CaseNumber FROM Case WHERE CaseNumber = '00001045'];
@@ -12,7 +12,7 @@ try {
     System.debug('PASS inactive engineer refused: ' + e.getMessage());
 }
 
-User active = [SELECT Id, Name FROM User WHERE Name = 'Rakesh Patel' AND IsActive = true LIMIT 1];
+User active = [SELECT Id, Name FROM User WHERE Name = 'Manaswini Prathuru' AND IsActive = true LIMIT 1];
 EngineerAssignmentService.assign(c.Id, active.Id);
 
 Case after = [SELECT CaseNumber, Status, Owner.Name, Owner.Type FROM Case WHERE Id = :c.Id];
