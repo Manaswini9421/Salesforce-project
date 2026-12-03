@@ -1,0 +1,4196 @@
+{
+ "AMC_Contract__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastActivityDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Annual_Fee__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "End_Date__c",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Installed_Machine__c",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Renewal_Opp_Created__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Renewal_Priority_Score__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Start_Date__c",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Status__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Days_Remaining__c",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Region__c",
+   "permissionable": true,
+   "updateable": false
+  }
+ ],
+ "Account": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "MasterRecordId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "Name",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Type",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ParentId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingStreet",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingCity",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingState",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingPostalCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingCountry",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingStateCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingCountryCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingLatitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingLongitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingGeocodeAccuracy",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "BillingAddress",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingStreet",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingCity",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingState",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingPostalCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingCountry",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingStateCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingCountryCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingLatitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingLongitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingGeocodeAccuracy",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ShippingAddress",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Phone",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Fax",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AccountNumber",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Website",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "PhotoUrl",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Sic",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Industry",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AnnualRevenue",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "NumberOfEmployees",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Ownership",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "TickerSymbol",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Description",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Rating",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Site",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastActivityDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Jigsaw",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "JigsawCompanyId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CleanStatus",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AccountSource",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "DunsNumber",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Tradestyle",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "NaicsCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "NaicsDesc",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "YearStarted",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SicDesc",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "DandbCompanyId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OperatingHoursId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "CustomerPriority__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "SLA__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Active__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "NumberofLocations__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "UpsellOpportunity__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "SLASerialNumber__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "SLAExpirationDate__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Account_Code__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Region__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Case": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "MasterRecordId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CaseNumber",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ContactId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AccountId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AssetId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SourceId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ParentId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SuppliedName",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SuppliedEmail",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SuppliedPhone",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SuppliedCompany",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Type",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Status",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Reason",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Origin",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Subject",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Priority",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Description",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsClosed",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ClosedDate",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsEscalated",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ContactPhone",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ContactMobile",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ContactEmail",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ContactFax",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Comments",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "EngineeringReqNumber__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "SLAViolation__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Product__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "PotentialLiability__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Installed_Machine__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Machine_Model__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "SLA_Breached__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Contact": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "MasterRecordId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AccountId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "Name",
+   "custom": false,
+   "name": "LastName",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "Name",
+   "custom": false,
+   "name": "FirstName",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "Name",
+   "custom": false,
+   "name": "Salutation",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "OtherAddress",
+   "custom": false,
+   "name": "OtherStreet",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "OtherAddress",
+   "custom": false,
+   "name": "OtherCity",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "OtherAddress",
+   "custom": false,
+   "name": "OtherState",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "OtherAddress",
+   "custom": false,
+   "name": "OtherPostalCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "OtherAddress",
+   "custom": false,
+   "name": "OtherCountry",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "OtherAddress",
+   "custom": false,
+   "name": "OtherStateCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "OtherAddress",
+   "custom": false,
+   "name": "OtherCountryCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "OtherAddress",
+   "custom": false,
+   "name": "OtherLatitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "OtherAddress",
+   "custom": false,
+   "name": "OtherLongitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "OtherAddress",
+   "custom": false,
+   "name": "OtherGeocodeAccuracy",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OtherAddress",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "MailingAddress",
+   "custom": false,
+   "name": "MailingStreet",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "MailingAddress",
+   "custom": false,
+   "name": "MailingCity",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "MailingAddress",
+   "custom": false,
+   "name": "MailingState",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "MailingAddress",
+   "custom": false,
+   "name": "MailingPostalCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "MailingAddress",
+   "custom": false,
+   "name": "MailingCountry",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "MailingAddress",
+   "custom": false,
+   "name": "MailingStateCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "MailingAddress",
+   "custom": false,
+   "name": "MailingCountryCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "MailingAddress",
+   "custom": false,
+   "name": "MailingLatitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "MailingAddress",
+   "custom": false,
+   "name": "MailingLongitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "MailingAddress",
+   "custom": false,
+   "name": "MailingGeocodeAccuracy",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "MailingAddress",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Phone",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Fax",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "MobilePhone",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "HomePhone",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OtherPhone",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AssistantPhone",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ReportsToId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Email",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Title",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Department",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AssistantName",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LeadSource",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Birthdate",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Description",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastActivityDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastCURequestDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastCUUpdateDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "EmailBouncedReason",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "EmailBouncedDate",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsEmailBounced",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "PhotoUrl",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Jigsaw",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "JigsawContactId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CleanStatus",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IndividualId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsPriorityRecord",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ContactSource",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Level__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Languages__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Engineer_Allocation__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Assignment_Date__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Availability_Score__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Case__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Engineer__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Location_Score__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Match_Score__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Skill_Score__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Status__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Workload_Score__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Engineer_Skill__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Base_Region__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Engineer__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Is_Available__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Machine_Type__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Skill_Level__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Years_Experience__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Installed_Machine__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastActivityDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Commissioning_Date__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Customer__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Health_Status__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Machine_Code__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Machine_Model__c",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Machine_Seq__c",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Quality_Review_Flag__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Sale_Value__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Serial_Number__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Total_AMC_Revenue__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Total_Parts_Cost__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Warranty_Renewal_Opp_Created__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Machine_Type__c",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Region__c",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Warranty_End_Date__c",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Warranty_Status__c",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Total_Labour_Cost__c",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Profit__c",
+   "permissionable": true,
+   "updateable": false
+  }
+ ],
+ "Inventory_Transaction__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Spare_Part__c",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Quantity__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Service_Visit__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Transaction_Date__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Transaction_Type__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Lead": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "MasterRecordId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "Name",
+   "custom": false,
+   "name": "LastName",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "Name",
+   "custom": false,
+   "name": "FirstName",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "Name",
+   "custom": false,
+   "name": "Salutation",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Title",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Company",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "Address",
+   "custom": false,
+   "name": "Street",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "Address",
+   "custom": false,
+   "name": "City",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "Address",
+   "custom": false,
+   "name": "State",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "Address",
+   "custom": false,
+   "name": "PostalCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "Address",
+   "custom": false,
+   "name": "Country",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "Address",
+   "custom": false,
+   "name": "StateCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "Address",
+   "custom": false,
+   "name": "CountryCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "Address",
+   "custom": false,
+   "name": "Latitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "Address",
+   "custom": false,
+   "name": "Longitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "Address",
+   "custom": false,
+   "name": "GeocodeAccuracy",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Address",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Phone",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "MobilePhone",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Fax",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Email",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Website",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "PhotoUrl",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Description",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LeadSource",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Status",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Industry",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Rating",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AnnualRevenue",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "NumberOfEmployees",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsConverted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ConvertedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ConvertedAccountId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ConvertedContactId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ConvertedOpportunityId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsUnreadByOwner",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastActivityDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Jigsaw",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "JigsawContactId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CleanStatus",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CompanyDunsNumber",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "DandbCompanyId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "EmailBouncedReason",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "EmailBouncedDate",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IndividualId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsPriorityRecord",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "SICCode__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "ProductInterest__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Primary__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "CurrentGenerators__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "NumberofLocations__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Machine_Health__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Health_Score__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Installed_Machine__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Last_Assessment__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Reason__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Risk_Level__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Machine_Model__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Base_Price__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Machine_Type__c",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Model_Code__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Warranty_Months__c",
+   "permissionable": false,
+   "updateable": true
+  }
+ ],
+ "Machine_Reading__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Installed_Machine__c",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Operating_Hours__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Reading_Timestamp__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Temperature__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Vibration__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Maintenance_Plan__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Active__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Frequency__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Installed_Machine__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Next_Service_Date__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Overdue__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Opportunity": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AccountId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsPrivate",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Description",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "StageName",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Amount",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Probability",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ExpectedRevenue",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "TotalOpportunityQuantity",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CloseDate",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Type",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "NextStep",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LeadSource",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsClosed",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsWon",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ForecastCategory",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ForecastCategoryName",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CampaignId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "HasOpportunityLineItem",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Pricebook2Id",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastActivityDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "PushCount",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastStageChangeDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "Fiscal",
+   "custom": false,
+   "name": "FiscalQuarter",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "Fiscal",
+   "custom": false,
+   "name": "FiscalYear",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Fiscal",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ContactId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SyncedQuoteId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "HasOpenActivity",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "HasOverdueTask",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastAmountChangedHistoryId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastCloseDateChangedHistoryId",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "DeliveryInstallationStatus__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "TrackingNumber__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "OrderNumber__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "CurrentGenerators__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "MainCompetitors__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Machine_Model__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Source_AMC__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Source_Machine__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Quote": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OpportunityId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Pricebook2Id",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ContactId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "QuoteNumber",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsSyncing",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ShippingHandling",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Tax",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Status",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ExpirationDate",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Description",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Subtotal",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "TotalPrice",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LineItemCount",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingStreet",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingCity",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingState",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingPostalCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingCountry",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingStateCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingCountryCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingLatitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingLongitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "BillingAddress",
+   "custom": false,
+   "name": "BillingGeocodeAccuracy",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "BillingAddress",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingStreet",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingCity",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingState",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingPostalCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingCountry",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingStateCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingCountryCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingLatitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingLongitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "ShippingAddress",
+   "custom": false,
+   "name": "ShippingGeocodeAccuracy",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ShippingAddress",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "QuoteToAddress",
+   "custom": false,
+   "name": "QuoteToStreet",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "QuoteToAddress",
+   "custom": false,
+   "name": "QuoteToCity",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "QuoteToAddress",
+   "custom": false,
+   "name": "QuoteToState",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "QuoteToAddress",
+   "custom": false,
+   "name": "QuoteToPostalCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "QuoteToAddress",
+   "custom": false,
+   "name": "QuoteToCountry",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "QuoteToAddress",
+   "custom": false,
+   "name": "QuoteToStateCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "QuoteToAddress",
+   "custom": false,
+   "name": "QuoteToCountryCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "QuoteToAddress",
+   "custom": false,
+   "name": "QuoteToLatitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "QuoteToAddress",
+   "custom": false,
+   "name": "QuoteToLongitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "QuoteToAddress",
+   "custom": false,
+   "name": "QuoteToGeocodeAccuracy",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "QuoteToAddress",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "AdditionalAddress",
+   "custom": false,
+   "name": "AdditionalStreet",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "AdditionalAddress",
+   "custom": false,
+   "name": "AdditionalCity",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "AdditionalAddress",
+   "custom": false,
+   "name": "AdditionalState",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "AdditionalAddress",
+   "custom": false,
+   "name": "AdditionalPostalCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "AdditionalAddress",
+   "custom": false,
+   "name": "AdditionalCountry",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "AdditionalAddress",
+   "custom": false,
+   "name": "AdditionalStateCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "AdditionalAddress",
+   "custom": false,
+   "name": "AdditionalCountryCode",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "AdditionalAddress",
+   "custom": false,
+   "name": "AdditionalLatitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "AdditionalAddress",
+   "custom": false,
+   "name": "AdditionalLongitude",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "AdditionalAddress",
+   "custom": false,
+   "name": "AdditionalGeocodeAccuracy",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AdditionalAddress",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "BillingName",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ShippingName",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "QuoteToName",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AdditionalName",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Email",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Phone",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Fax",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "ContractId",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "AccountId",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Discount",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "GrandTotal",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CanCreateQuoteLineItems",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Proposed_Amount__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Source_AMC__c",
+   "permissionable": true,
+   "updateable": true
+  }
+ ],
+ "Service_Part_Usage__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Service_Visit__c",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Spare_Part__c",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Quantity_Used__c",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Unit_Cost_At_Use__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Total_Cost__c",
+   "permissionable": true,
+   "updateable": false
+  }
+ ],
+ "Service_Visit__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastActivityDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Installed_Machine__c",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Case__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Engineer__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "First_Time_Fix__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Labour_Cost__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Visit_Date__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Visit_Status__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Work_Done__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Parts_Cost__c",
+   "permissionable": true,
+   "updateable": false
+  }
+ ],
+ "Spare_Part__c": [
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Id",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "OwnerId",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "IsDeleted",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "Name",
+   "permissionable": false,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "CreatedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastModifiedById",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "SystemModstamp",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastActivityDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastViewedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": false,
+   "name": "LastReferencedDate",
+   "permissionable": false,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Available_Quantity__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Part_Code__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Reorder_Level__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Unit_Cost__c",
+   "permissionable": true,
+   "updateable": true
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Low_Stock__c",
+   "permissionable": true,
+   "updateable": false
+  },
+  {
+   "compound": "",
+   "custom": true,
+   "name": "Total_Used__c",
+   "permissionable": true,
+   "updateable": false
+  }
+ ]
+}

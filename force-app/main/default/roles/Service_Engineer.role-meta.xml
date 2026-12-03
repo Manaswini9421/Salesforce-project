@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>All five engineers share this role, so they cannot see each other.</description>
+    <mayForecastManagerShare>false</mayForecastManagerShare>
+    <name>Service Engineer</name>
+    <parentRole>Service_Manager</parentRole>
+</Role>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Machines_To_Engineers</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Installed Machine is Private, so engineers would see nothing. Every machine code starts with EQ-, so this shares them all with the Service Engineers group. Read/Write is needed because Service Visit and Machine Reading are Master-Detail children and follow the parent; the object permission in the engineer permission set still keeps the machine itself read-only.</description>
+        <label>Machines To Engineers</label>
+        <sharedTo>
+            <group>Service_Engineers</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Machine_Code__c</field>
+            <operation>contains</operation>
+            <value>EQ-</value>
+        </criteriaItems>
+    </sharingCriteriaRules>
+</SharingRules>

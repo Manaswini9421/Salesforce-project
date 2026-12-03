@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Inherits Cases, Allocations and Visits owned by Service Engineers.</description>
+    <mayForecastManagerShare>false</mayForecastManagerShare>
+    <name>Service Manager</name>
+    <parentRole>Executive</parentRole>
+</Role>

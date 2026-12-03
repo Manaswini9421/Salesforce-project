@@ -20,6 +20,6 @@
         <searchResultsAdditionalFields>Part_Code__c</searchResultsAdditionalFields>
         <searchResultsAdditionalFields>Available_Quantity__c</searchResultsAdditionalFields>
     </searchLayouts>
-    <sharingModel>ReadWrite</sharingModel>
+    <sharingModel>Read</sharingModel>
     <visibility>Public</visibility>
 </CustomObject>

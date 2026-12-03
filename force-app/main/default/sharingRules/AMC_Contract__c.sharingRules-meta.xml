@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>AMC_To_Sales</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Sales runs the renewals, so the Sales Executive role reads every AMC Contract. Engineers get no rule and no object permission, which is what keeps AMC pricing invisible to them.</description>
+        <label>AMC To Sales</label>
+        <sharedTo>
+            <role>Sales_Executive</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>Status__c</field>
+            <operation>notEqual</operation>
+            <value></value>
+        </criteriaItems>
+    </sharingCriteriaRules>
+</SharingRules>

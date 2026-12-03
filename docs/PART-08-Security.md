@@ -1,0 +1,198 @@
+# Part 8 — Multi-tier security model
+
+**Goal (guide):** make sure each persona sees only what their job needs, and prove it with
+Login As. This is evaluation metric **3**.
+
+Org: `orgfarm-b7bf90ecdb-dev-ed` · alias `equipcare`
+Generator: `scripts/metadata/gen_part8_permsets.py` · Screenshots: `docs/screenshots/part8/`
+
+---
+
+## The layers, from the outside in
+
+| Layer | Question it answers | Tool | Direction |
+|---|---|---|---|
+| 1. Object permissions | May this user work with this *type* of record? | Permission Sets | Grants |
+| 2. Field-level security | May this user see this *field*? | Permission Sets | Grants |
+| 3. Org-Wide Defaults | What may a user see in records they do **not** own? | Sharing Settings | Sets the floor |
+| 4. Role hierarchy | Do managers see their team's records? | Roles | Opens upwards |
+| 5. Sharing rules | Which extra groups see which records? | Sharing Settings | Opens sideways |
+| 6. Record locking | Can a record be changed right now? | Approval Process | Restricts |
+
+A user needs the object permission **and** access to the individual record to see a row.
+OWD is the floor; layers 4–6 can only open access, never close it. That is why the floor
+is set as low as is sensible and opened from there. The principle behind every choice is
+**least privilege**.
+
+---
+
+## Step 8.1 — Org-Wide Defaults ✅
+
+| Object | OWD | Why |
+|---|---|---|
+| Case, Opportunity, Installed_Machine__c, AMC_Contract__c, Engineer_Allocation__c | **Private** | Engineers must not see each other's Cases; pricing is sales-sensitive |
+| Account | Public Read Only | Everyone needs customer names; edits blocked by object permissions |
+| Contact | Controlled by Parent | Follows the Account |
+| Machine_Model__c, Spare_Part__c, Machine_Health__c, Maintenance_Plan__c, Engineer_Skill__c | Public Read Only | Reference data with nothing confidential |
+| Service_Visit__c, Machine_Reading__c, Service_Part_Usage__c, Inventory_Transaction__c | Controlled by Parent | Master-Detail children; cannot be changed |
+
+Deployed as `sharingModel` on each object, standard objects included — no Setup clicking.
+
+## Step 8.2 — Role hierarchy ✅
+
+```
+Executive
+├── Service Manager
+│   └── Service Engineer     (all five engineers share this one role)
+├── Sales Executive
+└── Inventory Manager
+```
+
+All five engineers sit in **one** role, and that is the mechanism behind "engineers cannot
+see each other's Cases": people in the same role do not see each other's Private records —
+only people *above* them do.
+
+## Step 8.3 — Sharing rules ✅
+
+| Rule | Object | Criteria | Shared with | Access |
+|---|---|---|---|---|
+| `Machines_To_Engineers` | Installed_Machine__c | `Machine_Code__c` contains `EQ-` | Public Group **Service Engineers** | Read/Write |
+| `AMC_To_Sales` | AMC_Contract__c | `Status__c` not equal to blank | Role **Sales Executive** | Read Only |
+
+The machine rule grants Read/Write because Service Visit and Machine Reading are
+Master-Detail children and follow the parent. The engineer permission set still keeps the
+machine itself read-only, so the effect is what the blueprint wants.
+
+## Step 8.4 — The persona matrix ✅
+
+Every persona gets the stock **Minimum Access - Salesforce** profile plus exactly one
+permission set. **No profile is cloned.** Permission sets are additive, auditable one at a
+time, and changeable without touching anyone else.
+
+Read back out of the org (`scripts/apex/part8_verify_matrix.apex`), the deployed matrix is
+exactly the guide's table:
+
+| Object | Sales Executive | Service Engineer | Service Manager | Inventory Manager | Executive |
+|---|---|---|---|---|---|
+| Lead | CRED | – | – | – | R VA |
+| Account | CRED | R | R | R | R VA |
+| Contact | CRED | R | R | – | R VA |
+| Opportunity | CRED | – | R | – | R VA |
+| Quote | CRED | – | RE | – | R VA |
+| Case | – | RE | CRED **MA** | – | R VA |
+| Machine_Model__c | R | R | R | R | R VA |
+| Installed_Machine__c | R | R | RE VA | R | R VA |
+| AMC_Contract__c | R | – | R | – | R VA |
+| Service_Visit__c | – | CRE | CRED | R | R VA |
+| Service_Part_Usage__c | – | CR | CRED | R | R VA |
+| Machine_Reading__c | R | R | CR | – | R VA |
+| Machine_Health__c | R | R | R | – | R VA |
+| Maintenance_Plan__c | – | R | CRED | – | R VA |
+| Engineer_Skill__c | – | – | CRED | – | R VA |
+| Engineer_Allocation__c | – | R | CRED **MA** | – | R VA |
+| Spare_Part__c | – | R | R | CRED | R VA |
+| Inventory_Transaction__c | – | – | R | CRED | R VA |
+
+**View All on an object is not View All Data.** No persona gets `ModifyAllData`,
+`ViewAllData`, `CustomizeApplication` or `ExportReport`.
+
+The five 🔒 financial fields are readable by **Service Manager and Executive only** —
+verified by querying `FieldPermissions` back from the org. Engineers, sales and inventory
+cannot see margin.
+
+## Step 8.5 — Users ✅
+
+Nine users: five engineers from Part 4 plus four new personas, all on Minimum Access with
+their role, permission set, public group and **Manager** set. The Manager field matters
+twice — it is the approver for the Part 5 Quote discount approval, and it documents who
+reports to whom. This also closes the Part 5 carry-over.
+
+| Persona | User | Role | Permission set | Group | Manager |
+|---|---|---|---|---|---|
+| Sales Executive | Ananya Rao | Sales Executive | EquipCare - Sales Executive | – | Karan Malhotra |
+| Service Engineer ×5 | Rakesh Patel, Neha Joshi, Vikram Singh, Pooja Mehta, Sanjay Kulkarni | Service Engineer | EquipCare - Service Engineer | Service Engineers | Karan Malhotra |
+| Service Manager | Karan Malhotra | Service Manager | EquipCare - Service Manager | Service Managers | Rohan Gupta |
+| Inventory Manager | Divya Menon | Inventory Manager | EquipCare - Inventory Manager | Inventory Managers | Rohan Gupta |
+| Executive | Rohan Gupta | Executive | EquipCare - Executive | Executives | – |
+
+**Login Access Policies** → *Administrators Can Log in as Any User* enabled.
+
+### The licence ceiling, again
+
+Developer Edition gives **four Salesforce licences and three are already spent** — two
+admin users and Rakesh Patel. So the four new personas were created **inactive**, which
+costs no licence, and Login As testing rotates **one persona active at a time**. This is
+the Part 1 workaround applied in earnest, and it is worth saying out loud in the viva: the
+security model is complete and provable, the edition just will not let five people be
+logged-in-able at once.
+
+## Step 8.6 — Login As 🟡 engineer done, four personas to go
+
+| Log in as | Try | Expected | Result |
+|---|---|---|---|
+| **Rakesh Patel** | Open Cases list | Only Cases he owns | ✅ "All Open Cases" shows **1** record, owner `rpatel`. The admin sees 8. |
+| | Open EQ-1001 | Visible; no Sale Value, Profit or cost fields | ✅ Machine opens via the sharing rule; the **Financials section renders completely empty**; no Edit button |
+| | Timeline | Visits and cases, **no AMC events** | ✅ Shows commissioning and warranty only — no AMC, and not even the EQ-1001 breakdown, because that Case belongs to someone else |
+| | Open AMC Contracts | Not available | ✅ "You don't have access to this record"; the tab is gone from the nav |
+| Ananya Rao, Karan Malhotra, Divya Menon, Rohan Gupta | their rows | — | ⬜ each needs a licence rotation |
+
+Screenshots `8.1` to `8.4` in `docs/screenshots/part8/`.
+
+---
+
+## Findings
+
+**1. A permission set that grants only *custom* fields leaves the persona blind, and the
+symptom is unreadable.** The first generator emitted `fieldPermissions` only for fields
+found in the repo's `objects/*/fields/` folders — i.e. the custom ones. Standard fields on
+Case, Account and Opportunity are permissionable too, and "Minimum Access - Salesforce"
+grants none of them. Logged in as the engineer, the Timeline component then failed with
+
+> **Variable does not exist: tmpVar1**
+
+which names no object, no field and no query. That is what a `WITH USER_MODE` SOQL query
+does when it selects a field the running user cannot read. The fix was to stop guessing
+from the repo and ask the org: `scripts/metadata/dump_field_describe.py` pulls every
+object's describe, and the generator now grants every field marked `permissionable`.
+Account alone has 57 of them, Quote 65.
+
+**2. Compound field components describe as permissionable but cannot be granted.**
+`Account.BillingPostalCode` and its siblings are parts of `BillingAddress`; naming one
+fails with *"Invalid field permission field name"*. They are filtered out by checking
+`compoundFieldName` in the describe. Access follows the parent compound field.
+
+**3. `Minimum Access - Salesforce` does not include Lightning Experience.** The first
+Login As landed on *"Lightning Experience is enabled for your organization, but not yet
+for you."* `LightningExperienceUser` is now in every persona permission set. Easy to miss,
+because the admin never sees it.
+
+**4. The AuraHandledException trap, again.** As in Part 7, the controller caught the real
+error and rethrew it as an `AuraHandledException`, so the browser, the network response
+and the Aura payload all carried only the useless message. The cause had to be reasoned
+out from what the persona lacked rather than read from a stack trace. **A controller that
+wraps every exception hides exactly the information you need when a persona misbehaves.**
+
+**5. The timeline is sharing-aware for free.** The engineer's timeline omits the EQ-1001
+breakdown Case, not because of any code in the component, but because `WITH USER_MODE` on
+the Case query returns nothing he may read. Two users on the same record page genuinely
+see different histories. That is a good thing to demonstrate live.
+
+---
+
+## Still to do in Part 8
+
+- [ ] Login As rows for Ananya Rao, Karan Malhotra, Divya Menon and Rohan Gupta — one
+      licence rotation each (activate → test → deactivate)
+- [ ] Step 8.7 hardening: `Simulate_IoT_Readings` custom permission, added to the Service
+      Manager set, and `machineHealthDashboard` wrapped so the Simulate buttons only
+      render for people allowed to press them
+- [ ] Security Matrix copied into the final documentation (the table above)
+
+## Checkpoint — end of Part 8
+
+- [x] OWD set as in Step 8.1; recalculation finished
+- [x] Role hierarchy built; engineers share one role
+- [x] Two sharing rules created
+- [x] Five permission sets built and assigned; **no profile cloned**
+- [ ] Every row of the Login As table checked, with screenshots — engineer done, four personas outstanding
+- [x] Security Matrix captured (the Step 8.4 table above, read back from the org)

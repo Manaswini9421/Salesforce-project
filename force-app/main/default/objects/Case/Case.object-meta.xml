@@ -7,4 +7,5 @@
         <skipRecordTypeSelect>false</skipRecordTypeSelect>
         <type>Flexipage</type>
     </actionOverrides>
+    <sharingModel>Private</sharingModel>
 </CustomObject>

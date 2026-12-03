@@ -146,7 +146,22 @@ Write-up: `docs/PART-07-Lightning-Web-Components.md` · Components: `force-app/m
 - [x] EquipCare 360 navigation — fixed; Service Control Room and Inventory Desk now appear as tabs in the app
 Every row in Step 7.10 passes.
 
-## Part 8 — Multi-tier security (Week 7, D1–5) ⬜
+## Part 8 — Multi-tier security (Week 7, D1–5) 🟡 ALMOST DONE
+
+Write-up: `docs/PART-08-Security.md` · Generator: `scripts/metadata/gen_part8_permsets.py` · Screenshots: `docs/screenshots/part8/`
+
+- [x] Org-Wide Defaults deployed as metadata — Private on Case, Opportunity, Installed Machine, AMC Contract, Engineer Allocation
+- [x] Role hierarchy: Executive > Service Manager > Service Engineer, plus Sales Executive and Inventory Manager
+- [x] All five engineers share **one** role — the mechanism behind "engineers cannot see each other's Cases"
+- [x] Two sharing rules: machines to the Service Engineers group, AMCs to the Sales Executive role
+- [x] **Five permission sets**, generated from the org's own field describe; no profile cloned
+- [x] Matrix read back out of the org and it matches the guide's Step 8.4 table row for row
+- [x] Financial fields readable by Service Manager and Executive only — verified by query
+- [x] Nine users with role, permission set, group and Manager (closes the Part 5 carry-over)
+- [x] Login Access Policies — Administrators Can Log in as Any User enabled
+- [x] Login As: **Service Engineer** — all four rows pass, 4 screenshots
+- [ ] Login As: Sales Executive, Service Manager, Inventory Manager, Executive — one licence rotation each
+- [ ] Step 8.7 hardening — `Simulate_IoT_Readings` custom permission and hiding the Simulate buttons
 Login As table passes.
 
 ## Part 9 — Reports and Executive Dashboard (Week 7, D6–7) ⬜
