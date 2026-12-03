@@ -47,15 +47,17 @@
                         </dl>
                     </div>
                 </div>
-                <div class="slds-var-m-top_medium">
-                    <p class="slds-text-title slds-var-m-bottom_x-small">Simulate IoT Reading (demo)</p>
-                    <lightning-button-group>
-                        <lightning-button label="Normal" data-scenario="Normal" onclick={handleSimulate}></lightning-button>
-                        <lightning-button label="Warning" data-scenario="Warning" onclick={handleSimulate}></lightning-button>
-                        <lightning-button label="Abnormal" variant="destructive" data-scenario="Abnormal"
-                            onclick={handleSimulate}></lightning-button>
-                    </lightning-button-group>
-                </div>
+                <template lwc:if={hasSimulatePermission}>
+                    <div class="slds-var-m-top_medium">
+                        <p class="slds-text-title slds-var-m-bottom_x-small">Simulate IoT Reading (demo)</p>
+                        <lightning-button-group>
+                            <lightning-button label="Normal" data-scenario="Normal" onclick={handleSimulate}></lightning-button>
+                            <lightning-button label="Warning" data-scenario="Warning" onclick={handleSimulate}></lightning-button>
+                            <lightning-button label="Abnormal" variant="destructive" data-scenario="Abnormal"
+                                onclick={handleSimulate}></lightning-button>
+                        </lightning-button-group>
+                    </div>
+                </template>
             </template>
         </div>
     </lightning-card>

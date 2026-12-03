@@ -58,6 +58,9 @@ only people *above* them do.
 |---|---|---|---|---|
 | `Machines_To_Engineers` | Installed_Machine__c | `Machine_Code__c` contains `EQ-` | Public Group **Service Engineers** | Read/Write |
 | `AMC_To_Sales` | AMC_Contract__c | `Status__c` not equal to blank | Role **Sales Executive** | Read Only |
+| `Parts_To_Inventory_Managers` | Spare_Part__c | `Part_Code__c` contains `SP-` | Public Group **Inventory Managers** | Read/Write |
+
+The third rule is **not in the guide**, and Step 8.6 cannot pass without it — see finding 6.
 
 The machine rule grants Read/Write because Service Visit and Machine Reading are
 Master-Detail children and follow the parent. The engineer permission set still keeps the
@@ -134,9 +137,39 @@ logged-in-able at once.
 | | Open EQ-1001 | Visible; no Sale Value, Profit or cost fields | ✅ Machine opens via the sharing rule; the **Financials section renders completely empty**; no Edit button |
 | | Timeline | Visits and cases, **no AMC events** | ✅ Shows commissioning and warranty only — no AMC, and not even the EQ-1001 breakdown, because that Case belongs to someone else |
 | | Open AMC Contracts | Not available | ✅ "You don't have access to this record"; the tab is gone from the nav |
-| Ananya Rao, Karan Malhotra, Divya Menon, Rohan Gupta | their rows | — | ⬜ each needs a licence rotation |
 
 Screenshots `8.1` to `8.4` in `docs/screenshots/part8/`.
+
+### Record-level access, proved for all five personas
+
+`UserRecordAccess` answers "what access does this user have to this record" — the combined
+verdict of OWD, the role hierarchy and the sharing rules. It reports only on **active**
+users, so `scripts/apex/part8_activate_persona.apex` rotates the one spare licence through
+each persona in turn and `part8_verify_record_access.apex` reads the answer. No
+impersonation, no guessing:
+
+| Record | Rakesh (Engineer) | Karan (Service Mgr) | Divya (Inventory) | Ananya (Sales) | Rohan (Executive) |
+|---|---|---|---|---|---|
+| Installed Machine EQ-1001 | **Read** | **Edit** | None | None | **Read** |
+| Case *Tool changer jammed* (admin-owned) | **None** | **All** | None | None | **Read** |
+| AMC Contract | None | None | None | **Read** | **Read** |
+| Spare Part SP-014 | Read | Read | **Edit** | None | **Read** |
+| Opportunity *Warranty Renewal EQ-1001* | None | None | None | None | **Read** |
+
+Read that table against the blueprint:
+
+- The **engineer cannot read a Case he does not own** — the blueprint rule, at record level.
+- The **Service Manager has `All` on that same Case** — Modify All reaching down past OWD.
+- **Only Sales reads AMC Contracts**, through the `AMC_To_Sales` rule. Layer 5 working.
+- The **Executive reads everything and edits nothing** — View All without View All Data.
+- The engineer reads EQ-1001 but **cannot edit it**, even though the sharing rule grants
+  Read/Write, because his object permission is Read. The guide predicted exactly this
+  combination and it holds.
+
+### Visual Login As rows still to capture
+
+The four non-engineer personas have been proved at record level but not yet photographed.
+Each needs a licence rotation plus a signed-in browser.
 
 ---
 
@@ -177,15 +210,59 @@ breakdown Case, not because of any code in the component, but because `WITH USER
 the Case query returns nothing he may read. Two users on the same record page genuinely
 see different histories. That is a good thing to demonstrate live.
 
+**6. An object permission with no sharing path grants nothing — and one of those broke a
+guide test.** The Step 8.4 matrix hands out object permissions; OWD and the sharing rules
+decide whether any *record* is reachable. Checking all five personas against real records
+turned up five places where the two disagree:
+
+| Persona | Object | Matrix says | Actually reachable | Consequence |
+|---|---|---|---|---|
+| Inventory Manager | Spare_Part__c | **CRED** | Read only | **Restock fails** |
+| Service Manager | AMC_Contract__c | R | nothing | Sees no contracts |
+| Service Manager | Opportunity | R | nothing | Sales does not report to them |
+| Sales Executive | Installed_Machine__c | R | nothing | Cannot open a machine |
+| Inventory Manager | Installed_Machine__c | R | nothing | Cannot open a machine |
+
+The first one is a real defect, not a curiosity. Spare Part OWD is Public **Read Only**, and
+`Inventory_Transaction__c` is a Master-Detail child of Spare Part — and **creating a
+Master-Detail child requires Edit on the parent**. So Divya Menon had full CRUD on parts in
+her permission set and still could not restock anything, which is precisely the row Step
+8.6 asks you to demonstrate. The fix is a third sharing rule giving the Inventory Managers
+group Read/Write on parts, mirroring `Machines_To_Engineers`. Added and re-verified:
+her access on SP-014 went from `Read` to `Edit`.
+
+The other four are left as the guide has them, because they grant too little rather than
+too much and none of them breaks a test. Each is a one-line sharing rule if you want it:
+share AMCs with the Service Manager role, and machines with the Sales Executive and
+Inventory Manager roles. **Worth raising yourself in the viva** — noticing that a tidy
+permission matrix can still hand someone a key to a door that is not there is exactly the
+kind of thing the security metric is looking for.
+
+## Step 8.7 — Hardening ✅
+
+`Simulate_IoT_Readings` custom permission created and granted to the **Service Manager**
+permission set only. `machineHealthDashboard` imports it
+(`@salesforce/customPermission/Simulate_IoT_Readings`) and wraps the Simulate block in
+`<template lwc:if={hasSimulatePermission}>`, so the buttons do not render at all for
+someone who cannot use them, rather than rendering and failing with an error toast.
+
+System Administrator does **not** receive custom permissions automatically, so a separate
+`EquipCare - Demo Simulation` permission set carries it and is assigned to the admin for
+demos.
+
+Authorisation is now checked twice on purpose: in the screen, so the control never appears,
+and again in Apex, where `simulateReading` inserts `as user`. **Hiding a control is
+courtesy; the Apex check is the security boundary.** That distinction is a good answer if
+an evaluator asks whether hiding a button is "real" security.
+
 ---
 
 ## Still to do in Part 8
 
-- [ ] Login As rows for Ananya Rao, Karan Malhotra, Divya Menon and Rohan Gupta — one
-      licence rotation each (activate → test → deactivate)
-- [ ] Step 8.7 hardening: `Simulate_IoT_Readings` custom permission, added to the Service
-      Manager set, and `machineHealthDashboard` wrapped so the Simulate buttons only
-      render for people allowed to press them
+- [ ] **Screenshots** of the Login As rows for Ananya Rao, Karan Malhotra, Divya Menon and
+      Rohan Gupta. All four are already proved at record level by the table in Step 8.6;
+      what is missing is the photograph, which needs a licence rotation and a signed-in
+      browser
 - [ ] Security Matrix copied into the final documentation (the table above)
 
 ## Checkpoint — end of Part 8
@@ -194,5 +271,6 @@ see different histories. That is a good thing to demonstrate live.
 - [x] Role hierarchy built; engineers share one role
 - [x] Two sharing rules created
 - [x] Five permission sets built and assigned; **no profile cloned**
-- [ ] Every row of the Login As table checked, with screenshots — engineer done, four personas outstanding
+- [x] Every row of the Login As table checked — engineer with screenshots, the other four proved by `UserRecordAccess` (screenshots outstanding)
 - [x] Security Matrix captured (the Step 8.4 table above, read back from the org)
+- [x] Step 8.7 hardening applied

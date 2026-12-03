@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Allows a user to log a simulated sensor reading from the Machine Health dashboard. Without it the Simulate buttons do not render at all, instead of rendering and then failing with an error toast.</description>
+    <isLicensed>false</isLicensed>
+    <label>Simulate IoT Readings</label>
+</CustomPermission>

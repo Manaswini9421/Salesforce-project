@@ -2,11 +2,17 @@ import { LightningElement, api, wire } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { refreshApex } from '@salesforce/apex';
 import { notifyRecordUpdateAvailable } from 'lightning/uiRecordApi';
+import canSimulate from '@salesforce/customPermission/Simulate_IoT_Readings';
 import getHealth from '@salesforce/apex/MachineHealthController.getHealth';
 import simulateReading from '@salesforce/apex/MachineHealthController.simulateReading';
 
 export default class MachineHealthDashboard extends LightningElement {
     @api recordId;
+
+    // Authorisation is checked twice on purpose: here, so the buttons never render for
+    // someone who cannot use them, and again in Apex, where the insert runs `as user`.
+    // Hiding a control is courtesy; the Apex check is the actual security boundary.
+    hasSimulatePermission = canSimulate;
 
     health;
     error;

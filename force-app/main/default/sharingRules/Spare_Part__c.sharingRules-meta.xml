@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Parts_To_Inventory_Managers</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Not in the guide, but Step 8.6 cannot pass without it. Spare Part OWD is Public Read Only, so the Inventory Manager had the CRUD object permission and still only Read access to parts she does not own. Inventory Transaction is a Master-Detail child of Spare Part, and creating a child needs Edit on the parent, so Restock failed. This rule gives the Inventory Managers group write access to every part.</description>
+        <label>Parts To Inventory Managers</label>
+        <sharedTo>
+            <group>Inventory_Managers</group>
+        </sharedTo>
+        <criteriaItems>
+            <field>Part_Code__c</field>
+            <operation>contains</operation>
+            <value>SP-</value>
+        </criteriaItems>
+    </sharingCriteriaRules>
+</SharingRules>

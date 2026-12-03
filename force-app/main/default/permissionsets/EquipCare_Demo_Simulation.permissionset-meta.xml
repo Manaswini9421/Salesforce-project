@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Simulate_IoT_Readings</name>
+    </customPermissions>
+    <description>Grants the Simulate IoT Readings custom permission for demos. System Administrator does not receive custom permissions automatically, so the admin needs this set to see the Simulate buttons.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>EquipCare - Demo Simulation</label>
+</PermissionSet>

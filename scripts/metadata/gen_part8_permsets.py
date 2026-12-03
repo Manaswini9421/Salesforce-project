@@ -103,6 +103,9 @@ EXTRA_TABS = {
 BASE_PERMS = ['LightningExperienceUser', 'RunReports', 'ViewPublicReports', 'ViewPublicDashboards']
 EXTRA_PERMS = {'mgr': ['CreateCustomizeReports'], 'exec': ['CreateCustomizeReports']}
 
+# Step 8.7 hardening.
+CUSTOM_PERMISSIONS = {'mgr': ['Simulate_IoT_Readings']}
+
 
 DESCRIBE = json.load(io.open(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), 'field_describe.json'),
@@ -146,6 +149,16 @@ def build(api, label, description, key):
                   '        <apexClass>%s</apexClass>' % cls,
                   '        <enabled>true</enabled>',
                   '    </classAccesses>']
+
+    # Step 8.7 - only the Service Manager may log a simulated reading. The admin gets it
+    # through the separate EquipCare - Demo Simulation set, because System Administrator
+    # does not receive custom permissions automatically.
+    if key in CUSTOM_PERMISSIONS:
+        for perm in CUSTOM_PERMISSIONS[key]:
+            lines += ['    <customPermissions>',
+                      '        <enabled>true</enabled>',
+                      '        <name>%s</name>' % perm,
+                      '    </customPermissions>']
 
     lines += ['    <description>%s</description>' % description,
               '    <hasActivationRequired>false</hasActivationRequired>',
