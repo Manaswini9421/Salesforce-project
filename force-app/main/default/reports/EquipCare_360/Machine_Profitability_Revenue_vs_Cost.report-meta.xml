@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Installed_Machine__c.Customer__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Installed_Machine__c.Total_AMC_Revenue__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Installed_Machine__c.Total_Parts_Cost__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Installed_Machine__c.Total_Labour_Cost__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Installed_Machine__c.Profit__c</field>
+    </columns>
+    <description>AMC revenue against service cost per machine. Built on the machine alone: these figures all live on the machine, so joining to AMC Contracts would only drop machines that have none. Financial columns are blank for non-privileged users.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c.Machine_Code__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Machine Profitability (Revenue vs Cost)</name>
+    <reportType>CustomEntity$Installed_Machine__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+</Report>

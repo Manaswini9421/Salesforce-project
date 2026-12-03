@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Installed_Machine__c$Machine_Code__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c$Customer__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Installed_Machine__c.AMC_Contracts__r$Annual_Fee__c</field>
+    </columns>
+    <filter>
+        <criteriaItems>
+            <column>Installed_Machine__c.AMC_Contracts__r$Status__c</column>
+            <operator>equals</operator>
+            <value>Active,Renewed</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c.AMC_Contracts__r$Region__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>AMC Revenue by Region</name>
+    <reportType>Machines_with_AMC_Contracts__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <timeFrameFilter>
+        <dateColumn>Installed_Machine__c$Commissioning_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

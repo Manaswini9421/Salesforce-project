@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Installed_Machine__c.Machine_Code__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Customer__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Machine_Type__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Region__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Health_Status__c</field>
+    </columns>
+    <description>Every installed machine. Drives the Total Installed Machines metric on the Executive Dashboard.</description>
+    <format>Tabular</format>
+    <name>Total Installed Machines</name>
+    <reportType>CustomEntity$Installed_Machine__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+</Report>

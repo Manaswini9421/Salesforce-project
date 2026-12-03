@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <buckets>
+        <bucketType>number</bucketType>
+        <developerName>BucketField_Risk_Tier</developerName>
+        <masterLabel>Risk Tier</masterLabel>
+        <nullTreatment>z</nullTreatment>
+        <sourceColumnName>Installed_Machine__c.Machine_Health_Records__r$Health_Score__c</sourceColumnName>
+        <values>
+            <sourceValues>
+                <to>41</to>
+            </sourceValues>
+            <value>Critical</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>41</from>
+                <to>71</to>
+            </sourceValues>
+            <value>Warning</value>
+        </values>
+        <values>
+            <sourceValues>
+                <from>71</from>
+            </sourceValues>
+            <value>Healthy</value>
+        </values>
+    </buckets>
+    <columns>
+        <field>Installed_Machine__c$Machine_Code__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c$Customer__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Machine_Health_Records__r$Health_Score__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Machine_Health_Records__r$Risk_Level__c</field>
+    </columns>
+    <description>Health scores bucketed into the same bands the Apex uses: Critical 0-40, Warning 41-70, Healthy 71-100. A bucket needs no field and no deployment, and a report builder can change it without a developer.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>BucketField_Risk_Tier</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Machine Risk Tiers</name>
+    <reportType>Machines_with_Health__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <timeFrameFilter>
+        <dateColumn>Installed_Machine__c$Commissioning_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

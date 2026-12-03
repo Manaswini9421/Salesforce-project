@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Installed_Machine__c.Machine_Code__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Customer__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Machine_Model__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Region__c</field>
+    </columns>
+    <description>Machines the 3-failures-in-90-days rule has flagged for quality review. Drives the Repeat-Failure Machines metric.</description>
+    <filter>
+        <criteriaItems>
+            <column>Installed_Machine__c.Quality_Review_Flag__c</column>
+            <operator>equals</operator>
+            <value>true</value>
+        </criteriaItems>
+    </filter>
+    <format>Tabular</format>
+    <name>Repeat-Failure Machines</name>
+    <reportType>CustomEntity$Installed_Machine__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+</Report>

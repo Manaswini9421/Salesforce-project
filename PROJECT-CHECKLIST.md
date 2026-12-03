@@ -166,7 +166,20 @@ Write-up: `docs/PART-08-Security.md` · Generator: `scripts/metadata/gen_part8_p
 - [x] Step 8.7 hardening — `Simulate_IoT_Readings` custom permission; the Simulate buttons no longer render for users who cannot press them
 Login As table passes.
 
-## Part 9 — Reports and Executive Dashboard (Week 7, D6–7) ⬜
+## Part 9 — Reports and Executive Dashboard (Week 7, D6–7) ✅ COMPLETE
+
+Write-up: `docs/PART-09-Reports-Dashboard.md` · Generators: `scripts/metadata/gen_part9_*.py`
+
+- [x] Five Custom Report Types, deployed as metadata
+- [x] Report and dashboard folders shared with Executives and Service Managers, not engineers
+- [x] **Fourteen reports**, every one run through the Analytics API and its row count checked
+- [x] Both Step 9.3 techniques: First-Time Fix % and Renewal Rate % summary formulas, plus the Risk Tier bucket
+- [x] Risk Tier bands match the Apex exactly (Critical 0–40, Warning 41–70, Healthy 71–100)
+- [x] Executive Dashboard, nine components, run as the logged-in user
+- [x] Numbers verified: 20 machines, 8 open Cases, 7 SLA breaches, 4 warranty expiries, 10 health records
+- [x] Joins switched to inner — outer joins were padding the counts with parents that had no children
+- [ ] Region and Machine Model dashboard filters — cannot be deployed (see finding 6); two steps in the editor
+- [ ] Screenshots of the dashboard and reports
 Dashboard numbers match the sample data.
 
 ## Part 10 — Testing strategy (Week 8, D1–3) ⬜

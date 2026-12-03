@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Service_Visit__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Visits and the spare parts consumed on them. Powers spare-parts consumption and low stock.</description>
+    <join>
+        <outerJoin>false</outerJoin>
+        <relationship>Part_Usages__r</relationship>
+    </join>
+    <label>Service Visits with Parts</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Service_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Visit_Date__c</field>
+            <table>Service_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Visit_Status__c</field>
+            <table>Service_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Engineer__c</field>
+            <table>Service_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Installed_Machine__c</field>
+            <table>Service_Visit__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>First_Time_Fix__c</field>
+            <table>Service_Visit__c</table>
+        </columns>
+        <masterLabel>Service Visits</masterLabel>
+    </sections>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Service_Visit__c.Part_Usages__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Spare_Part__c</field>
+            <table>Service_Visit__c.Part_Usages__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Quantity_Used__c</field>
+            <table>Service_Visit__c.Part_Usages__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Unit_Cost_At_Use__c</field>
+            <table>Service_Visit__c.Part_Usages__r</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Total_Cost__c</field>
+            <table>Service_Visit__c.Part_Usages__r</table>
+        </columns>
+        <masterLabel>Part Usages</masterLabel>
+    </sections>
+</ReportType>

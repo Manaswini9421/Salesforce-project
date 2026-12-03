@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Installed_Machine__c.Cases__r$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Cases__r$Subject</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Cases__r$CreatedDate</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Cases__r$Status</field>
+    </columns>
+    <description>Breakdown Cases in the last 12 months grouped by model, then by machine. Several flagged machines sharing a model points at a batch defect rather than bad luck.</description>
+    <filter>
+        <criteriaItems>
+            <column>Installed_Machine__c.Cases__r$Type</column>
+            <operator>equals</operator>
+            <value>Breakdown</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Installed_Machine__c.Cases__r$CreatedDate</column>
+            <operator>equals</operator>
+            <value>LAST_N_DAYS:365</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c$Machine_Model__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c$Machine_Code__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Machine Failures by Model</name>
+    <reportType>Machines_with_Cases__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <timeFrameFilter>
+        <dateColumn>Installed_Machine__c$Commissioning_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

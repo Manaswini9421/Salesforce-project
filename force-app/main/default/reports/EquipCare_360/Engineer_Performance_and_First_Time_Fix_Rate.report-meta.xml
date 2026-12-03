@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <aggregates>
+        <calculatedFormula>Service_Visit__c.First_Time_Fix_Num__c:SUM / RowCount</calculatedFormula>
+        <datatype>percent</datatype>
+        <developerName>FORMULA1</developerName>
+        <downGroupingContext>GRAND_SUMMARY</downGroupingContext>
+        <isActive>true</isActive>
+        <masterLabel>First-Time Fix %</masterLabel>
+        <scale>1</scale>
+    </aggregates>
+    <columns>
+        <field>Installed_Machine__c$Machine_Code__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Service_Visits__r$Name</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Service_Visits__r$Visit_Date__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Service_Visits__r$First_Time_Fix__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Installed_Machine__c.Service_Visits__r$First_Time_Fix_Num__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Installed_Machine__c.Service_Visits__r$Labour_Cost__c</field>
+    </columns>
+    <description>Completed visits per engineer with a First-Time Fix % summary formula. The row-level 1/0 column exists because a summary formula can only combine numbers that are already summaries.</description>
+    <filter>
+        <criteriaItems>
+            <column>Installed_Machine__c.Service_Visits__r$Visit_Status__c</column>
+            <operator>equals</operator>
+            <value>Completed</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c.Service_Visits__r$Engineer__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Engineer Performance and First-Time Fix</name>
+    <reportType>Machines_with_Service_Visits__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <timeFrameFilter>
+        <dateColumn>Installed_Machine__c$Commissioning_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <aggregates>
+        <calculatedFormula>Is_Renewed:SUM / RowCount</calculatedFormula>
+        <datatype>percent</datatype>
+        <developerName>FORMULA1</developerName>
+        <downGroupingContext>GRAND_SUMMARY</downGroupingContext>
+        <isActive>true</isActive>
+        <masterLabel>Renewal Rate %</masterLabel>
+        <scale>1</scale>
+    </aggregates>
+    <columns>
+        <field>Installed_Machine__c$Machine_Code__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.AMC_Contracts__r$Name</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.AMC_Contracts__r$Status__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.AMC_Contracts__r$End_Date__c</field>
+    </columns>
+    <customDetailFormulas>
+        <calculatedFormula>IF(TEXT(AMC_Contract__c.Status__c) = "Renewed", 1, 0)</calculatedFormula>
+        <dataType>Double</dataType>
+        <developerName>Is_Renewed</developerName>
+        <label>Is Renewed</label>
+        <scale>0</scale>
+    </customDetailFormulas>
+    <description>Renewal rate per region. A summary formula can only combine numbers that are already summaries, and "Status is Renewed" is text, so a row-level 1/0 column turns the question into something that can be added up.</description>
+    <filter>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <column>Installed_Machine__c.AMC_Contracts__r$End_Date__c</column>
+            <operator>equals</operator>
+            <value>LAST_N_DAYS:365</value>
+        </criteriaItems>
+        <criteriaItems>
+            <column>Installed_Machine__c.AMC_Contracts__r$End_Date__c</column>
+            <operator>equals</operator>
+            <value>NEXT_N_DAYS:90</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c.AMC_Contracts__r$Region__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>AMC Renewal Rate</name>
+    <reportType>Machines_with_AMC_Contracts__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <timeFrameFilter>
+        <dateColumn>Installed_Machine__c$Commissioning_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>
