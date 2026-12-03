@@ -17,7 +17,7 @@ build was metadata-first rather than click-first.
 | 4 | 5 (second half) | A case reaches the queue; an unassigned case escalates after 4 hours; part usage reduces stock | ✅ |
 | 5 | 6 | Abnormal reading creates one preventive case; the third breakdown flags the machine | ✅ |
 | 6 | 7 | Every row in Step 7.10 passes | ✅ |
-| 7 | 8–9 | Login As table passes; dashboard numbers match | ✅ at record level; persona screenshots outstanding |
+| 7 | 8–9 | Login As table passes; dashboard numbers match | ✅ dashboard seen on screen and filtered; three persona screenshots outstanding |
 | 8 | 10–11 | 90% coverage; demo under 12 minutes | ✅ 96% coverage; demo not yet rehearsed |
 
 **The one rule worth repeating:** never build Apex before the data and Flows exist. Part 6
@@ -55,6 +55,9 @@ written in.
 | ★ "Lightning Experience is not yet for you" | Missing user permission | Add `LightningExperienceUser` to the permission set |
 | ★ New tabs say "Page doesn't exist" | A personalised navigation bar | `isNavPersonalizationDisabled=true` on the app, plus `tabVisibilities` on the profile, then a fresh login |
 | ★ Every report returns **one blank row** | No `<timeFrameFilter>`, so the report defaults to the current period | Add `timeFrameFilter` with `INTERVAL_CUSTOM` and the date column |
+| ★ Metric component: "This report cannot be used as the source for this component" | The report is **Tabular** | A Metric needs a grand total — give the report a grouping and `<format>Summary</format>` |
+| ★ Report deploy: "You can't include groupings in the selected columns list" | The grouping field is also a `<columns>` entry | Remove it from the columns; it cannot appear twice |
+| ★ "Log out as …" ends the session instead of returning to the admin | The administrator session is not handed back in this browser | Expect one fresh sign-in per persona |
 | ★ Report counts are too high | Outer joins pad the rows | Use `<outerJoin>false</outerJoin>` on the child table |
 | ★ Row-level formula: "Source field is invalid or not supported" | It was a checkbox | Move the 1/0 into a formula field on the object (`First_Time_Fix_Num__c`) |
 | ★ `INACTIVE_OWNER_OR_USER` on Assign | Four of five engineers are deactivated | `EngineerAssignmentService.AssignmentException` now explains it in a sentence the board can show |
@@ -94,12 +97,14 @@ written in.
 ### Security
 - [x] OWD, roles, sharing rules, five permission sets
 - [x] Login As evidence at record level for all five personas
-- [ ] Login As **screenshots** for Ananya Rao, Karan Malhotra, Divya Menon and Rohan Gupta (each needs a licence rotation)
+- [x] Login As screenshots for the Service Engineer and **Ananya Rao** (Sales Executive)
+- [ ] Login As **screenshots** for Karan Malhotra, Divya Menon and Rohan Gupta (each needs a licence rotation *and* a fresh sign-in)
 
 ### Analytics and testing
 - [x] 14 reports (the guide asks for nine) and one dashboard with nine components
 - [x] The dashboard's **Region** and **Machine Model** filters, deployed as metadata
-- [x] Coverage above 90% — **96%**, 78 tests, all passing
+- [x] Coverage above 90% — **96%**, 78 tests, all passing; transcript and Setup screenshot committed
+- [x] Dashboard and reports **opened and photographed**, filters shown narrowing the numbers
 
 ### Presentation
 - [x] Documentation pack complete — thirteen part write-ups plus the ERD
@@ -111,8 +116,7 @@ written in.
 
 | Item | Why it is open | Who can close it |
 |---|---|---|
-| Four persona screenshots | Each needs a licence rotation and a signed-in browser | Manual, one persona at a time |
-| Part 9 and 10 screenshots | The browser pane is signed out | Sign in, then they can be taken |
+| Three persona screenshots | Karan, Divya and Rohan. Each needs a licence rotation and, because "Log out as" ends the session, a fresh administrator sign-in | Manual, one persona at a time |
 | JDK 17 or 21 | `JAVA_HOME` points at a deleted Android Studio folder, so the Apex language server cannot start | Install a JDK |
 | Demo rehearsal | Needs a person, not a script | — |
 

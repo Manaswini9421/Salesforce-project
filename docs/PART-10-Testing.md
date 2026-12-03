@@ -73,6 +73,18 @@ there on purpose:
 - **`SparePartsController` 86%.** The two uncovered lines are the `catch` around the parts
   query, which only fires if the SOQL itself fails.
 
+### Evidence
+
+The suite was re-run against the live org on 03-Dec-2026 and the full transcript is kept at
+[docs/test-runs/2026-12-03-RunLocalTests.txt](test-runs/2026-12-03-RunLocalTests.txt) —
+run id `707g700001GOx3d`, 78 tests, 100% pass, 96% org-wide coverage, 42.9 seconds.
+
+`docs/screenshots/part10/10.1-org-code-coverage-96-percent.jpg` is Setup → Apex Classes
+showing the org's own verdict: *"Your overall code coverage is currently 96%. To deploy
+code to production, you must have at least 75%."* Lightning Setup no longer puts a
+per-class coverage column in that list — the per-class figures come from the CLI
+transcript above, which is why it is committed rather than screenshotted.
+
 ---
 
 ## Findings

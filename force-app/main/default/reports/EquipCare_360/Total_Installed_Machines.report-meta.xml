@@ -10,13 +10,15 @@
         <field>Installed_Machine__c.Machine_Type__c</field>
     </columns>
     <columns>
-        <field>Installed_Machine__c.Region__c</field>
-    </columns>
-    <columns>
         <field>Installed_Machine__c.Health_Status__c</field>
     </columns>
     <description>Every installed machine. Drives the Total Installed Machines metric on the Executive Dashboard.</description>
-    <format>Tabular</format>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c.Region__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
     <name>Total Installed Machines</name>
     <reportType>CustomEntity$Installed_Machine__c</reportType>
     <scope>organization</scope>

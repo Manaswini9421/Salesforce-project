@@ -174,9 +174,8 @@ Say these before they are asked.
 | **"Predictive" maintenance is rule-based** | Thresholds and weighted scores, not machine learning. It is predictive in the sense of acting before failure, not of learning from history. |
 | **Flow race on the same part in one bulk batch** | Two simultaneous usages of the last unit could both pass the check. The Apex stock service or a row lock removes this in production. |
 | **QR image from a public service** | The machine code leaves the org in the image URL. Production would bundle a QR library as a static resource. |
-| **Developer Edition licence ceiling** | Four Salesforce licences, three taken. The five personas are created inactive and rotated; the Login As evidence was collected one persona at a time. |
+| **Developer Edition licence ceiling** | Four Salesforce licences, three taken. The five personas are created inactive and rotated; the Login As evidence was collected one persona at a time, and three of the five are still proved by `UserRecordAccess` rather than by a screenshot. |
 | **Single currency, single time zone** | INR and IST only, by design. |
-| **Two dashboard filters are editor-only** | Region and Machine Model filters are added in the dashboard editor; the Metadata API rejects what the editor allows, because `CaseList` has no Region field to filter on. |
 | **Two classes sit below 90%** | `TriggerHandler` (76%) and `SparePartsController` (86%). The uncovered lines are trigger contexts no trigger in the project uses, and a `catch` that only fires if the SOQL itself fails. Overall coverage is **96%**. |
 
 ## Step 11.7 — Viva questions and strong answers

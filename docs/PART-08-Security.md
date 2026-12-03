@@ -257,12 +257,29 @@ an evaluator asks whether hiding a button is "real" security.
 
 ---
 
+## Step 8.7 — Ananya Rao photographed, and the cost of each one
+
+The Sales Executive row was captured on 03-Dec-2026 and it matches the matrix exactly:
+
+| File | What it shows |
+|---|---|
+| `8.5-ananya-rao-sales-home-and-tabs.jpg` | Logged in as Ananya Rao; her navigation bar carries Accounts, Contacts, Leads, Opportunities, Quotes, Tasks, Installed Machines and Machine Models |
+| `8.6-ananya-rao-no-access-to-EQ-1001.jpg` | *"We couldn't find the record you're trying to access"* on EQ-1001 — the **None** in her Installed Machine row, seen rather than queried |
+| `8.7-ananya-rao-reads-amc-contract.jpg` | AMC-0000 open, read-only: no Edit button, only Printable View. The `AMC_To_Sales` sharing rule, working |
+
+**Each persona costs one sign-in.** The *"Log out as …"* link in the impersonation banner
+does **not** hand the session back to the administrator in this browser — it ends the
+session outright and returns the Salesforce login page. (Tested deliberately: it is not a
+misclick.) So the cycle for every remaining persona is: rotate the licence with
+`scripts/apex/part8_activate_persona.apex`, sign in as the administrator, Login As,
+photograph, and lose the session again on the way out.
+
 ## Still to do in Part 8
 
-- [ ] **Screenshots** of the Login As rows for Ananya Rao, Karan Malhotra, Divya Menon and
-      Rohan Gupta. All four are already proved at record level by the table in Step 8.6;
-      what is missing is the photograph, which needs a licence rotation and a signed-in
-      browser
+- [ ] **Screenshots** of the Login As rows for Karan Malhotra, Divya Menon and Rohan Gupta.
+      All three are already proved at record level by the table in Step 8.6; what is
+      missing is the photograph, and each one costs a licence rotation plus a fresh
+      administrator sign-in
 - [ ] Security Matrix copied into the final documentation (the table above)
 
 ## Checkpoint — end of Part 8
@@ -271,6 +288,6 @@ an evaluator asks whether hiding a button is "real" security.
 - [x] Role hierarchy built; engineers share one role
 - [x] Two sharing rules created
 - [x] Five permission sets built and assigned; **no profile cloned**
-- [x] Every row of the Login As table checked — engineer with screenshots, the other four proved by `UserRecordAccess` (screenshots outstanding)
+- [x] Every row of the Login As table checked — engineer and Sales Executive with screenshots, the other three proved by `UserRecordAccess` (screenshots outstanding)
 - [x] Security Matrix captured (the Step 8.4 table above, read back from the org)
 - [x] Step 8.7 hardening applied

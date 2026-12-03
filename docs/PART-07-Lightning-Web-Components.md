@@ -144,6 +144,12 @@ Deployed and confirmed by retrieving the page back out of the org. Two caveats:
   Lightning page: *"You can't remove the property tag named 'label' … The component is in
   use on one or more Lightning pages"*. It stays, declared and harmless.
 
+Seen working on 03-Dec-2026: `7.10-utility-bar-scan-machine-in-app.jpg` (the **Scan
+Machine** button sitting in the bar on every page of the app),
+`7.11-utility-bar-panel-open.jpg` (the panel open, *Find a machine* inside it) and
+`7.12-utility-scanner-opens-EQ-1001.jpg` (typing `EQ-1001` in the panel and landing on the
+machine record — the point of putting it in the bar: it works from wherever you are).
+
 The component is also on the **Service Control Room** App Page, which the guide explicitly
 allows ("it also works on an App Page for a projector demo"), so it is reachable two ways.
 

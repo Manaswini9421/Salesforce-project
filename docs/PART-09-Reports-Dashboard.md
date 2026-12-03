@@ -155,6 +155,31 @@ spaces. A custom report type is referenced with a **`__c` suffix**
 `to`, the last only `from`. Metric dashboard components need indicator colours; chart
 components need both `sortBy` and `chartAxisRange`.
 
+**8. Two components were broken on screen and no test had ever noticed.** The dashboard
+had only ever been checked by running its reports through `Reports.ReportManager`. The
+first time it was actually *looked at*, the Fleet and Quality metrics showed an error
+instead of a number:
+
+> This report cannot be used as the source for this component. It is a summary or matrix
+> report, add one or more groupings in the report.
+
+`Total_Installed_Machines` and `Repeat_Failure_Machines` were `<format>Tabular</format>`.
+A **Metric component cannot read a tabular report** — it needs a grand total, which only a
+summary report has. Both reports ran perfectly on their own, which is why every earlier
+check passed. Adding a `groupingsDown` on `Region__c` and switching the format to `Summary`
+fixed both.
+
+Deploying that raised a second error worth remembering:
+
+> columns-field: You can't include groupings in the selected columns list
+
+A field that is a grouping must be **removed from `<columns>`** — Salesforce will not let
+it appear twice. After the fix the dashboard renders all nine components: 20 machines,
+8 open cases, 1 repeat-failure machine, ₹370,000 of renewals due, 7 SLA breaches.
+
+**The lesson is the general one:** running a report is not the same as viewing the
+component built on it. A dashboard needs to be opened by a human at least once.
+
 ---
 
 ## Step 9.6 — Numbers against the sample data
@@ -168,9 +193,31 @@ components need both `sortBy` and `chartAxisRange`.
 | Warranty expiries in 90 days | 4 | **4** ✅ |
 | Health records / risk tiers | 10 | **10** ✅ |
 
-## Still to do in Part 9
+## Step 9.7 — Seen on screen, not just queried
 
-- [ ] Screenshots of the dashboard and a couple of reports
+The dashboard and both filters were finally opened in a browser on 03-Dec-2026. Screenshots
+are in `docs/screenshots/part9/`:
+
+| File | What it shows |
+|---|---|
+| `9.1-executive-dashboard-all-regions.jpg` | All nine components rendering: 20 / 8 / 1 / ₹370,000 / 7, plus both donuts and both bar charts |
+| `9.2-region-filter-options.jpg` | The Region filter open, offering All / Gujarat / Maharashtra / Rajasthan |
+| `9.3-dashboard-filtered-gujarat.jpg` | The same dashboard with Region = Gujarat |
+| `9.4-report-open-cases-by-priority.jpg` | The rebuilt report, 8 records, High 5 / Medium 2 / Low 1 |
+| `9.5-report-amc-revenue-by-region.jpg` | ₹6,45,000 over 9 contracts, split across the three regions |
+
+**The filter demonstrably narrows the numbers**, which had been asserted but never seen:
+
+| Component | All regions | Gujarat |
+|---|---|---|
+| Total Installed Machines | 20 | **8** |
+| Open Cases | 8 | **1** |
+| Repeat-Failure Machines | 1 | **0** |
+| AMC Renewals Due | ₹370,000 | **₹155,000** |
+| SLA Breaches | 7 | **1** |
+
+The Gujarat figure of 8 was cross-checked with
+`SELECT COUNT() FROM Installed_Machine__c WHERE Region__c = 'Gujarat'` — also 8.
 
 ## Checkpoint — end of Part 9
 

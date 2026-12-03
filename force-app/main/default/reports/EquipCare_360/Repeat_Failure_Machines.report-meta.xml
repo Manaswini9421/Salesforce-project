@@ -9,9 +9,6 @@
     <columns>
         <field>Installed_Machine__c.Machine_Model__c</field>
     </columns>
-    <columns>
-        <field>Installed_Machine__c.Region__c</field>
-    </columns>
     <description>Machines the 3-failures-in-90-days rule has flagged for quality review. Drives the Repeat-Failure Machines metric.</description>
     <filter>
         <criteriaItems>
@@ -20,7 +17,12 @@
             <value>true</value>
         </criteriaItems>
     </filter>
-    <format>Tabular</format>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c.Region__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
     <name>Repeat-Failure Machines</name>
     <reportType>CustomEntity$Installed_Machine__c</reportType>
     <scope>organization</scope>
