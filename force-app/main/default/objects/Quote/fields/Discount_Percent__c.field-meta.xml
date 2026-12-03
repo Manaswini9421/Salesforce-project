@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Discount_Percent__c</fullName>
+    <label>Discount Percent</label>
+    <description>The discount a sales person proposes on an AMC renewal quote. The approval process reads this field. The standard Quote.Discount cannot be used: it is a read-only roll-up of QuoteLineItem discounts, and this project prices AMCs in Proposed_Amount__c rather than through a price book.</description>
+    <inlineHelpText>Over 10% sends this quote to your manager for approval.</inlineHelpText>
+    <precision>5</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <type>Percent</type>
+</CustomField>

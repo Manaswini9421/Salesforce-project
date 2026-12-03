@@ -7,7 +7,7 @@
     </allowedSubmitters>
     <approvalPageFields>
         <field>Name</field>
-        <field>Discount</field>
+        <field>Discount_Percent__c</field>
         <field>Proposed_Amount__c</field>
         <field>ExpirationDate</field>
     </approvalPageFields>
@@ -29,7 +29,7 @@
     <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
     <entryCriteria>
         <criteriaItems>
-            <field>Quote.Discount</field>
+            <field>Quote.Discount_Percent__c</field>
             <operation>greaterThan</operation>
             <value>10</value>
         </criteriaItems>

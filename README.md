@@ -42,7 +42,9 @@ Built for the fictional **ABC Industrial Machines** (Ahmedabad, trading in INR).
 | 11 | Documentation, demo script, viva prep | ✅ Complete |
 | 12 | Schedule, troubleshooting, final checklist | ✅ Complete |
 
-See [PROJECT-CHECKLIST.md](PROJECT-CHECKLIST.md) for the detailed checkpoint items.
+See [PROJECT-CHECKLIST.md](PROJECT-CHECKLIST.md) for the detailed checkpoint items, and
+[docs/DEMO-RUNSHEET.md](docs/DEMO-RUNSHEET.md) to rehearse or give the demo — it has the
+one-command reset, the timed scenes and what to do when something fails live.
 
 ## The architecture in four layers
 

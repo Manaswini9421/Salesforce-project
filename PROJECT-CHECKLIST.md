@@ -228,7 +228,13 @@ Write-up: `docs/PART-12-Schedule-Checklists.md`
 
 | Item | Who can close it |
 |---|---|
-| Rehearse the demo twice from a clean reset, under 12 minutes | You — it needs a person, not a script |
+| Rehearse the demo twice from a clean reset, under **12:30** | You — it needs a person, not a script. [DEMO-RUNSHEET.md](docs/DEMO-RUNSHEET.md) has the scenes, the one-command reset and a self-scoring sheet |
+
+**Corrected 3 December 2026, while writing the runsheet:** the Quote discount approval
+process had never been submitted once and, as built, could not be — its entry criteria
+read `Quote.Discount`, a read-only roll-up of quote line items this project never creates,
+so the field was always 0. Part 5 and Part 12's week-3 gate both claimed it worked. It now
+reads a custom `Quote.Discount_Percent__c` and has been proved end to end.
 
 Nothing else. Every Checkpoint in Parts 0–12 passes, and the toolchain is now complete:
 JDK 21 installed, `JAVA_HOME` corrected, the Salesforce Extension Pack installed, and the

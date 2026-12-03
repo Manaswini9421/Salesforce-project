@@ -132,6 +132,42 @@ All test data was removed afterwards and SP-019 reset to 2, so Part 4's verifica
 
 > **Waiting on Part 8.** The approver is the submitter's Manager field, which is empty until the persona users exist. Part 8 sets the Sales Executive's Manager to the Service Manager. Until then, submitting for approval will fail for want of an approver.
 
+### Correction, found while writing the demo runsheet
+
+This approval process was marked done here, and Part 12's week-3 gate claimed it routed to
+the Manager. **Neither was true.** It had never been submitted once in the life of the
+project - `ProcessInstance` was empty - and as built it could not be.
+
+The entry criteria read **`Quote.Discount`**. That standard field is a read-only roll-up of
+the discounts on **QuoteLineItem** records, and this project prices AMC renewals in the
+custom `Proposed_Amount__c` with no price book and no quote line items anywhere. So
+`Quote.Discount` was permanently `0`, the criteria `greater than 10` could never be met,
+and no record ever entered the process. It was deployed, active and unreachable - which is
+why nothing ever complained.
+
+| | Before | After |
+|---|---|---|
+| Entry criteria field | `Quote.Discount` (read-only roll-up, always 0) | `Quote.Discount_Percent__c` (custom Percent, writeable) |
+| Times ever submitted | 0 | proved end to end |
+
+The new field follows the pattern this object already uses for money, and field-level
+security is granted in the Sales Executive, Service Manager and Executive permission sets.
+`scripts/apex/part5_prove_approval.apex` proves the whole chain and reverts everything it
+touches:
+
+```
+== submit success: true, instance status: Pending
+== status after submit: Needs Review   expect Needs Review
+== routed to: <the submitter's manager>
+== approve success: true, instance status: Approved
+== status after approve: Approved      expect Approved
+```
+
+**The lesson, and it is the same one Part 9 learned about the dashboard:** deploying a
+component is not the same as exercising it. An approval process reports no error when its
+criteria can never be true. Nothing fails; nothing happens. The only honest test is to
+submit a record and watch where it goes.
+
 ---
 
 ## What this part cost, and the eight things worth remembering

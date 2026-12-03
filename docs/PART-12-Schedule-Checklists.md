@@ -13,12 +13,12 @@ build was metadata-first rather than click-first.
 |---|---|---|---|
 | 1 | 0–2 | All 12 objects and fields exist; ERD matches | ✅ |
 | 2 | 3–4 | Verification numbers match (20 / 4 / 3 / 2 / 30) | ✅ |
-| 3 | 5 (first half) | Closed Won creates a machine; both 90-day Flows run; approval routes to the Manager | ✅ |
+| 3 | 5 (first half) | Closed Won creates a machine; both 90-day Flows run; approval routes to the Manager | ✅ — **the approval claim was wrong until 3 Dec 2026**; it had never been submitted and could not be. Fixed and proved, see [the runsheet](DEMO-RUNSHEET.md) |
 | 4 | 5 (second half) | A case reaches the queue; an unassigned case escalates after 4 hours; part usage reduces stock | ✅ |
 | 5 | 6 | Abnormal reading creates one preventive case; the third breakdown flags the machine | ✅ |
 | 6 | 7 | Every row in Step 7.10 passes | ✅ |
 | 7 | 8–9 | Login As table passes; dashboard numbers match | ✅ all five personas photographed; dashboard seen on screen and filtered |
-| 8 | 10–11 | 90% coverage; demo under 12 minutes | ✅ 96% coverage; demo not yet rehearsed |
+| 8 | 10–11 | 90% coverage; demo under 12 minutes | ✅ 96% coverage; runsheet written and timed at **12:30**, not yet rehearsed by a person |
 
 **The one rule worth repeating:** never build Apex before the data and Flows exist. Part 6
 assumed records that Part 4 had to load first, and Part 7's components assumed the Part 6
@@ -57,6 +57,7 @@ written in.
 | ★ Every report returns **one blank row** | No `<timeFrameFilter>`, so the report defaults to the current period | Add `timeFrameFilter` with `INTERVAL_CUSTOM` and the date column |
 | ★ Metric component: "This report cannot be used as the source for this component" | The report is **Tabular** | A Metric needs a grand total — give the report a grouping and `<format>Summary</format>` |
 | ★ Report deploy: "You can't include groupings in the selected columns list" | The grouping field is also a `<columns>` entry | Remove it from the columns; it cannot appear twice |
+| ★ An approval process is active but **nothing ever enters it** | The entry criteria read a field that can never hold the value | `Quote.Discount` is a read-only roll-up of QuoteLineItem discounts. With no line items it is always 0, so `> 10` never matched. Submit one record by hand and watch where it goes - an unreachable criterion reports no error |
 | ★ A JDK is installed, yet the Apex language server still will not start | A **user** `JAVA_HOME` left over from an uninstalled tool | A user variable overrides the machine one the installer sets. Fix both, or pin `salesforcedx-vscode-apex.java.home` in `.vscode/settings.json` |
 | ★ "Log out as …" ends the session instead of returning to the admin | The administrator session is not handed back in this browser | Expect one fresh sign-in per persona |
 | ★ Report counts are too high | Outer joins pad the rows | Use `<outerJoin>false</outerJoin>` on the child table |
@@ -109,7 +110,8 @@ written in.
 ### Presentation
 - [x] Documentation pack complete — thirteen part write-ups plus the ERD
 - [x] Toolchain complete — JDK 21, `JAVA_HOME` corrected, Salesforce Extension Pack, Apex language server seen starting (Step 12.5)
-- [ ] Demo rehearsed twice from a clean reset, under 12 minutes
+- [x] Demo **runsheet** written, scenes corrected against the org, reset scripted — [DEMO-RUNSHEET.md](DEMO-RUNSHEET.md)
+- [ ] Demo rehearsed twice from a clean reset, under 12:30
 - [x] Limitations list and viva answers written
 - [x] Git repository pushed, with a README
 

@@ -126,6 +126,13 @@ Being honest about the arrow matters: the readings are **simulated** and the dia
 
 ## Step 11.4 — The demo script (about 12 minutes)
 
+> **Superseded by [the demo runsheet](DEMO-RUNSHEET.md).** The table below was written
+> before anyone tried to perform it. Three of its scenes could not be performed as
+> written - the approval process had never run and could not, Ananya Rao could not have
+> submitted it on one free licence, and EQ-1007 arrives already flagged so its reveal was
+> over before the scene began. The runsheet has the corrected scenes, real elapsed times,
+> a self-scoring sheet and the shelf-life warnings. Keep this table for the narration.
+
 Before starting: run the Step 11.5 reset, log in as System Administrator, open the app in
 one window and keep a second ready for Login As. Today's date in the org is **early
 December 2026**, so EQ-1001's warranty ends on **31 December 2026** — a few weeks away.
@@ -156,10 +163,10 @@ Evaluators mark recovery well.
 ## Step 11.5 — Reset checklist (before every rehearsal and the final demo)
 
 - [ ] Delete the cases, quotes and extra readings created in the last run (list view filtered on **Created Today**)
-- [ ] Re-run the Part 4 verification SOQL: **20** machines, **4** active AMCs inside 90 days, **1** EQ-1007 breakdown before the demo (3 after), **2** low-stock parts, **30** readings
-- [ ] EQ-1007's `Quality_Review_Flag__c` unticked, and no open Quality Review case
+- [ ] Run `scripts/apex/demo_reset.apex` and read its READY block: **20** machines, **30** readings, **2** low-stock parts, **4 or 5** AMCs inside 90 days, and **EQ-1005 at 2 breakdowns** so the third fires live. (The old line here said *1 EQ-1007 breakdown* — wrong: the seed loads **three**, and EQ-1007 is meant to arrive already flagged.)
+- [x] ~~EQ-1007's `Quality_Review_Flag__c` unticked~~ — **leave it ticked.** It comes from EQ-1007's seeded history and is evidence. The reset clears **EQ-1005**'s flag instead, which is the one that fires live.
 - [ ] Re-run the sample-data script with today's date if more than a few weeks have passed, so "next 90 days" is still true
-- [ ] Engineers' skill records marked available
+- [x] ~~Engineers' skill records marked available~~ — **do not do this.** ES-0010 (Pooja Mehta, Air Compressor) is seeded unavailable on purpose, so the assignment board's availability weighting is visible. Setting it available flattens the 5:30 scene.
 - [ ] Spare part SP-014 stock back to its starting value
 - [ ] The persona you open with is the active one
 - [ ] Browser zoom 110%, notifications off, two windows ready
