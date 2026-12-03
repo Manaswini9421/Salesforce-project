@@ -289,7 +289,9 @@ persona the demo script expects to be active.
 
 ## Still to do in Part 8
 
-- [ ] Security Matrix copied into the final documentation (the table above)
+- [x] Security Matrix carried into the final documentation — the documentation index in
+  [Part 11](PART-11-Documentation-Demo.md), row 3, points at Step 8.4 rather than copying
+  the table a second time, so there is only one version of it to keep correct.
 
 ## Checkpoint — end of Part 8
 
