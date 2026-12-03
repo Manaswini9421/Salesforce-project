@@ -4,5 +4,6 @@
     "**/bower_components": true,
     "**/.sf": true,
     "**/.sfdx": true
-  }
+  },
+  "salesforcedx-vscode-apex.java.home": "C:\\Program Files\\Microsoft\\jdk-21.0.13.103-hotspot"
 }

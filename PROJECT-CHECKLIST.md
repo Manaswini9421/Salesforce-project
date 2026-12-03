@@ -40,8 +40,16 @@ Checkpoint items from the guide:
 
 Also outstanding (not a checkpoint item, but needed by Part 6):
 
-- [ ] Install Java JDK 17 or 21 — still missing; `JAVA_HOME` points at a deleted Android Studio folder
-- [ ] Install the Salesforce Extension Pack in VS Code (not verified)
+- [x] Install Java JDK 17 or 21 — **Microsoft OpenJDK 21.0.13.1 LTS**, installed to
+  `C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot` with
+  `winget install --id Microsoft.OpenJDK.21`
+- [x] Point `JAVA_HOME` at it — the installer set the **machine** variable, but the **user**
+  variable still held the deleted Android Studio path, and a user variable wins. That was the
+  real fault; both now agree.
+- [x] Install the Salesforce Extension Pack in VS Code — `salesforce.salesforcedx-vscode`
+  v68.16.0 and its 20 bundled extensions, including `-apex`, `-lwc`, `-soql` and `-core`
+- [x] Apex language server **proved to start** — it answered an LSP `initialize` with its full
+  capability set and scanned the system Apex types with no error (see Part 12, Step 12.5)
 
 ## Part 2 — Data model (Week 1, D3–7) ✅ COMPLETE
 
@@ -220,8 +228,8 @@ Write-up: `docs/PART-12-Schedule-Checklists.md`
 
 | Item | Who can close it |
 |---|---|
-| Install Java JDK 17 or 21 — the Apex language server cannot start without it (it has never blocked a deploy or a test run, only the editor) | You |
-| Install the Salesforce Extension Pack in VS Code — not verified | You |
-| Rehearse the demo twice from a clean reset, under 12 minutes | You |
+| Rehearse the demo twice from a clean reset, under 12 minutes | You — it needs a person, not a script |
 
-Nothing else. Every Checkpoint in Parts 0–12 passes.
+Nothing else. Every Checkpoint in Parts 0–12 passes, and the toolchain is now complete:
+JDK 21 installed, `JAVA_HOME` corrected, the Salesforce Extension Pack installed, and the
+Apex language server observed starting.

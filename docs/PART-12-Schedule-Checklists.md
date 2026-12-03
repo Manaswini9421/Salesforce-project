@@ -57,6 +57,7 @@ written in.
 | ★ Every report returns **one blank row** | No `<timeFrameFilter>`, so the report defaults to the current period | Add `timeFrameFilter` with `INTERVAL_CUSTOM` and the date column |
 | ★ Metric component: "This report cannot be used as the source for this component" | The report is **Tabular** | A Metric needs a grand total — give the report a grouping and `<format>Summary</format>` |
 | ★ Report deploy: "You can't include groupings in the selected columns list" | The grouping field is also a `<columns>` entry | Remove it from the columns; it cannot appear twice |
+| ★ A JDK is installed, yet the Apex language server still will not start | A **user** `JAVA_HOME` left over from an uninstalled tool | A user variable overrides the machine one the installer sets. Fix both, or pin `salesforcedx-vscode-apex.java.home` in `.vscode/settings.json` |
 | ★ "Log out as …" ends the session instead of returning to the admin | The administrator session is not handed back in this browser | Expect one fresh sign-in per persona |
 | ★ Report counts are too high | Outer joins pad the rows | Use `<outerJoin>false</outerJoin>` on the child table |
 | ★ Row-level formula: "Source field is invalid or not supported" | It was a checkbox | Move the 1/0 into a formula field on the object (`First_Time_Fix_Num__c`) |
@@ -107,6 +108,7 @@ written in.
 
 ### Presentation
 - [x] Documentation pack complete — thirteen part write-ups plus the ERD
+- [x] Toolchain complete — JDK 21, `JAVA_HOME` corrected, Salesforce Extension Pack, Apex language server seen starting (Step 12.5)
 - [ ] Demo rehearsed twice from a clean reset, under 12 minutes
 - [x] Limitations list and viva answers written
 - [x] Git repository pushed, with a README
@@ -115,10 +117,50 @@ written in.
 
 | Item | Why it is open | Who can close it |
 |---|---|---|
-| JDK 17 or 21 | `JAVA_HOME` points at a deleted Android Studio folder, so the Apex language server cannot start | Install a JDK |
 | Demo rehearsal | Needs a person, not a script | — |
 
-## Step 12.5 — A last word
+The JDK is no longer on this list — see Step 12.5.
+
+## Step 12.5 — The toolchain, finally completed
+
+The one item that sat open from Part 0 to the end of the build. It never blocked a single
+deploy or test run — the Salesforce CLI carries its own runtime — but without it the editor's
+Apex language server could not start, so there was no go-to-definition, no inline errors and
+no completion while writing 14 Apex classes.
+
+**What was installed**
+
+| Piece | Version | How |
+|---|---|---|
+| Microsoft Build of OpenJDK | 21.0.13.1 LTS | `winget install --id Microsoft.OpenJDK.21` |
+| Salesforce Extension Pack | 68.16.0, 20 extensions | `code --install-extension salesforce.salesforcedx-vscode-expanded` |
+
+**The finding worth keeping.** Installing the JDK was not enough on its own. The MSI set the
+**machine** `JAVA_HOME` correctly, but a **user** `JAVA_HOME` left over from an uninstalled
+Android Studio still pointed at `C:\Program Files\Android\Android Studio\jbr`, a folder that
+no longer exists — and on Windows a user variable overrides the machine one. The JDK would
+have looked installed and the language server would still have refused to start, which is a
+confusing place to be. Both variables now agree, and the project also pins the path directly
+in `.vscode/settings.json`:
+
+```json
+"salesforcedx-vscode-apex.java.home": "C:\\Program Files\\Microsoft\\jdk-21.0.13.103-hotspot"
+```
+
+so the editor does not depend on an environment variable being inherited correctly.
+
+**Proof it works, rather than an assumption.** The language server was started by hand under
+the new JDK and sent a real LSP `initialize` request. It replied with its full capability set
+— `hoverProvider`, `definitionProvider`, `referencesProvider`, `documentSymbolProvider`,
+`codeActionProvider`, `renameProvider`, completion on `.` — and the Apex Prelude Service
+scanned the built-in and system Apex types with no error.
+
+One note for anyone repeating this: a first probe that passed `workspaceFolders: null`
+produced a Guice `ProvisionException` on `ApexIndexProvider`, which looks exactly like a
+broken installation. It was the probe that was malformed, not the install. Sending a proper
+workspace folder made the error disappear.
+
+## Step 12.6 — A last word
 
 The usual reason a project like this stalls is not difficulty but **gaps**: a step skipped,
 a field misnamed, a permission forgotten. Every checkpoint in this repository was closed
