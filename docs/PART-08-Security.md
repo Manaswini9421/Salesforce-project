@@ -259,8 +259,8 @@ an evaluator asks whether hiding a button is "real" security.
 
 ## Step 8.7 — Ananya Rao photographed, and the cost of each one
 
-The Sales Executive, Service Manager and Inventory Manager rows were captured on
-03-Dec-2026 and all three match the matrix exactly:
+**All five personas were photographed on 03-Dec-2026** and every one matches the Step 8.6
+matrix. The engineer's four shots are `8.1`–`8.4`; the rest are below.
 
 | File | What it shows |
 |---|---|
@@ -273,6 +273,9 @@ The Sales Executive, Service Manager and Inventory Manager rows were captured on
 | `8.11-divya-menon-full-crud-on-spare-part.jpg` | The Inventory Manager on SP-014 with **Edit, Delete and Clone** — the full CRUD that Master-Detail forced, explained in Step 8.5 |
 | `8.12-divya-menon-spare-parts-list-SP-014.jpg` | Her Spare Parts list: SP-014 *Vibration Sensor*, Available Quantity 3 |
 | `8.13-divya-menon-no-access-to-EQ-1001.jpg` | Refused on the machine — the mirror image of Karan, who edits machines and is refused on inventory |
+| `8.14-rohan-gupta-reads-EQ-1001-no-edit.jpg` | The Executive on EQ-1001: every field visible, Financials included, and **no Edit button and no pencils** — put beside `8.8` it is the whole of *View All without Modify All* in two pictures |
+| `8.15-rohan-gupta-reads-admin-owned-case-no-edit.jpg` | The same admin-owned case Karan could edit, open and read-only for him |
+| `8.16-rohan-gupta-reads-amc-contract-no-edit.jpg` | AMC-0000, read-only — the third of his matrix rows in one sitting |
 
 **Each persona costs one sign-in.** The *"Log out as …"* link in the impersonation banner
 does **not** hand the session back to the administrator in this browser — it ends the
@@ -281,12 +284,11 @@ misclick.) So the cycle for every remaining persona is: rotate the licence with
 `scripts/apex/part8_activate_persona.apex`, sign in as the administrator, Login As,
 photograph, and lose the session again on the way out.
 
+After the last capture the licence was rotated back to **Manaswini Prathuru**, the engineer
+persona the demo script expects to be active.
+
 ## Still to do in Part 8
 
-- [ ] **Screenshot** of the Login As row for Rohan Gupta (Executive).
-      He is already proved at record level by the table in Step 8.6; what is
-      missing is the photograph, and each one costs a licence rotation plus a fresh
-      administrator sign-in
 - [ ] Security Matrix copied into the final documentation (the table above)
 
 ## Checkpoint — end of Part 8
@@ -295,6 +297,6 @@ photograph, and lose the session again on the way out.
 - [x] Role hierarchy built; engineers share one role
 - [x] Two sharing rules created
 - [x] Five permission sets built and assigned; **no profile cloned**
-- [x] Every row of the Login As table checked — engineer and Sales Executive with screenshots, the other three proved by `UserRecordAccess` (screenshots outstanding)
+- [x] Every row of the Login As table checked, **all five with screenshots**, and each one also proved independently by `UserRecordAccess`
 - [x] Security Matrix captured (the Step 8.4 table above, read back from the org)
 - [x] Step 8.7 hardening applied

@@ -17,7 +17,7 @@ build was metadata-first rather than click-first.
 | 4 | 5 (second half) | A case reaches the queue; an unassigned case escalates after 4 hours; part usage reduces stock | ✅ |
 | 5 | 6 | Abnormal reading creates one preventive case; the third breakdown flags the machine | ✅ |
 | 6 | 7 | Every row in Step 7.10 passes | ✅ |
-| 7 | 8–9 | Login As table passes; dashboard numbers match | ✅ dashboard seen on screen and filtered; three persona screenshots outstanding |
+| 7 | 8–9 | Login As table passes; dashboard numbers match | ✅ all five personas photographed; dashboard seen on screen and filtered |
 | 8 | 10–11 | 90% coverage; demo under 12 minutes | ✅ 96% coverage; demo not yet rehearsed |
 
 **The one rule worth repeating:** never build Apex before the data and Flows exist. Part 6
@@ -97,8 +97,7 @@ written in.
 ### Security
 - [x] OWD, roles, sharing rules, five permission sets
 - [x] Login As evidence at record level for all five personas
-- [x] Login As screenshots for the Service Engineer and **Ananya Rao** (Sales Executive)
-- [ ] Login As **screenshots** for Karan Malhotra, Divya Menon and Rohan Gupta (each needs a licence rotation *and* a fresh sign-in)
+- [x] Login As **screenshots for all five personas**, each costing a licence rotation and a fresh sign-in
 
 ### Analytics and testing
 - [x] 14 reports (the guide asks for nine) and one dashboard with nine components
@@ -116,7 +115,6 @@ written in.
 
 | Item | Why it is open | Who can close it |
 |---|---|---|
-| Three persona screenshots | Karan, Divya and Rohan. Each needs a licence rotation and, because "Log out as" ends the session, a fresh administrator sign-in | Manual, one persona at a time |
 | JDK 17 or 21 | `JAVA_HOME` points at a deleted Android Studio folder, so the Apex language server cannot start | Install a JDK |
 | Demo rehearsal | Needs a person, not a script | — |
 
