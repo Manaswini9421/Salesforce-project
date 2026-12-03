@@ -18,7 +18,7 @@ Built for the fictional **ABC Industrial Machines** (Ahmedabad, trading in INR).
 ├── docs/
 │   ├── PART-00-Project-Understanding.md   Project digest, 14 blueprint fixes, glossary
 │   ├── PART-01-Environment-Setup.md       Org and tooling setup, with evidence
-│   ├── PART-02..06-*.md                   One write-up per build phase, with findings
+│   ├── PART-02..12-*.md                   One write-up per build phase, with findings
 │   └── screenshots/                       Step-named screenshots for documentation
 ├── PROJECT-CHECKLIST.md      Master progress tracker across Parts 0-12
 └── EquipCare 360 — Complete Step-by-Step Build Guide.pdf
@@ -32,15 +32,15 @@ Built for the fictional **ABC Industrial Machines** (Ahmedabad, trading in INR).
 | 1 | Environment and app setup | ✅ Complete |
 | 2 | Data model — 12 custom objects, relationships, ERD | ✅ Complete |
 | 3 | Validation rules, layouts, Dynamic Forms | ✅ Complete |
-| 4 | Sample dataset and Data Loader | 🟡 Users and back-dated Cases outstanding |
+| 4 | Sample dataset and Data Loader | ✅ Complete |
 | 5 | Flows and the Approval Process | ✅ Complete |
 | 6 | Apex — triggers, services, batch jobs | ✅ Complete |
 | 7 | Lightning Web Components | ✅ Complete |
 | 8 | Multi-tier security model | ✅ Complete |
 | 9 | Reports and the Executive Dashboard | ✅ Complete |
-| 10 | Testing strategy (90% coverage target) | ⬜ Next |
-| 11 | Documentation, demo script, viva prep | ⬜ |
-| 12 | Schedule, troubleshooting, final checklist | ⬜ |
+| 10 | Testing strategy — 78 tests, 96% coverage | ✅ Complete |
+| 11 | Documentation, demo script, viva prep | ✅ Complete |
+| 12 | Schedule, troubleshooting, final checklist | ✅ Complete |
 
 See [PROJECT-CHECKLIST.md](PROJECT-CHECKLIST.md) for the detailed checkpoint items.
 
