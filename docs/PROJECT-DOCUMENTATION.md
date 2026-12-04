@@ -557,12 +557,6 @@ Five personas, sixteen screenshots, each one a specific claim proved on screen.
 
 **User stories covered:** US-31 to US-42.
 
-> **Evidence warning.** This is the largest epic by marks and the thinnest by evidence: no
-> screenshots were taken while Part 5 was built. The configuration is all deployed and
-> working, and every item below can be verified in the org in under a minute, but the
-> figures are missing. Capturing them is the single highest-value action before submission —
-> see section 10.
-
 #### D.1 Validation rules
 
 **Eight rules**, one per object where a bad value would corrupt something downstream.
@@ -582,12 +576,23 @@ Five personas, sixteen screenshots, each one a specific claim proved on screen.
 
 ![Validation rule](screenshots/part3/step-3.1-validation-rule-installed-machine.jpg)
 
+**Figure D-2 — the same rule refusing a real save**
+
+`EQ-1001` was edited to `1001` and saved. The rule blocked it, inline on the field and in the
+page-level notice, with the message written in the rule itself.
+
+![Validation rule firing](screenshots/part5/5.9-validation-rule-machine-code-format.jpg)
+
 *Not built:* none of the rules carry a **bypass permission**. A rule currently applies to
 administrators too. See section 10.
 
 #### D.2 Record-triggered Flows
 
 **Seven**, each with its before/after choice made for a reason.
+
+**Figure D-3 — all ten Flows in Setup, every one Active**
+
+![Flows list](screenshots/part5/5.1-all-ten-flows-active.jpg)
 
 | Flow | When | What it does | Why that timing |
 |---|---|---|---|
@@ -599,8 +604,19 @@ administrators too. See section 10.
 | `RT_PartUsage_After_CreateTxn` | After save | Writes the stock ledger entry | Creates a different record |
 | `RT_InvTxn_After_AdjustStock` | After save | Adjusts the part's available quantity | Updates the parent |
 
-**Fault handling** is real: every Flow's fault path writes to `SF_Log_Flow_Fault`, and one
-failure was forced deliberately to prove the path fires rather than assuming it.
+**Figure D-4 — `RT_Opp_ClosedWon_Create_Machine` in Flow Builder**
+
+The Start element shows the trigger: Opportunity, *A record is created or updated*, three
+entry conditions, optimised for **Actions and Related Records** — the after-save choice
+argued for above. The three red connectors leaving each element are fault paths.
+
+![Closed Won flow](screenshots/part5/5.2-flow-closedwon-aftersave-with-fault-paths.jpg)
+
+**Fault handling** is real. `SF_Log_Flow_Fault` is a **reusable subflow**, not a logging
+object: every other Flow routes its fault connectors into it, and it sends the administrator
+an email naming the Flow, the record and the error instead of showing the user a raw
+unhandled-fault screen. One failure was forced deliberately to prove the path fires rather
+than assuming it.
 
 > **A finding.** `RT_Case_After_SLA_Escalation` originally had **no entry criteria**. A data
 > reload re-saved already-closed cases, every one of them re-entered the Flow, and the SLA
@@ -608,7 +624,13 @@ failure was forced deliberately to prove the path fires rather than assuming it.
 > `Status != Closed`. An after-save Flow with no entry criteria runs on every save, including
 > the ones you did not make.
 
-**Figure D-1a — the custom notification type the Flows raise**
+**Figure D-5 — the fault handler the red connectors lead to**
+
+One Start element and one action. Every fault path in the project ends here.
+
+![Fault handler subflow](screenshots/part5/5.4-fault-handler-subflow-emails-admin.jpg)
+
+**Figure D-6 — the custom notification type the Flows raise**
 
 ![Custom notifications](screenshots/part1/step-1.6c-custom-notifications-available.jpg)
 
@@ -616,7 +638,7 @@ failure was forced deliberately to prove the path fires rather than assuming it.
 > not its developer name. Deploy this metadata to a different org and that Id must be
 > re-pointed by hand.
 
-**Figure D-2 — a Flow in Flow Builder**
+**Figure D-7 — a Flow calling Apex**
 
 ![Flow wired to Apex](screenshots/part6/6.10-flow-calculate-amc-price-wired.jpg)
 
@@ -640,11 +662,19 @@ written. See section 10.
 still unassigned. Both the positive and negative cases were tested — an assigned case does
 *not* escalate.
 
-**Figure D-3 — the nightly scheduled job**
+**Figure D-8 — the scheduled path on `RT_Case_After_SLA_Escalation`**
+
+The Start element reports **Scheduled Paths: 2**. The path runs four hours after creation,
+passes through a *Still Unassigned* decision, and only then escalates — so an assigned case
+falls out of the branch instead of being escalated anyway.
+
+![SLA escalation flow](screenshots/part5/5.3-flow-sla-escalation-scheduled-paths.jpg)
+
+**Figure D-9 — the nightly scheduled job**
 
 ![Scheduled job](screenshots/part6/6.4-scheduled-jobs-nightly-0100-IST.jpg)
 
-**Figure D-4 — a renewal Opportunity the scheduled Flow created, priced by Apex**
+**Figure D-10 — a renewal Opportunity the scheduled Flow created, priced by Apex**
 
 ![Renewal opportunity](screenshots/part6/6.5-renewal-opportunity-EQ-1001-60000.jpg)
 
@@ -683,6 +713,38 @@ still unassigned. Both the positive and negative cases were tested — an assign
 >
 > **Prevention:** deploying a component is not the same as exercising it. Submit one record
 > by hand and watch where it goes.
+
+**Figure D-11 — the approval process in Setup**
+
+Entry criteria `Quote: Discount Percent GREATER THAN 10`; assigned approver **Manager**;
+record locked on submission and unlocked by the decision.
+
+![Approval process setup](screenshots/part5/5.5-approval-process-entry-criteria-and-manager-approver.jpg)
+
+**Figure D-12 — the Quote after submission**
+
+Discount Percent 12.00%, Proposed Amount ₹60,000.00, status **Needs Review**. The record is
+locked; `recordEditability = AdminOnly` is why the administrator still sees edit pencils here
+and a sales user would not.
+
+![Quote submitted](screenshots/part5/5.6-quote-12-percent-submitted-needs-review.jpg)
+
+**Figure D-13 — the Quote after the manager approved**
+
+![Quote approved](screenshots/part5/5.7-quote-status-approved.jpg)
+
+**Figure D-14 — the approval history on that Quote**
+
+Manager Approval, **Approved**, assigned to **Karan Malhotra** — the submitter's Manager,
+reached through the hierarchy field rather than named anywhere in the process. The earlier
+rows are the proof runs, including one **Recalled**, which is the recall path exercised.
+
+![Approval history](screenshots/part5/5.8-approval-history-approved-by-manager.jpg)
+
+> The Approval History related list was **not on the Quote layout** until this evidence was
+> captured. The approval could be submitted and approved through Apex, but a user had no way
+> to see or action it on the record. It is on the layout now — without it the 4:15 demo scene
+> could not have been performed at all.
 
 #### D.6 Bulk test
 
@@ -933,10 +995,11 @@ that only fires if the SOQL itself fails. **Every class is above the 75% minimum
 
 #### F.3 Debug logs and Flow debug
 
-**No screenshots captured.** Debug logs were used throughout — the `SF_Log_Flow_Fault` object
-holds real fault records, and the anonymous-Apex scripts in [`scripts/apex/`](../scripts/apex/)
-all write `System.debug` output that was read back — but no trace flag, log inspector or Flow
-debug run was photographed. See section 10.
+**No screenshots captured.** Debug logs were used throughout — every Flow routes its faults
+into the `SF_Log_Flow_Fault` subflow, which emails the administrator the Flow name, record and
+error, and the anonymous-Apex scripts in [`scripts/apex/`](../scripts/apex/) all write
+`System.debug` output that was read back — but no trace flag, log inspector or Flow debug run
+was photographed. See section 10.
 
 #### F.4 Root-cause analysis
 
@@ -1250,12 +1313,12 @@ five persona users.
 | ID | Feature | Input | Expected | Result | Evidence |
 |---|---|---|---|---|---|
 | T-01 | Machine creation from Closed Won | Set an Opportunity to Closed Won | Machine created with an `EQ-nnnn` code, linked back; no duplicate on re-save | Pass | `scripts/apex/test_flow1_closed_won.apex` |
-| T-02 | Validation rules | Save a machine with a bad code, a contract ending before it starts, a negative stock figure | Each save blocked with its message | Pass | `scripts/apex/test_validation_rules.apex`; Figure D-1 |
+| T-02 | Validation rules | Save a machine with a bad code, a contract ending before it starts, a negative stock figure | Each save blocked with its message | Pass | `scripts/apex/test_validation_rules.apex`; Figures D-1, D-2 |
 | T-03 | Case routing to queue | Create a Case | Owner becomes `Unassigned_Service_Cases` | Pass | Figure B-8 |
 | T-04 | SLA escalation | Leave a case unassigned 4 hours | Escalates; an assigned case does not | Pass (both directions) | Part 5 |
 | T-05 | Stock ledger | Record part usage | Transaction written, stock reduced, low-stock alert fires | Pass | `scripts/apex/test_flow4_stock.apex`; Figures G-7 |
-| T-06 | Quote discount approval | Discount Percent 12, submit | Status → Needs Review, locked, routed to the manager; approve → Approved | Pass | `part5_prove_approval.apex` transcript, D.5 |
-| T-07 | AMC pricing | Price a machine under 2 years old | 6% of sale value, plus repeat-breakdown surcharge | Pass | `part6_test_pricing.apex`; Figure D-4 |
+| T-06 | Quote discount approval | Discount Percent 12, submit | Status → Needs Review, locked, routed to the manager; approve → Approved | Pass | Figures D-11 to D-14; `part5_prove_approval.apex` transcript |
+| T-07 | AMC pricing | Price a machine under 2 years old | 6% of sale value, plus repeat-breakdown surcharge | Pass | `part6_test_pricing.apex`; Figure D-10 |
 | T-08 | Health scoring | Simulate an abnormal reading | Score falls to Critical, preventive case raised | Pass | Figures G-6, E-5 |
 | T-09 | Repeat failure | Third breakdown inside 90 days | Machine flagged, Quality Review case opened | Pass | Figures E-6, E-7 |
 | T-10 | Engineer assignment | Press Assign on the board | Highest-scoring available engineer allocated, with reason | Pass | Figure G-8 |
@@ -1400,19 +1463,21 @@ Components; Salesforce Help on approval processes, report types and dashboard fi
 Everything in this document that the org does **not** contain, in one place, so nothing is
 discovered by an evaluator first. Ordered by marks at risk.
 
-### Highest value: Epic D has no screenshots at all (12 marks)
+### Closed: Epic D now has its evidence (12 marks)
 
-Part 5 was built without photographing anything. The automation all works and can be shown in
-the org in minutes. **Capture these eight and the epic goes from thin to complete:**
+Part 5 was built without photographing anything, which left the largest epic by marks as the
+thinnest by evidence. All nine missing figures were captured in the org on **4 December 2026**
+and are Figures D-1 to D-14: the Flows list with all ten active, three Flow Builder canvases,
+the fault handler, the approval process in Setup, a Quote submitted at 12% and approved, its
+approval history, and a validation rule refusing a save.
 
-1. Flow Builder canvas for `RT_Opp_ClosedWon_Create_Machine` (before/after shown in the Start element)
-2. Flow Builder canvas for `RT_Case_After_SLA_Escalation`, with the **scheduled path** visible
-3. A **fault path** connector, and a record in `SF_Log_Flow_Fault`
-4. The Flows list in Setup showing all ten, active
-5. Approval process setup page: entry criteria and the Manager approver
-6. A Quote at Discount Percent 12, **submitted and locked**, status Needs Review
-7. The approval history on that Quote after approval
-8. A validation rule firing on screen, with its error message
+Two things were fixed rather than photographed while capturing them:
+
+- The **Approval History related list was missing from the Quote layout**. It is now on the
+  layout; see Figure D-14.
+- The gap list said to capture "a record in `SF_Log_Flow_Fault`". There is no such object —
+  `SF_Log_Flow_Fault` is a reusable **subflow** that emails the administrator. The claim was
+  corrected in D.2 and F.3.
 
 ### Never built (decide whether to build or declare)
 

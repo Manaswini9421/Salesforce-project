@@ -170,7 +170,13 @@ would have been over before the scene started. **EQ-1005** has exactly two seede
 breakdowns, so the third one fires the flag in front of the audience. EQ-1007 is now the
 "here is one from the real history" beat just before it.
 
-**4. Two reset-checklist lines were wrong.** "1 EQ-1007 breakdown before the demo" — the
+**4. The approval could not have been approved on screen.** The **Approval History** related
+list was not on the Quote page layout. The approval submitted and routed correctly, but there
+was nowhere on the record to see the pending item or press Approve — the 4:15 scene would have
+died in front of the audience. The related list was added to the layout on 4 December 2026 and
+the whole scene was then performed in the UI end to end.
+
+**5. Two reset-checklist lines were wrong.** "1 EQ-1007 breakdown before the demo" — the
 seed loads three. "Engineers' skill records marked available" — ES-0010 is seeded
 unavailable *on purpose*, to make the availability weighting visible on the assignment
 board. Setting it available would quietly flatten the 5:30 scene.
