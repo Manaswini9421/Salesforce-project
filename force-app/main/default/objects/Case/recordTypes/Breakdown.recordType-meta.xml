@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Breakdown</fullName>
+    <active>true</active>
+    <businessProcess>Reactive_Support</businessProcess>
+    <description>A machine has stopped or is faulty and a customer is waiting. The four-hour SLA clock applies to this record type alone. Type doubles as the fault category, which is why the engineering values live here and nowhere else.</description>
+    <label>Breakdown</label>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Breakdown</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Mechanical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Electrical</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Electronic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Structural</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

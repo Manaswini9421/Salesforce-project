@@ -1364,4 +1364,16 @@
         <enabled>true</enabled>
         <name>CreateCustomizeReports</name>
     </userPermissions>
+    <recordTypeVisibilities>
+        <recordType>Case.Breakdown</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <recordType>Case.Preventive_Maintenance</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <recordType>Case.Quality_Review</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
 </PermissionSet>

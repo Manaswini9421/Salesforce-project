@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quality_Review</fullName>
+    <active>true</active>
+    <businessProcess>Scheduled_Work</businessProcess>
+    <description>Raised by MachineFailureService when one machine fails repeatedly. It is an internal investigation into a model, not a repair job, which is why it carries no SLA and reads against the model rather than the single machine.</description>
+    <label>Quality Review</label>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Quality Review</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+</RecordType>

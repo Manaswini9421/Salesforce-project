@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Case</entityName>
+    <fieldName>Status</fieldName>
+    <masterLabel>Breakdown Path</masterLabel>
+    <pathAssistantSteps>
+        <fieldNames>Installed_Machine__c</fieldNames>
+        <fieldNames>Priority</fieldNames>
+        <fieldNames>Description</fieldNames>
+        <info>&lt;p&gt;Confirm which machine stopped and how badly. Priority is derived from severity when the case comes in through &lt;b&gt;Log a Breakdown&lt;/b&gt;; change it here only if the caller told you something the form did not ask.&lt;/p&gt;&lt;p&gt;The four-hour SLA clock starts at creation, not at assignment.&lt;/p&gt;</info>
+        <picklistValueName>New</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>OwnerId</fieldNames>
+        <fieldNames>SLA_Breached__c</fieldNames>
+        <info>&lt;p&gt;An engineer owns it now. If &lt;b&gt;SLA Breached&lt;/b&gt; is already ticked the four hours ran out before assignment - say so in the visit notes rather than quietly closing it.&lt;/p&gt;</info>
+        <picklistValueName>Working</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>OwnerId</fieldNames>
+        <info>&lt;p&gt;Escalated exists on this record type and on no other. Scheduled work - preventive maintenance and quality reviews - uses a support process without this status, because nobody is waiting on it.&lt;/p&gt;</info>
+        <picklistValueName>Escalated</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps>
+        <fieldNames>Description</fieldNames>
+        <info>&lt;p&gt;Closing a breakdown is what feeds the repeat-failure check: three on one machine inside 90 days raises a Quality Review automatically.&lt;/p&gt;</info>
+        <picklistValueName>Closed</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>Breakdown</recordTypeName>
+</PathAssistant>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Preventive_Maintenance</fullName>
+    <active>true</active>
+    <businessProcess>Scheduled_Work</businessProcess>
+    <description>Raised by MachineHealthService when a health score falls, not by a customer. Nobody is waiting, so this record type cannot reach Escalated and the SLA flow skips it.</description>
+    <label>Preventive Maintenance</label>
+    <picklistValues>
+        <picklist>Type</picklist>
+        <values>
+            <fullName>Preventive Maintenance</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+</RecordType>

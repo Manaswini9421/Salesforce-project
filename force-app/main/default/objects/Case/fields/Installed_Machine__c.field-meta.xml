@@ -3,6 +3,22 @@
     <fullName>Installed_Machine__c</fullName>
     <label>Installed Machine</label>
     <deleteConstraint>SetNull</deleteConstraint>
+    <lookupFilter>
+        <active>true</active>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <errorMessage>That machine belongs to a different customer. Pick one installed at the account on this case, or clear the account first.</errorMessage>
+        <filterItems>
+            <field>Installed_Machine__c.Customer__c</field>
+            <operation>equals</operation>
+            <valueField>$Source.AccountId</valueField>
+        </filterItems>
+        <filterItems>
+            <field>$Source.AccountId</field>
+            <operation>equals</operation>
+            <value></value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
     <referenceTo>Installed_Machine__c</referenceTo>
     <relationshipLabel>Cases</relationshipLabel>
     <relationshipName>Cases</relationshipName>

@@ -171,14 +171,10 @@
     <start>
         <locationX>50</locationX>
         <locationY>0</locationY>
-        <filterLogic>and</filterLogic>
-        <filters>
-            <field>Installed_Machine__c</field>
-            <operator>IsNull</operator>
-            <value>
-                <booleanValue>false</booleanValue>
-            </value>
-        </filters>
+        <filterFormula>AND(
+  NOT(ISBLANK({!$Record.Installed_Machine__c})),
+  {!$Record.RecordType.DeveloperName} = &quot;Breakdown&quot;
+)</filterFormula>
         <object>Case</object>
         <recordTriggerType>Create</recordTriggerType>
         <scheduledPaths>

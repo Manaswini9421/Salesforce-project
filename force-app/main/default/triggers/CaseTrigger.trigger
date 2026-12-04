@@ -1,3 +1,3 @@
-trigger CaseTrigger on Case (after insert, after update) {
+trigger CaseTrigger on Case (before insert, after insert, after update) {
     new CaseTriggerHandler().run();
 }

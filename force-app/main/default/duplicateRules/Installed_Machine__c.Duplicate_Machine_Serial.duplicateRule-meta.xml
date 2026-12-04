@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DuplicateRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOnInsert>Block</actionOnInsert>
+    <actionOnUpdate>Block</actionOnUpdate>
+    <alertText>A machine with this serial number is already installed. Open the existing record rather than creating a second one - the AMC contract, service visits and readings are all hanging off it.</alertText>
+    <description>Blocks rather than warns. A duplicated machine silently splits a service history in two, and the halves are very hard to put back together once visits and readings have attached to both.</description>
+    <duplicateRuleFilter xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+    <duplicateRuleMatchRules>
+        <matchRuleSObjectType>Installed_Machine__c</matchRuleSObjectType>
+        <matchingRule>Machine_Serial_Number_Exact</matchingRule>
+        <objectMapping xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+    </duplicateRuleMatchRules>
+    <isActive>true</isActive>
+    <masterLabel>Duplicate Machine Serial</masterLabel>
+    <securityOption>EnforceSharingRules</securityOption>
+    <sortOrder>1</sortOrder>
+</DuplicateRule>

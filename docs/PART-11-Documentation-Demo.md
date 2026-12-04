@@ -15,7 +15,7 @@ Evaluation metrics **9** and **10**.
 | 3 | Security matrix | [Part 8](PART-08-Security.md), Step 8.4 |
 | 4 | Architecture diagram | [below](#step-113--architecture) |
 | 5 | Automation catalogue | [below](#step-112--automation-catalogue) |
-| 6 | Test report | [Part 10](PART-10-Testing.md) — 83 test runs, 96% coverage |
+| 6 | Test report | [Part 10](PART-10-Testing.md) — 87 test runs, 96% coverage |
 | 7 | Login As evidence | [Part 8](PART-08-Security.md), Step 8.6 and `screenshots/part8/` |
 | 8 | Demo script | [below](#step-114--the-demo-script-about-12-minutes) |
 | 9 | Known limitations | [below](#step-116--known-limitations) |
@@ -44,7 +44,7 @@ regions), Service Engineer (own cases and visits only, no financials), Sales Exe
 
 **The scale.** 12 custom objects, 10 Flows, 1 approval process, 14 Apex classes, 4
 triggers, 6 Lightning Web Components, 5 permission sets, 5 custom report types, 14
-reports, 2 dashboards, 14 test classes.
+reports, 2 dashboards, 15 test classes.
 
 ## Step 11.2 — Automation catalogue
 

@@ -227,7 +227,28 @@ has a commercial life of its own and must survive the machine record being re-po
 `Case → Installed_Machine__c` is a Lookup because a case can legitimately be raised before
 anyone knows which machine it concerns.
 
-*Not built:* no lookup filters are defined. See section 10.
+**One lookup filter**, on `Case.Installed_Machine__c`: the machine must belong to the account
+on the case, or the case must have no account yet.
+
+```
+Installed_Machine__c.Customer__c  equals  $Source.AccountId
+  OR  $Source.AccountId  equals  (blank)
+```
+
+It is a **required** filter rather than an optional one, so it is enforced on save and not
+only in the lookup dialog — which means it applies to the API and to Apex, not just to someone
+clicking. That is the stronger choice and the riskier one: it could have broken
+`MachineHealthService`, `MachineFailureService` and the screen flow, all of which set the
+machine from Apex. All 87 tests still pass, including the 200-record bulk test, which is how
+that was established rather than assumed.
+
+The second clause is the part worth explaining. Without it, a case with no account yet could
+not have a machine attached at all, because a blank `AccountId` matches no customer — so the
+filter would block the screen flow, which sets the machine first and derives the account from
+it.
+
+Error message when it fires: *"That machine belongs to a different customer. Pick one
+installed at the account on this case, or clear the account first."*
 
 #### A.4 Formula and roll-up summary fields
 
@@ -308,9 +329,69 @@ app and the record opens. It is deployed as metadata, with `label` and `icon` de
 
 #### B.2 Record types and page layouts
 
-**Four page layouts** are deployed and in use. **No record types were created** — the
-business process does not fork by record type anywhere in this build, so adding them would
-have been decoration. This is a genuine deviation from the template; see section 10.
+**Four page layouts** are deployed and in use, and **Case carries three record types**:
+Breakdown, Preventive Maintenance and Quality Review.
+
+This section used to say no record types were created, on the grounds that *"the business
+process does not fork by record type anywhere in this build, so adding them would have been
+decoration."* Testing that claim is what made the section worth writing — because the process
+does fork, and the fork was being ignored.
+
+**Three creation paths, three kinds of work.**
+
+| Raised by | Record type | Is anyone waiting? |
+|---|---|---|
+| **Log a Breakdown** screen flow, from a phone call | `Breakdown` | Yes — a machine has stopped |
+| `MachineHealthService`, off a falling health score | `Preventive_Maintenance` | No — the system noticed |
+| `MachineFailureService`, on repeated failures | `Quality_Review` | No — it is an investigation |
+
+**Figure B-5a — three record types, each with the reason it exists**
+
+![Case record types](screenshots/part2/2.9-case-record-types.jpg)
+
+**The fork is structural, not conventional.** Each record type carries a support process, and
+the two processes genuinely differ: `Reactive_Support` reaches `Escalated`, `Scheduled_Work`
+does not contain that status at all. A preventive-maintenance case cannot be escalated because
+there is nowhere for it to go, rather than because somebody remembers not to.
+
+> **The defect this exposed.** `RT_Case_After_SLA_Escalation` fired on **every** Case that had
+> a machine. So a preventive-maintenance case the nightly batch raised at 2am escalated after
+> four hours exactly like a customer-down breakdown, and the four-hour SLA — which exists
+> because a customer is waiting — was being applied to work nobody was waiting on. Nothing
+> failed, nothing logged, and the reports just quietly carried the wrong numbers.
+>
+> At the moment this was found, seven Cases were flagged `SLA_Breached__c`. **Four of them
+> were false:** three Preventive Maintenance and one Quality Review. The
+> `SLA_Breaches_4_Hour_Escalations` report, and the SLA component on the Executive Dashboard,
+> had been **overstating breaches by more than double** — 7 against a true 3.
+>
+> The flow entry criteria now read
+> `{!$Record.RecordType.DeveloperName} = "Breakdown"`, and
+> [`scripts/apex/fix_false_sla_breaches.apex`](../scripts/apex/fix_false_sla_breaches.apex)
+> cleared the four historic flags. Figure B-5c is the screenshot taken before that fix: a
+> preventive-maintenance case wearing an SLA breach it never earned.
+
+**Figure B-5b — the Breakdown record type: Escalated is reachable, with step guidance**
+
+![Breakdown path](screenshots/part5/5.13-path-breakdown-with-escalated.jpg)
+
+**Figure B-5c — the same page on scheduled work: no Path, and the false SLA breach**
+
+![No path on scheduled work](screenshots/part5/5.14-no-path-on-scheduled-work.jpg)
+
+**How the record type is set.** `CaseTriggerHandler.beforeInsert` maps `Type` to a record
+type, so every path gets one without each caller remembering. `CaseRecordTypes.idFor()` looks
+ids up through the describe layer rather than hard-coding an 18-character id that would be
+wrong in the next org.
+
+> **A trap worth recording.** The obvious guard — *only stamp when `RecordTypeId` is null* —
+> never fires. Salesforce populates the running user's **default** record type before a
+> before-insert trigger runs, so `RecordTypeId` is never null by the time the handler sees it.
+> Every Case silently took the admin's default, `Breakdown`, including preventive maintenance.
+> It looked correct nine times out of fifteen, which is exactly why it would have survived.
+> There is no way to tell "the user chose this" from "the platform defaulted it", so `Type` is
+> the source of truth instead. `CaseRecordTypesTest.typeWinsOverWhateverRecordTypeArrives`
+> pins it.
 
 #### B.3 Lightning pages, Dynamic Forms and Path
 
@@ -337,7 +418,21 @@ place field sections individually rather than embedding the whole page layout.
 Filtered on health status and warranty, so a manager opens one list rather than sorting the
 whole fleet.
 
-*Not built:* **Path** is not configured on any object. See section 10.
+**Path** is configured on Case, for the Breakdown record type only — see Figure B-5b. Four
+steps (New → Working → Escalated → Closed), each with its key fields and a *Guidance for
+Success* note written for the person doing the job, not for the evaluator: the New step says
+the SLA clock starts at creation rather than assignment, and the Closed step says that closing
+a breakdown is what feeds the repeat-failure check.
+
+Scheduled work has no Path, deliberately. Figure B-5c is the same page on a preventive
+maintenance case: the header is bare, because a three-step status with nothing to decide does
+not need a path across the top of it.
+
+> **Deploying a Path is three things, not one.** The `PathAssistant` deployed cleanly and
+> nothing appeared on the record. The component has to be added to the Lightning record page's
+> header region (`runtime_sales_pathassistant:pathAssistant`), *and* Path has to be enabled
+> org-wide in `PathAssistantSettings`. Two of the three are silent when missing — the metadata
+> deploys, reports success, and renders nothing.
 
 #### B.4 Business-process setup
 
@@ -397,9 +492,41 @@ metadata; it has to be ticked by hand first.
 
 #### B.6 Duplicate rules, matching rules and storage
 
-**Not built.** No duplicate rules or matching rules are defined, and no Storage Usage
-screenshot was captured. Duplicate prevention currently relies on the external-ID upsert keys
-above, which prevents duplicates on reload but not on manual entry. See section 10.
+**One matching rule and one duplicate rule**, both on `Installed_Machine__c`.
+
+`Machine_Serial_Number_Exact` matches on `Serial_Number__c`, exact, with
+`NullNotAllowed` — a blank serial number is not evidence of anything, so two blanks must not
+match each other. `Duplicate_Machine_Serial` **blocks** on insert and update rather than
+warning.
+
+Blocking is the deliberate choice. A duplicated machine silently splits a service history in
+two, and once visits, readings and an AMC contract have attached themselves to both halves
+there is no clean way to put it back together. A warning that can be clicked through is not
+much use against a mistake that is expensive to reverse.
+
+Proved rather than assumed — [`scripts/apex/test_duplicate_rule.apex`](../scripts/apex/test_duplicate_rule.apex)
+clones an existing machine's serial number and tries to insert it:
+
+```
+Existing: EQ-1001 serial SN-2400037
+BLOCKED: DUPLICATES_DETECTED
+Message: A machine with this serial number is already installed. Open the existing record
+rather than creating a second one - the AMC contract, service visits and readings are all
+hanging off it.
+```
+
+> **Two deploys, not one.** A `DuplicateRule` that names a `MatchingRule` cannot go in the
+> same deploy as the rule it names: matching rules activate asynchronously, so the duplicate
+> rule's reference fails against a rule that exists but is not yet active. Same shape as the
+> QuickAction-and-layout problem in D.3 — a dependent component needs a prior transaction.
+> Two other rejections on the way: `securityOption` wants `EnforceSharingRules`, not
+> `EnforceSharing`, and a rule whose action is `Block` must not carry `operationsOnInsert` at
+> all ("ActionType Block cannot have operations set").
+
+The external-ID upsert keys still cover reloads; this covers manual entry, which they never
+did.
+
+*Not captured:* the Storage Usage screenshot. See section 10.
 
 ---
 
@@ -1056,7 +1183,7 @@ visible in the source, but no UML diagram exists. See section 10.
 #### F.1 Test data factory and test classes
 
 **`TestDataFactory.cls`** builds accounts, models, machines, parts, readings and visits so no
-test depends on org data. **Fourteen test classes, 82 assertions plus one setup method — 83 test runs, all passing.**
+test depends on org data. **Fifteen test classes, 85 assertions plus two setup methods — 87 test runs, all passing.**
 
 - **Positive:** `AMCPricingServiceTest` asserts the pricing tier and fee for a machine under
   two years old.
@@ -1126,7 +1253,7 @@ the assignment is real. `TestDataFactory.createUser` already wrapped the User an
 
 #### F.2 Test results and code coverage
 
-**Overall org coverage 96%** against a required 85%. 83 tests, 100% pass rate, 40.2 seconds.
+**Overall org coverage 96%** against a required 85%. 87 test runs, 100% pass rate.
 Full transcript: [`docs/test-runs/2026-12-04-RunLocalTests.txt`](test-runs/2026-12-04-RunLocalTests.txt)
 (the earlier 78-test run is kept at
 [`2026-12-03-RunLocalTests.txt`](test-runs/2026-12-03-RunLocalTests.txt)).
@@ -1514,7 +1641,7 @@ reimplementing it.
 Repository: `https://github.com/Manaswini9421/Salesforce-project`, with a README mapping all
 thirteen parts, and one commit per part carrying its findings in the message.
 
-*Not done:* **the Apex test run in a second org.** All 83 tests pass in the development org;
+*Not done:* **the Apex test run in a second org.** All 87 tests pass in the development org;
 they have not been run anywhere else. See section 10.
 
 #### I.3 Demo video
@@ -1614,6 +1741,10 @@ five persona users.
 | T-15b | Joined report | Run Machine Service History (Joined) | Three blocks grouped across by machine code, each returning rows | Pass | Figures H-2, H-3 |
 | T-16 | Dashboard filter | Filter to Gujarat | Every component narrows; count matches SOQL (8) | Pass | Figures H-6, H-8 |
 | T-17 | Bulk, 200 records | Price 200 machines; insert 200 usages | 200 results; ledger correct; no limit breach | Pass | `AMCPricingServiceTest`, `InventoryServiceTest` |
+| T-20 | Record type stamping | Insert Cases of Type Breakdown, Electrical, Preventive Maintenance, Quality Review with no RecordTypeId | Each stamped with the matching record type; a conflicting RecordTypeId is corrected | Pass (4 tests) | `CaseRecordTypesTest` |
+| T-21 | SLA applies to breakdowns only | Inspect `SLA_Breached__c` by record type | 3 genuine breaches, all Breakdown; the 4 false ones on scheduled work cleared | Pass | B.2; `fix_false_sla_breaches.apex` |
+| T-22 | Duplicate machine blocked | Insert a machine reusing an existing serial number | `DUPLICATES_DETECTED`, insert refused with the rule's message | Pass | B.6; `test_duplicate_rule.apex` |
+| T-23 | Lookup filter | Required filter on `Case.Installed_Machine__c` | Machine must match the case's account, or the account must be blank; all 87 tests still pass | Pass | A.3 |
 | T-19 | Dynamic dashboard | Open **My Service View** | Header reads "Viewing as <the current user>"; components scoped by the viewer's own sharing, not by a filter | Pass | Figure H-9 |
 | T-18 | Security in Apex, under `System.runAs` | Run as a Service Engineer and as a Sales Executive | Engineer: AMC Contract not accessible and a `WITH USER_MODE` query throws; machine readable but **not** updateable; `Sale_Value__c`, `Profit__c`, `Total_AMC_Revenue__c` invisible. Sales: the identical query is permitted, and `Annual_Fee__c` is readable | Pass (4 tests) | `SecurityModelTest`; Figure F-0; F.1 |
 
@@ -1703,7 +1834,7 @@ was found by a test. Both were found by *looking at the thing a user would look 
 habit, and the discipline of reading every number back out of the org instead of trusting
 what I thought I had built, is the part I will carry into a Salesforce Developer role.
 
-The project has been tested — 83 Apex test runs at 96% coverage, nineteen end-to-end test cases,
+The project has been tested — 87 Apex test runs at 96% coverage, twenty-three end-to-end test cases,
 and the security model proved persona by persona — and documented in thirteen part write-ups
 plus this document. Section 10 states honestly what remains undone.
 
@@ -1778,6 +1909,37 @@ that the `Machines_To_Engineers` sharing rule's Edit grant **does not** widen th
 object-level access (it does not, and a test now says so); and the `Annual_Fee__c` field-level
 security defect, closed below.
 
+### Closed: record types, Path, duplicate rules and a lookup filter — and the bug underneath them
+
+Four register rows closed on 4 December 2026, and the first one was not the paperwork exercise
+it looked like.
+
+**B.2 Record types.** The register's own suggested fix was *"declare: no process in this build
+forks by record type."* Checking whether that was true is what found the defect.
+`RT_Case_After_SLA_Escalation` fired on every Case with a machine, so preventive-maintenance
+work the nightly batch raised at 2am was escalated on the same four-hour clock as a
+customer-down breakdown. **Four of the seven SLA breaches in this org were false** — the
+breach report and the dashboard component had been overstating by more than double. Three Case
+record types now carry the distinction in their support processes, the flow filters on record
+type, and the historic flags are cleared. See B.2.
+
+A second trap came with it: a before-insert trigger never sees a null `RecordTypeId`, because
+the platform has already filled in the running user's default. The obvious guard stamps
+nothing and every Case takes the admin's default — correct-looking nine times in fifteen. See
+B.2 again, and `CaseRecordTypesTest`.
+
+**B.3 Path**, on the Breakdown record type, four steps with real guidance text. Deploying it
+turned out to be three things rather than one: the `PathAssistant`, the component in the
+record page header, and the org-wide setting. Two of the three fail silently.
+
+**B.6 Duplicate and matching rules** on `Installed_Machine__c`, blocking on serial number,
+proved by a script that tries it. Needed two deploys, because matching rules activate
+asynchronously.
+
+**A.3 One lookup filter** on `Case.Installed_Machine__c` — the machine must belong to the
+case's account. Required rather than optional, so it binds Apex and the API too; all 87 tests
+still pass, which is how that was checked rather than hoped.
+
 ### Closed: H.4 dynamic dashboard — and the gap that was never a gap
 
 This register listed *"H.4 Dynamic dashboard — Not built"*. It was built. The Executive
@@ -1851,13 +2013,9 @@ the screen flow guides someone through creating it.
 
 | Milestone | Status | Smallest honest fix |
 |---|---|---|
-| B.2 Record types | **None** | Declare: no process in this build forks by record type |
-| B.6 Duplicate and matching rules | **None** | One duplicate rule on Account or `Installed_Machine__c` takes ten minutes |
 | E.7 UML class diagram | **Not produced** | One diagram of `TriggerHandler` + three subclasses + the service layer |
 | E.3 Recursion guard / trigger switch | **None** | Add a static `Set<Id>` guard and a bypass flag to `TriggerHandler` |
 | D.1 Validation bypass permission | **None** | Add `$Permission.Bypass_Validation` to one rule |
-| B.3 Path | **Not configured** | Add Path to Case status, or declare it |
-| A.3 Lookup filters | **None** | Add one (for example, Case → Machine limited to active machines) |
 | C.2 Permission set groups | **None** | Group the five persona sets, or declare direct assignment |
 | C.5 Teams and manual sharing | **None** | Declare: sharing rules cover the requirement |
 | E.5 Queueable, Platform Events, callouts | **None** | Declare: nothing in scope needed them |
