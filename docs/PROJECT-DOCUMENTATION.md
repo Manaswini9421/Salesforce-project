@@ -1462,8 +1462,8 @@ The header is the evidence: **"Viewing as PRATHURU MANASWINI"**, not a fixed run
 Twenty machines, six High / two Medium / one Low open case, one repeat-failure machine in
 Maharashtra.
 
-*Not captured:* **the same dashboard under a second user.** Not for want of trying — the
-reason is worth recording rather than hiding:
+*Not captured, and deliberately so:* **the same dashboard under a second user.** Not for want
+of trying — the reason is worth recording rather than hiding:
 
 | | |
 |---|---|
@@ -1472,8 +1472,10 @@ reason is worth recording rather than hiding:
 | Engineer personas | all deactivated to free seats |
 
 A second screenshot therefore needs a user to be deactivated first, which is a change to the
-org's accounts rather than a documentation task. And a Manager-versus-admin pair would prove
-nothing anyway, which is measurable rather than assumed:
+org's accounts rather than a documentation task. **That was put to the project owner and
+declined**, which is the right call: the evidence it would add is weak, and the cost is a
+working persona. A Manager-versus-admin pair would prove nothing anyway, which is measurable
+rather than assumed:
 
 ```
 SELECT RecordId, HasReadAccess FROM UserRecordAccess
@@ -1798,13 +1800,15 @@ dynamic is arguably a design accident rather than a decision:
 `EquipCare_360_My_Service_View`, three components, each scoped by the viewer's own sharing.
 See H.4 and Figure H-9.
 
-**Still open, with the reason:** the same dashboard photographed under a *second* user. All
-four Salesforce licences are in use, every engineer persona is deactivated, and the only other
-active user is the Service Manager — who reads all 20 of 20 machines, so his view and the
-administrator's would be identical. The pair that would demonstrate anything is engineer
-versus manager. Freeing a seat is an account change for the project owner to make, not a
-documentation task. The underlying access difference is asserted instead by `SecurityModelTest`
-in F.1, under `System.runAs`.
+**Accepted, not outstanding:** the same dashboard photographed under a *second* user will not
+be captured. All four Salesforce licences are in use, every engineer persona is deactivated,
+and the only other active user is the Service Manager — who reads all 20 of 20 machines, so
+his view and the administrator's would be identical. The pair that would demonstrate anything
+is engineer versus manager, and freeing that seat means deactivating a working persona. Put to
+the project owner on 4 December 2026 and declined, on the grounds that the evidence is weak
+and the cost is real. The underlying access difference is asserted instead by
+`SecurityModelTest` in F.1, under `System.runAs`, which needs no licence seat — a better proof
+than a screenshot in any case, because it runs again every build.
 
 ### Closed: `Annual_Fee__c` is now readable by Sales
 
