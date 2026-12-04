@@ -1,0 +1,89 @@
+<section id="data-model" data-transition="fade">
+<p class="eyebrow">Data modelling · the core of the build</p>
+<h2>17 objects. The relationship <i>types</i> are the design.</h2>
+<div class="body-area">
+<div class="split" style="gap:56px;">
+<div style="flex:1.75;">
+<svg viewBox="0 0 980 650" width="100%" height="612" aria-label="Entity relationship diagram. Account and Machine Model are both parents of Installed Machine, which sits at the centre. Installed Machine has four children: Machine Reading and Service Visit by Master-Detail, AMC Contract and Case by Lookup. Service Visit is a master of Service Part Usage, a junction object whose second master is Spare Part.">
+<rect x="40" y="0" width="250" height="64" rx="4" fill="#FFFFFF" stroke="#16202E" stroke-width="2"/>
+<text x="165" y="31" font-family="Space Grotesk, Georgia, serif" font-size="20" font-weight="600" fill="#16202E" text-anchor="middle">Account</text>
+<text x="165" y="51" font-family="Inter, Arial, sans-serif" font-size="14" fill="#7A8696" text-anchor="middle">standard · the customer</text>
+<rect x="690" y="0" width="250" height="64" rx="4" fill="#FFFFFF" stroke="#16202E" stroke-width="2"/>
+<text x="815" y="31" font-family="Space Grotesk, Georgia, serif" font-size="19" font-weight="600" fill="#16202E" text-anchor="middle">Machine_Model__c</text>
+<text x="815" y="51" font-family="Inter, Arial, sans-serif" font-size="14" fill="#7A8696" text-anchor="middle">the catalogue entry</text>
+<rect x="310" y="152" width="360" height="86" rx="4" fill="#16202E" stroke="#D97E28" stroke-width="3"/>
+<text x="490" y="190" font-family="Space Grotesk, Georgia, serif" font-size="24" font-weight="600" fill="#F7F5F0" text-anchor="middle">Installed_Machine__c</text>
+<text x="490" y="215" font-family="Inter, Arial, sans-serif" font-size="15" fill="#EDA560" text-anchor="middle">the hub · 18 custom fields</text>
+<path d="M165 64 L165 110 L310 110 L310 152" fill="none" stroke="#2E8B82" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M815 64 L815 110 L670 110 L670 152" fill="none" stroke="#2E8B82" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="200" y="102" font-family="JetBrains Mono, Courier New, monospace" font-size="14" fill="#2E8B82">Lookup</text>
+<text x="700" y="102" font-family="JetBrains Mono, Courier New, monospace" font-size="14" fill="#2E8B82">Lookup</text>
+<path d="M490 238 L490 282" fill="none" stroke="#16202E" stroke-width="2"/>
+<path d="M124 282 L856 282" fill="none" stroke="#16202E" stroke-width="2"/>
+<path d="M124 282 L124 352" fill="none" stroke="#D97E28" stroke-width="3"/>
+<path d="M368 282 L368 352" fill="none" stroke="#D97E28" stroke-width="3"/>
+<path d="M612 282 L612 352" fill="none" stroke="#2E8B82" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M856 282 L856 352" fill="none" stroke="#2E8B82" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="134" y="322" font-family="JetBrains Mono, Courier New, monospace" font-size="14" font-weight="700" fill="#D97E28">M-D</text>
+<text x="378" y="322" font-family="JetBrains Mono, Courier New, monospace" font-size="14" font-weight="700" fill="#D97E28">M-D</text>
+<text x="622" y="322" font-family="JetBrains Mono, Courier New, monospace" font-size="14" fill="#2E8B82">Lookup</text>
+<text x="866" y="322" font-family="JetBrains Mono, Courier New, monospace" font-size="14" fill="#2E8B82">Lookup</text>
+<rect x="10" y="352" width="228" height="68" rx="4" fill="#FFFFFF" stroke="#D97E28" stroke-width="2"/>
+<text x="124" y="382" font-family="Space Grotesk, Georgia, serif" font-size="16" font-weight="600" fill="#16202E" text-anchor="middle">Machine_Reading__c</text>
+<text x="124" y="403" font-family="Inter, Arial, sans-serif" font-size="13" fill="#7A8696" text-anchor="middle">sensor telemetry</text>
+<rect x="254" y="352" width="228" height="68" rx="4" fill="#FFFFFF" stroke="#D97E28" stroke-width="2"/>
+<text x="368" y="382" font-family="Space Grotesk, Georgia, serif" font-size="17" font-weight="600" fill="#16202E" text-anchor="middle">Service_Visit__c</text>
+<text x="368" y="403" font-family="Inter, Arial, sans-serif" font-size="13" fill="#7A8696" text-anchor="middle">labour + parts</text>
+<rect x="498" y="352" width="228" height="68" rx="4" fill="#FFFFFF" stroke="#2E8B82" stroke-width="2"/>
+<text x="612" y="382" font-family="Space Grotesk, Georgia, serif" font-size="17" font-weight="600" fill="#16202E" text-anchor="middle">AMC_Contract__c</text>
+<text x="612" y="403" font-family="Inter, Arial, sans-serif" font-size="13" fill="#7A8696" text-anchor="middle">commercial document</text>
+<rect x="742" y="352" width="228" height="68" rx="4" fill="#FFFFFF" stroke="#2E8B82" stroke-width="2"/>
+<text x="856" y="382" font-family="Space Grotesk, Georgia, serif" font-size="17" font-weight="600" fill="#16202E" text-anchor="middle">Case</text>
+<text x="856" y="403" font-family="Inter, Arial, sans-serif" font-size="13" fill="#7A8696" text-anchor="middle">standard · 3 record types</text>
+<path d="M368 420 L368 484" fill="none" stroke="#D97E28" stroke-width="3"/>
+<text x="378" y="458" font-family="JetBrains Mono, Courier New, monospace" font-size="14" font-weight="700" fill="#D97E28">M-D</text>
+<rect x="254" y="484" width="228" height="68" rx="4" fill="#FFF7EE" stroke="#D97E28" stroke-width="2"/>
+<text x="368" y="513" font-family="Space Grotesk, Georgia, serif" font-size="15" font-weight="600" fill="#16202E" text-anchor="middle">Service_Part_Usage__c</text>
+<text x="368" y="534" font-family="Inter, Arial, sans-serif" font-size="12" fill="#D97E28" text-anchor="middle">JUNCTION · two master-details</text>
+<path d="M482 518 L560 518" fill="none" stroke="#D97E28" stroke-width="3"/>
+<text x="492" y="508" font-family="JetBrains Mono, Courier New, monospace" font-size="14" font-weight="700" fill="#D97E28">M-D</text>
+<rect x="560" y="484" width="228" height="68" rx="4" fill="#FFFFFF" stroke="#D97E28" stroke-width="2"/>
+<text x="674" y="513" font-family="Space Grotesk, Georgia, serif" font-size="17" font-weight="600" fill="#16202E" text-anchor="middle">Spare_Part__c</text>
+<text x="674" y="534" font-family="Inter, Arial, sans-serif" font-size="13" fill="#7A8696" text-anchor="middle">stock + unit price</text>
+<path d="M10 606 L46 606" stroke="#D97E28" stroke-width="3"/>
+<text x="56" y="612" font-family="Inter, Arial, sans-serif" font-size="16" fill="#4F5B6B">Master-Detail — child is meaningless alone</text>
+<path d="M500 606 L536 606" stroke="#2E8B82" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="546" y="612" font-family="Inter, Arial, sans-serif" font-size="16" fill="#4F5B6B">Lookup — child has independent value</text>
+</svg>
+</div>
+<div style="flex:1;" class="tight">
+<div class="callout" style="margin-bottom:16px;">
+<div class="hdr">Decision 1 · Master-Detail</div>
+<p>A sensor reading is <b>meaningless without its machine</b>. Delete the machine and the readings should go too. Master-Detail also unlocks roll-up summaries, so costs total onto the machine with no code at all.</p>
+</div>
+<div class="callout" style="margin-bottom:16px;border-left-color:#2E8B82;">
+<div class="hdr" style="color:#2E8B82;">Decision 2 · Lookup</div>
+<p>An AMC contract is a <b>commercial document with its own life</b>. It survives the machine being re-pointed, and you don’t delete a signed contract because the asset went.</p>
+</div>
+<div class="callout">
+<div class="hdr">Decision 3 · Junction</div>
+<p>Service Part Usage joins a visit to a part — and <b>freezes the cost at the moment of fitting</b> instead of reading today’s price. Last year’s profit must not move when a price does.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="foot"><span>Data model · 12 custom objects + 5 standard + 1 custom metadata type</span><span>3</span></div>
+<aside>SAY (your longest slide — take about 75 seconds): "Seventeen objects, plus a custom metadata type that holds the health-score thresholds. I won’t list them. What matters is WHY each relationship is the type it is, because that is the actual design decision.
+
+Machine Reading is Master-Detail to the machine. A sensor reading has no meaning on its own — delete the machine and the readings should go with it. Master-Detail also gives me roll-up summary fields, so I can total costs up onto the machine without writing a line of code.
+
+AMC Contract is a Lookup, not Master-Detail. A contract is a commercial document. It has its own life — it survives the machine being re-pointed, and legally you don’t delete it just because the machine went. That is the distinction I would give in one line: Master-Detail when the child is meaningless alone, Lookup when it has independent value.
+
+Service Part Usage is a junction object — two Master-Details, one to the service visit and one to the spare part. It also stores the cost AT THE TIME the part was fitted, not a lookup to today’s price. So when a part’s price changes next year, my history doesn’t silently change with it."
+
+TIMING: 1:15–2:30.
+
+IF ASKED "Why not a formula for the cost?" → "Because a formula recalculates. The cost at time of use has to be frozen, or last year’s profit figures change every time a price updates."
+
+IF ASKED "How many Master-Details can an object have?" → "Two. Which is exactly why a junction object works — it spends both of them."</aside>
+</section>

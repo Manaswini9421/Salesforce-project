@@ -126,7 +126,7 @@ updates."
 > | `Profit__c` | Formula | Sale value − labour − parts |
 > | `Warranty_Status__c` | Formula | In Warranty / Expired, from a date |
 >
-> **4 validation rules** · **Machine code must be `EQ-nnnn`**
+> **8 validation rules** · **Machine code must be `EQ-nnnn`**
 
 **SAY**
 

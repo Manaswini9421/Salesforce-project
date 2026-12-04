@@ -1,0 +1,49 @@
+<section id="lwc" data-transition="fade">
+<p class="eyebrow">User interface · 6 Lightning Web Components</p>
+<h2>The question the whole system exists to answer.</h2>
+<p class="lead">What has happened to <i>this</i> machine? Every component below is a different way of putting that answer in front of a different person — a dispatcher, an engineer, a storekeeper.</p>
+<div class="body-area">
+<div class="split" style="gap:48px;">
+<div style="flex:1.35;">
+<table>
+<tr><th style="width:36%">Component</th><th>What it does</th></tr>
+<tr><td class="key">Machine Timeline</td><td>Visits, cases, readings and contract events for one machine, as a <b>single ordered history</b></td></tr>
+<tr><td class="key">Machine Health</td><td>Live score, colour-coded, with a button to simulate a reading for the demo</td></tr>
+<tr><td class="key">Engineer Assignment</td><td>Scores every engineer on <b>skill match and current workload</b>, then ranks them</td></tr>
+<tr><td class="key">Spare Parts Inventory</td><td>Stock on hand with a low-stock filter</td></tr>
+<tr><td class="key">Machine Scanner</td><td>Search or scan a machine from the utility bar, anywhere in the app</td></tr>
+<tr><td class="key">Machine QR Code</td><td>Puts a scannable code on the machine record for the field</td></tr>
+</table>
+</div>
+<div style="flex:1;">
+<div class="callout" style="margin-bottom:17px;">
+<div class="hdr">The one to demo</div>
+<p><b>Machine Timeline.</b> Four different objects, one chronological list. It is the slide-3 data model actually paying off — the relationships are what make the query possible.</p>
+</div>
+<div class="callout" style="border-left-color:#2E8B82;margin-bottom:17px;">
+<div class="hdr" style="color:#2E8B82;">Controllers stay thin on purpose</div>
+<p>They take arguments, call a service, return a wrapper. <b>No business rule lives in a controller</b> — because if it did, the batch job could not reuse it.</p>
+</div>
+<div class="metrics">
+<div class="metric"><div class="num">1</div><div class="lbl">custom app</div></div>
+<div class="metric"><div class="num">Dynamic</div><div class="lbl">Forms on the<br>machine page</div></div>
+<div class="metric"><div class="num">Path</div><div class="lbl">on Breakdown<br>cases only</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="foot"><span>LWC · Dynamic Forms · custom app · utility bar · Path</span><span>9</span></div>
+<aside>SAY: "Six Lightning Web Components. The one I’d demo is Machine Timeline — it pulls service visits, cases, readings and contract events for one machine and shows them as a single ordered history. That’s the question the whole system exists to answer: what has happened to this machine? And notice it only works because of the relationships on slide 3.
+
+Engineer Assignment is the one with real logic behind it — it scores every engineer on skill match and current workload and ranks them, so a dispatcher sees who to send and WHY, not just a list of names.
+
+The controllers behind these are deliberately thin. They take arguments, call a service, return a wrapper. No business rules in a controller — because if a rule lives in a controller, the batch job can’t reuse it.
+
+The page itself uses Dynamic Forms, and Breakdown cases carry a Path with guidance for success at each step — which only appears on that record type."
+
+TIMING: 7:30–8:15. If you are running late, cut this to two sentences: name Machine Timeline and Engineer Assignment and move on.
+
+IF ASKED "Why LWC and not Aura?" → "LWC is the current standard — built on web standards, lighter, and what Salesforce recommends for new work."
+
+IF ASKED "How does the component get its data?" → "An @AuraEnabled cacheable method on a thin controller, which calls a service class. The wire adapter caches it client-side."</aside>
+</section>

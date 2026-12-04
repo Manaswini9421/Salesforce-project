@@ -1,0 +1,48 @@
+<section id="record-types" class="dark" data-transition="fade">
+<p class="eyebrow">Record types · and the defect that justified them</p>
+<h2>Three things create a Case. Only one has a customer waiting.</h2>
+<div class="body-area">
+<div class="split" style="gap:50px;">
+<div style="flex:1.15;">
+<table>
+<tr><th style="width:38%">Record type</th><th style="width:34%">Raised by</th><th>SLA clock</th></tr>
+<tr><td class="key">Breakdown</td><td>Phone call → screen flow</td><td><b style="color:#EDA560;">Yes — 4 hours</b></td></tr>
+<tr><td class="key">Preventive Maintenance</td><td>Nightly health score</td><td>No — nobody waiting</td></tr>
+<tr><td class="key">Quality Review</td><td>3 failures in 90 days</td><td>No — an investigation</td></tr>
+</table>
+<div class="callout" style="margin-top:30px;">
+<div class="hdr">The structural fix</div>
+<p>Breakdown uses a support process where <b>Escalated exists</b>. Scheduled work uses one where it <b>does not</b>. Preventive work now <i>cannot</i> be escalated — not because someone remembers, but because there is nowhere for it to go.</p>
+</div>
+</div>
+<div style="flex:1;">
+<div style="background:#1E2B3D;border:1px solid #32415A;border-left:6px solid #D97E28;border-radius:4px;padding:30px 34px;">
+<div class="hdr" style="font-family:'Space Grotesk', Georgia, serif;font-size:22px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#EDA560;margin-bottom:18px;">What I found</div>
+<p style="font-size:25px;color:#D6E2EC;">The SLA escalation flow was firing on <b style="color:#F7F5F0;">every case that had a machine attached</b> — including preventive work the batch raised at 2am.</p>
+<div style="display:flex;gap:30px;margin-top:28px;border-top:1px solid #32415A;padding-top:24px;">
+<div><div style="font-family:'Space Grotesk', Georgia, serif;font-size:62px;font-weight:600;color:#F7F5F0;line-height:1;">7</div><div style="font-size:19px;color:#B9C7D2;margin-top:8px;">breaches<br>recorded</div></div>
+<div><div style="font-family:'Space Grotesk', Georgia, serif;font-size:62px;font-weight:600;color:#EDA560;line-height:1;">4</div><div style="font-size:19px;color:#EDA560;margin-top:8px;">of them<br>were false</div></div>
+<div><div style="font-family:'Space Grotesk', Georgia, serif;font-size:62px;font-weight:600;color:#F7F5F0;line-height:1;">2×</div><div style="font-size:19px;color:#B9C7D2;margin-top:8px;">overstatement in the<br>breach report</div></div>
+</div>
+<p style="font-size:22px;color:#B9C7D2;margin-top:26px;">Nothing errored. Nothing logged. The reports just quietly carried the wrong numbers.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="foot"><span>Record types · support processes · the fork that makes them real</span><span>6</span></div>
+<aside>SAY (this and slide 11 are your strongest material — don’t rush them): "This one’s worth a minute, because it’s the best thing I found.
+
+Three different things create cases: a phone call, the nightly health check, and the repeat-failure rule. I gave each one a record type.
+
+While I was doing that, I checked whether anything actually behaved differently — and found that my SLA escalation flow was firing on EVERY case that had a machine attached. So a preventive maintenance case that the batch job raised at two in the morning was being escalated after four hours, exactly like a customer-down breakdown. Nobody was waiting on it.
+
+Nothing errored. Nothing logged. The reports just quietly carried the wrong numbers. Seven cases were flagged as SLA breaches — four of them were false. My breach report and my dashboard had been overstating by more than double.
+
+The fix is in the record types themselves: the Breakdown type uses a support process where ‘Escalated’ exists, and the scheduled-work types use one where it doesn’t. So preventive work CAN’T be escalated — not because someone remembers not to, but because there’s nowhere for it to go."
+
+TIMING: 4:45–5:30.
+
+IF ASKED "How did you find it?" → "By asking whether the record types were actually worth adding. I was about to write ‘nothing forks by record type’ — checking that was what turned it up."
+
+IF ASKED "What’s a business process?" → "On Case it’s the set of Status values a record type is allowed to use. That’s what makes Escalated unreachable on scheduled work."</aside>
+</section>

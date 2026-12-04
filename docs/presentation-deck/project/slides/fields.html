@@ -1,0 +1,48 @@
+<section id="fields" class="tinted" data-transition="fade">
+<p class="eyebrow">The data layer · fields that maintain themselves</p>
+<h2>Derive it, don’t store it.</h2>
+<p class="lead">The rule I followed everywhere: if a formula or a roll-up can produce the value, never give a user a field to type it into. Data you derive cannot drift out of step with the data it came from.</p>
+<div class="body-area">
+<div class="split" style="gap:48px;">
+<div style="flex:1.45;">
+<table>
+<tr><th style="width:31%">Field</th><th style="width:23%">Type</th><th>Why it is that type</th></tr>
+<tr><td class="mono">Region__c</td><td class="key">Formula (text)</td><td>Reads through to the account’s state. Can never be wrong, can never disagree with the account.</td></tr>
+<tr><td class="mono">Total_Parts_Cost__c</td><td class="key">Roll-up summary</td><td>Sums every child part usage. The machine’s running cost maintains itself with zero Apex.</td></tr>
+<tr><td class="mono">Profit__c</td><td class="key">Formula (currency)</td><td>Sale value − labour − parts, recalculated on read. No stale figure to refresh.</td></tr>
+<tr><td class="mono">Warranty_Status__c</td><td class="key">Formula (text)</td><td>In Warranty / Expired, computed from a date — so it is right the morning it expires.</td></tr>
+</table>
+</div>
+<div style="flex:1;">
+<div class="callout" style="margin-bottom:17px;">
+<div class="hdr">The distinction worth knowing</div>
+<p><b>Formula</b> works sideways — across fields on one record, or <i>up</i> to a parent.<br><b>Roll-up</b> aggregates <i>down</i> from children, and requires Master-Detail.</p>
+</div>
+<div class="callout" style="border-left-color:#2E8B82;margin-bottom:17px;">
+<div class="hdr" style="color:#2E8B82;">A useful side effect</div>
+<p>A report can <b>group by a formula field</b> even though SOQL cannot <span class="mono" style="font-size:20px;">GROUP BY</span> one. My regional demand report does exactly that.</p>
+</div>
+<div class="metrics" style="border-top-color:#16202E;">
+<div class="metric"><div class="num">8</div><div class="lbl">validation rules<br>stopping bad data at the door</div></div>
+<div class="metric"><div class="num">EQ-nnnn</div><div class="lbl">enforced machine<br>code format</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="foot"><span>Formula · roll-up summary · validation · custom metadata thresholds</span><span>4</span></div>
+<aside>SAY: "A few field choices worth calling out, because they show the declarative-first rule in action.
+
+Region is a formula field, not a picklist somebody fills in. It reads through to the account’s state. That means it can never be wrong and it can never disagree with the account — which is the whole point of a formula field: data you DERIVE rather than data you STORE.
+
+One nice side effect — a report can group by a formula field even though SOQL can’t GROUP BY one. My regional demand report does exactly that.
+
+Total Parts Cost is a roll-up summary, so the machine’s running cost maintains itself with no Apex at all. That’s the declarative-first rule I followed throughout: if a roll-up or a formula does it, don’t write code.
+
+And eight validation rules stop bad data at the door — machine codes have to match EQ- and four digits, a contract can’t end before it starts, stock can’t go negative, a reading has to be inside a plausible range."
+
+TIMING: 2:30–3:15.
+
+IF ASKED "Formula vs roll-up — when do you use which?" → "Formula works across fields on the same record or up to a parent. Roll-up aggregates down from children, and needs Master-Detail."
+
+IF ASKED "Where do the health thresholds live?" → "In a custom metadata type, Machine_Threshold__mdt — so an admin can retune the scoring per machine type without a deployment."</aside>
+</section>

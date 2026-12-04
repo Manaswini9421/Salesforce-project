@@ -1,0 +1,50 @@
+<section id="apex" class="tinted" data-transition="fade">
+<p class="eyebrow">Apex architecture · trigger → handler → service</p>
+<h2>The trigger is one line. Everything else is reusable.</h2>
+<div class="body-area">
+<div class="split" style="gap:48px;">
+<div style="flex:1.1;">
+<div class="code">CaseTrigger            <i style="color:#8FA3B5;">// one line</i>
+      ↓
+<b>CaseTriggerHandler</b>     <i style="color:#8FA3B5;">// decides WHICH</i>
+      ↓                 <i style="color:#8FA3B5;">// records matter</i>
+<b>MachineFailureService</b>  <i style="color:#8FA3B5;">// does the work</i>
+      ↑
+<b>MaintenanceBatch</b>       <i style="color:#8FA3B5;">// calls the SAME</i>
+                       <i style="color:#8FA3B5;">// service, nightly</i></div>
+<p style="font-size:22px;margin-top:24px;">The service doesn’t know a trigger called it. That is exactly why the nightly batch can reuse it — <b>the nightly run is not a second copy of anything</b>.</p>
+</div>
+<div style="flex:1.15;">
+<div class="callout" style="margin-bottom:20px;">
+<div class="hdr">Bulkified, and tested as such</div>
+<p>No SOQL in a loop. No DML in a loop. A test prices <b>200 machines in one transaction</b> and asserts it stays inside governor limits — because “it works for one record” is not the same as “it works”.</p>
+</div>
+<div class="callout" style="border-left-color:#2E8B82;margin-bottom:20px;">
+<div class="hdr" style="color:#2E8B82;">Two safeguards in the base class</div>
+<p>A <b>recursion guard</b> so an update can’t re-enter its own handler, and a <b>bypass</b> — settable in code or by custom permission — so a data load doesn’t re-run automation over rows that are already correct.</p>
+</div>
+<div class="metrics">
+<div class="metric"><div class="num">20</div><div class="lbl">Apex classes<br>+ 15 test classes</div></div>
+<div class="metric"><div class="num">89</div><div class="lbl">tests,<br>100% passing</div></div>
+<div class="metric"><div class="num">96%</div><div class="lbl">coverage<br>against 85% required</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="foot"><span>3 triggers · 6 services · 1 batch + scheduler · 1 without-sharing class</span><span>8</span></div>
+<aside>SAY: "My Apex is in three layers: trigger, handler, service.
+
+The trigger is one line. The handler works out which records are interesting — for example, which of these new cases are breakdowns with a machine attached — and hands that set to a service. The service does the work and doesn’t know or care that a trigger called it. Which is why the nightly batch can call the same method.
+
+Everything is bulkified — no SOQL inside a loop, no DML inside a loop. I have a test that prices two hundred machines in a single transaction and asserts it stays inside governor limits, because ‘it works for one record’ is not the same as ‘it works’.
+
+The base class also carries a recursion guard and a bypass, so a data repair can update records without re-triggering automation that has no business running.
+
+Eighty-nine tests, all passing, 96% coverage against a required 85%. And the coverage number is the least interesting part — the tests that matter are the ones asserting BEHAVIOUR, not the ones inflating a percentage."
+
+TIMING: 6:45–7:30.
+
+IF ASKED "What are governor limits?" → "Salesforce is multi-tenant — one database serves every customer. So each transaction gets a fixed ration: 100 SOQL queries, 150 DML statements. The limits stop one tenant starving another."
+
+IF ASKED "How do you avoid hitting them?" → "Collect ids in the loop, query once outside it, DML once at the end. For large volumes, Batch Apex — each chunk of 200 gets fresh limits."</aside>
+</section>

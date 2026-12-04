@@ -1,0 +1,51 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-12-04T07:21:55Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "EquipCare 360 — Project Presentation",
+  "cover": "cover",
+  "order": [
+    "cover",
+    "problem",
+    "data-model",
+    "fields",
+    "automation",
+    "record-types",
+    "security",
+    "apex",
+    "lwc",
+    "reports",
+    "defects",
+    "close"
+  ],
+  "sections": {
+    "s1": {
+      "description": "The business problem, and the data model built to answer it.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "How the system behaves: automation, record types and the four security layers.",
+      "start": "automation"
+    },
+    "s3": {
+      "description": "What users see, what the numbers say, and what went wrong along the way.",
+      "start": "lwc"
+    }
+  },
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

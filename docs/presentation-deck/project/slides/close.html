@@ -1,0 +1,38 @@
+<section id="close" class="dark" data-transition="fade">
+<p class="eyebrow">EquipCare 360</p>
+<h1 style="font-size:92px;">One machine.<br>Its whole life.<br>In one place.</h1>
+<div class="body-area" style="justify-content:flex-end;">
+<div class="metrics">
+<div class="metric"><div class="num">17</div><div class="lbl">objects + 1 custom<br>metadata type</div></div>
+<div class="metric"><div class="num">11</div><div class="lbl">Flows</div></div>
+<div class="metric"><div class="num">20</div><div class="lbl">Apex classes</div></div>
+<div class="metric"><div class="num">6</div><div class="lbl">LWCs</div></div>
+<div class="metric"><div class="num">17</div><div class="lbl">reports,<br>2 dashboards</div></div>
+<div class="metric"><div class="num">89</div><div class="lbl">tests at<br>96% coverage</div></div>
+<div class="metric"><div class="num">4</div><div class="lbl">real defects<br>found and fixed</div></div>
+</div>
+<p class="lead" style="margin-top:44px;font-size:36px;color:#EDA560;">Questions?</p>
+</div>
+<div class="foot"><span>[Your name] · [Batch]</span><span>12</span></div>
+<aside>SAY: "That’s EquipCare 360. Seventeen objects, eleven Flows, twenty Apex classes, six components, eighty-nine tests at 96% coverage — and four real defects found and fixed along the way.
+
+The one-line version: one machine, its whole life, in one place.
+
+Happy to take questions."
+
+TIMING: 9:40–10:00.
+
+THE FIVE QUESTIONS MOST LIKELY TO COME:
+
+1. "Walk me through what happens when a breakdown comes in." → Call handler opens the machine, clicks Log a Breakdown, picks symptom and severity. The flow derives priority and creates the case. A before-save flow stamps account and model; an after-save flow routes it to the Unassigned queue. The trigger fires MachineFailureService, which checks whether this is the third breakdown in 90 days — if so it flags the machine and raises a Quality Review. A scheduled path starts the four-hour SLA clock.
+
+2. "What’s the order of execution?" → Validation rules, then before triggers, then the save, then after triggers, then roll-ups and workflow, then after-save flows. The part that matters in practice is that before-save Flow runs before before-triggers — which is why field stamping is in Flow and record-selection logic is in the trigger.
+
+3. "How do you avoid governor limits?" → Bulkify: collect ids in the loop, query once outside it, DML once at the end. Never SOQL or DML in a loop. For volume, Batch Apex gives each chunk of 200 fresh limits.
+
+4. "with sharing vs without sharing?" → with sharing respects the running user’s record access. Everything here is with sharing except SystemAccess, which exists so the two places that must write a record the user can’t see are in one auditable class.
+
+5. "If you had to add one thing right now?" → Archiving for machine readings. It’s the only table growing without a ceiling and the nightly batch is already running.
+
+IF YOU BLANK: every slide answers "what did you build, and why that choice". Say what, then say why.</aside>
+</section>

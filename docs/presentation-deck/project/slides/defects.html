@@ -1,0 +1,44 @@
+<section id="defects" class="statement" data-transition="fade">
+<p class="eyebrow" style="color:#7A4A14;">What went wrong · and what isn’t here</p>
+<h2>Deploying a component is not the same as exercising it.</h2>
+<div class="body-area">
+<div class="split" style="gap:48px;">
+<div style="flex:1.3;">
+<table>
+<tr><th style="width:50%;color:#2B1703;border-bottom-color:#2B1703;">Defect found</th><th style="color:#2B1703;border-bottom-color:#2B1703;">How it surfaced</th></tr>
+<tr><td class="key" style="color:#2B1703;border-bottom-color:#B9670F;">An approval process that could never fire</td><td style="color:#4A2B0B;border-bottom-color:#B9670F;">Opened the record and looked at it</td></tr>
+<tr><td class="key" style="color:#2B1703;border-bottom-color:#B9670F;">4 of 7 SLA breaches were false</td><td style="color:#4A2B0B;border-bottom-color:#B9670F;">Asked whether record types were needed</td></tr>
+<tr><td class="key" style="color:#2B1703;border-bottom-color:#B9670F;">A report returning 0 rows, silently</td><td style="color:#4A2B0B;border-bottom-color:#B9670F;">Compared it against a SOQL count</td></tr>
+<tr><td class="key" style="color:#2B1703;border-bottom-color:#B9670F;">A cross filter thrown away on deploy</td><td style="color:#4A2B0B;border-bottom-color:#B9670F;">Read the metadata back out of the org</td></tr>
+</table>
+<p style="font-size:27px;color:#2B1703;margin-top:28px;"><b>Every one of them deployed without an error. Not one was found by a test.</b></p>
+</div>
+<div style="flex:1;">
+<div class="callout" style="border-left-color:#2B1703;margin-bottom:20px;">
+<div class="hdr" style="color:#8A5210;">Honest about what isn’t here</div>
+<p>No callouts, no Platform Events, no Queueable — <b>nothing in scope needed them</b>, and adding one to prove I can would be a mechanism with no rule behind it. The documentation lists every gap with its reason.</p>
+</div>
+<div class="callout" style="border-left-color:#2E8B82;">
+<div class="hdr" style="color:#2E8B82;">What I would build next</div>
+<p>Machine readings are the only table that grows without a ceiling, so the <b>nightly batch should archive old ones</b>. And an integration — once there is an actual system to integrate with.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="foot"><span>4 real defects · found by looking, not by testing</span><span>11</span></div>
+<aside>SAY (slow down here — this and slide 6 are the parts that show judgement): "I want to spend thirty seconds on what went wrong, because it’s the part I actually learned from.
+
+Four real defects. An approval process that could never fire. Four false SLA breaches. A report that returned zero rows. A cross filter that deployed successfully and was then silently thrown away by the platform.
+
+Every single one of those deployed without an error. Not one was found by a test. They were found by opening the thing a user would open and looking at it, and by reading every number back out of the org instead of trusting what I thought I’d built.
+
+That’s the sentence I’d take into a developer job: deploying a component is not the same as exercising it.
+
+And what isn’t in it — no callouts, no Platform Events, no Queueable, because nothing in scope needed them. Adding one to prove I can would be a mechanism with no rule behind it. The documentation has a section listing every gap like that with the reason. I’d rather state it than have someone find it."
+
+TIMING: 8:50–9:40.
+
+IF ASKED "Why didn’t tests catch them?" → "Tests assert the code I wrote. Three of those four were configuration, and the fourth was the platform ignoring my metadata. Tests can’t see any of that."
+
+IF ASKED "When would you use Platform Events?" → "When two processes need to be decoupled — something publishes an event and doesn’t care who’s listening. Nothing here has two sides like that."</aside>
+</section>

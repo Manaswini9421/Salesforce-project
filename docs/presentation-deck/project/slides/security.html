@@ -1,0 +1,61 @@
+<section id="security" data-transition="fade">
+<p class="eyebrow">Security model · four layers, narrowing down</p>
+<h2>An engineer can see the machine. Not what it cost.</h2>
+<div class="body-area">
+<div class="split" style="gap:48px;">
+<div style="flex:1.5;">
+<div class="layers">
+<div class="layer">
+<div class="n">1</div>
+<div class="txt"><h3>Object — can you see Cases at all?</h3><p>Seven permission sets on a minimum-access profile. <b>No profile was cloned</b> — that is the modern practice, because permission sets stack and profiles don’t.</p></div>
+</div>
+<div class="layer">
+<div class="n">2</div>
+<div class="txt"><h3>Field — can you see <span class="mono" style="font-size:19px;">Sale_Value__c</span>?</h3><p>A service engineer cannot. They need to fix the machine; they don’t need to know what the customer paid for it.</p></div>
+</div>
+<div class="layer">
+<div class="n">3</div>
+<div class="txt"><h3>Record — <i>which</i> machines?</h3><p>Org-wide defaults are <b>Private</b> on anything carrying money or commercial terms. Three sharing rules open it back up selectively — engineers get the machines in their region.</p></div>
+</div>
+<div class="layer">
+<div class="n">4</div>
+<div class="txt"><h3>Code — does Apex respect all three?</h3><p>Not by default. Apex runs in system mode, so a plain SOQL query <b>ignores every layer above</b>. My queries use <span class="mono" style="font-size:19px;">WITH USER_MODE</span>.</p></div>
+</div>
+</div>
+</div>
+<div style="flex:1;">
+<div class="callout" style="margin-bottom:22px;">
+<div class="hdr">The tests that proved it</div>
+<p>Four tests use <span class="mono" style="font-size:20px;">System.runAs</span> to log in as each persona and assert what they <b>cannot</b> read — a negative assertion, which is the only kind that catches an over-grant.</p>
+</div>
+<div class="callout" style="border-left-color:#2E8B82;margin-bottom:22px;">
+<div class="hdr" style="color:#2E8B82;">What writing them found</div>
+<p>My sales executive <b>couldn’t read the annual fee</b> on an AMC contract — the exact number they price a renewal from. A real oversight, surfaced by a test rather than by a user.</p>
+</div>
+<div class="metrics">
+<div class="metric"><div class="num">5</div><div class="lbl">personas</div></div>
+<div class="metric"><div class="num">7</div><div class="lbl">permission sets</div></div>
+<div class="metric"><div class="num">0</div><div class="lbl">cloned profiles</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="foot"><span>Object · field · record · code — and a test for each</span><span>7</span></div>
+<aside>SAY (long slide — about 75 seconds): "Security is four separate layers, and this is the diagram I’d draw in an interview.
+
+Object level — can you see this object at all. That’s a permission set. I cloned no profiles; everything is permission sets on top of a minimum-access profile, which is the modern practice.
+
+Field level — you can see the machine, but can you see Sale_Value__c? A service engineer can’t. They need to fix the machine; they don’t need to know what the customer paid.
+
+Record level — org-wide defaults are Private on anything with money or commercial terms on it, and sharing rules open it back up selectively. Engineers get machines in their region.
+
+And then code. This is the layer people forget. Apex runs in system mode by default, which means a SOQL query ignores all three layers above. So my queries use WITH USER_MODE, and I wrote four tests using System.runAs that log in as an engineer and assert they CAN’T read an AMC contract.
+
+Writing those tests found a real mistake: my sales executive couldn’t read the annual fee on a contract — the exact number they price the renewal from. That was an oversight, and the test is what surfaced it."
+
+TIMING: 5:30–6:45.
+
+IF ASKED "Profile vs permission set?" → "A profile is one per user and is the baseline. Permission sets stack on top, so you grant extra access without cloning a profile for every combination."
+
+IF ASKED "with sharing vs without sharing?" → "‘with sharing’ makes Apex respect the running user’s record access. Everything here is ‘with sharing’ except one small class, SystemAccess, which exists so the two places that genuinely need to write a record the user can’t see are in one auditable place."</aside>
+</section>

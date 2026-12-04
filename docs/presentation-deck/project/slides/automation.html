@@ -1,0 +1,51 @@
+<section id="automation" data-transition="fade" style="padding-bottom:136px;">
+<p class="eyebrow">Automation · the choice behind every rule</p>
+<h2>Flow unless it can’t. Apex when it genuinely can’t.</h2>
+<p class="lead" style="margin-top:12px;">One rule decided every piece of automation: if an admin should be able to change it without a developer, it is a Flow. Everything else is Apex.</p>
+<div class="body-area">
+<div class="split" style="gap:44px;">
+<div class="tight">
+<div class="col-title teal">Flow — 11 of them</div>
+<table>
+<tr><td class="key" style="width:46%">7 record-triggered</td><td>Stamp fields before save, route cases to a queue, adjust stock, derive part cost</td></tr>
+<tr><td class="key">2 scheduled</td><td>Raise an AMC renewal and a warranty renewal 90 days out</td></tr>
+<tr><td class="key">1 screen flow</td><td><b>Log a Breakdown</b> — the call handler’s front door</td></tr>
+<tr><td class="key">1 subflow</td><td>Shared fault handler — every flow logs its errors the same way</td></tr>
+</table>
+<div class="callout" style="border-left-color:#2E8B82;margin-top:18px;">
+<div class="hdr" style="color:#2E8B82;">Why the screen flow is designed that way</div>
+<p>The caller knows the machine stopped. They <i>don’t</i> know whether that is High or Medium. So the flow asks what they know and <b>computes the priority they don’t</b>.</p>
+</div>
+</div>
+<div class="tight">
+<div class="col-title amber">Apex — 3 triggers, 6 services</div>
+<table>
+<tr><td class="key" style="width:46%">Multi-object maths</td><td>Health scoring, AMC pricing, repeat-failure detection</td></tr>
+<tr><td class="key">Looping over children</td><td>Anything that walks related records to reach an answer</td></tr>
+<tr><td class="key">Bulk work</td><td>200 records in one transaction, inside governor limits</td></tr>
+<tr><td class="key">Nightly batch</td><td><span class="mono" style="font-size:19px;">MaintenanceBatch</span> calls the <b>same services</b> the triggers call</td></tr>
+</table>
+<div class="callout" style="margin-top:18px;">
+<div class="hdr">One trigger per object</div>
+<p>Salesforce gives <b>no guarantee</b> which of two triggers on the same object runs first. Having one means never needing that guarantee. Each trigger is a single line calling its handler.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="foot"><span>Declarative first · 11 Flows · 3 triggers · 6 service classes</span><span>5</span></div>
+<aside>SAY (long slide — about 90 seconds): "Automation. I used both Flow and Apex, and I had one rule for choosing: Flow unless it can’t.
+
+Flow for anything an administrator should be able to change without calling a developer. Stamping a field, routing a case to a queue, escalating after four hours, raising a renewal opportunity ninety days before a contract ends — those are all Flows. If the business says ‘make it three hours’, an admin opens Flow Builder and changes a number. No deployment, no developer.
+
+Apex for the things Flow genuinely can’t do well — calculations across several objects, looping over related records, anything that has to handle two hundred records at once.
+
+Three triggers, one per object, and each trigger is one line. It just calls a handler class. All the logic lives in service classes underneath. Two reasons: Salesforce gives no guarantee about what order two triggers on the same object run in, so having one means never needing that guarantee — and because the logic sits in a service, my nightly batch job calls the SAME method the trigger calls. The nightly run isn’t a second copy of anything.
+
+I also built one screen flow — Log a Breakdown. A call handler picks the symptom and how bad it is, and the flow derives the priority. That’s deliberate: the person on the phone knows the machine has stopped, but they don’t know whether that’s a High or a Medium. So I ask them what they know and compute what they don’t."
+
+TIMING: 3:15–4:45.
+
+IF ASKED "Why one trigger per object?" → "Order of execution. If you have two triggers on Case, Salesforce doesn’t promise which runs first, and that’s a bug you find in production."
+
+IF ASKED "Before-save flow or before-trigger?" → "Before-save Flow runs before before-triggers and is faster, so I put field stamping there and record-selection logic in the trigger."</aside>
+</section>
