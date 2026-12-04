@@ -8,7 +8,7 @@ Source: `force-app/main/default/classes/*Test.cls`, `TestDataFactory.cls`
 **Result: 78 tests, 100% pass, 96% org-wide coverage.**
 
 > **Added 4 December 2026.** `SecurityModelTest.cls` and `CaseRecordTypesTest.cls` brought the
-> suite to **87 test runs**, still 100% pass and still 96% coverage — both assert configuration
+> suite to **89 test runs**, still 100% pass and still 96% coverage — both assert configuration
 > (permissions, record types) rather than exercising new Apex, so they cover no new lines. Transcript: [`test-runs/2026-12-04-RunLocalTests.txt`](test-runs/2026-12-04-RunLocalTests.txt).
 > What it pins down, and the two defects writing it exposed, are in F.1 of the
 > [project documentation](PROJECT-DOCUMENTATION.md).

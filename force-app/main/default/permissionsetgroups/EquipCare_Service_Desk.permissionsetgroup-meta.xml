@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>What a service desk hire needs on day one, as one assignment instead of three. The three sets stay separately maintainable, and whoever does the onboarding does not have to know which three.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>EquipCare Service Desk</label>
+    <permissionSets>EquipCare_Service_Engineer</permissionSets>
+    <permissionSets>EquipCare_Service_Manager</permissionSets>
+    <permissionSets>EquipCare_Demo_Simulation</permissionSets>
+</PermissionSetGroup>

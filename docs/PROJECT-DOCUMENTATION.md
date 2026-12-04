@@ -239,7 +239,7 @@ It is a **required** filter rather than an optional one, so it is enforced on sa
 only in the lookup dialog — which means it applies to the API and to Apex, not just to someone
 clicking. That is the stronger choice and the riskier one: it could have broken
 `MachineHealthService`, `MachineFailureService` and the screen flow, all of which set the
-machine from Apex. All 87 tests still pass, including the 200-record bulk test, which is how
+machine from Apex. All 89 tests still pass, including the 200-record bulk test, which is how
 that was established rather than assumed.
 
 The second clause is the part worth explaining. Without it, a case with no account yet could
@@ -526,7 +526,14 @@ hanging off it.
 The external-ID upsert keys still cover reloads; this covers manual entry, which they never
 did.
 
-*Not captured:* the Storage Usage screenshot. See section 10.
+**Figure B-9 — Storage Usage**
+
+![Storage usage](screenshots/part2/2.10-storage-usage.jpg)
+
+370 KB of a 5 MB limit, 7% used. Machine Readings is the largest object at 30 records and
+60 KB, which is the shape you would expect: the reading table is the one that grows without
+bound in a real deployment, and it is the one the nightly batch would eventually need to
+archive.
 
 ---
 
@@ -570,8 +577,13 @@ F.1 forced a line-by-line reading of the permission sets and that cell was simpl
 intent rather than from the metadata will drift, which is the argument for asserting it in
 Apex instead.
 
-*Not built:* **permission set groups** are not used — seven sets assigned directly. See
-section 10.
+**One permission set group.** `EquipCare_Service_Desk` bundles the three sets a service desk
+hire needs on day one — `EquipCare_Service_Engineer`, `EquipCare_Service_Manager` and
+`EquipCare_Demo_Simulation` — into a single assignment.
+
+That is the whole argument for groups: the three sets stay separately maintainable, and
+whoever does the onboarding does not need to know which three. The other four sets stay
+directly assigned, because a group of one is just a set with an extra name.
 
 #### C.3 Field-level security
 
@@ -650,7 +662,12 @@ below is therefore a real test rather than an artefact of the tree.
 Three, each opening one deliberate slice sideways: `Installed_Machine__c` and
 `AMC_Contract__c` to the regional manager groups, and `Spare_Part__c` to the inventory group.
 
-*Not built:* no account teams, case teams or manual sharing. See section 10.
+*Declared, not built:* no account teams, case teams or manual sharing. These are mechanisms
+for granting access **per record, by hand**, and nothing in this build works that way: every
+access rule here is categorical — engineers see machines in their region, sales sees AMC
+contracts, the executive sees everything read-only. Four owner-based and criteria-based sharing
+rules cover all of it, and they are testable, which a manual share is not. Adding teams to
+demonstrate the feature would add a mechanism with no rule behind it.
 
 #### C.6 Field history tracking
 
@@ -659,7 +676,21 @@ Three, each opening one deliberate slice sideways: `Installed_Machine__c` and
 `Service_Visit__c`, `Spare_Part__c`. The tracked fields are the ones that carry money, risk
 or ownership — sale value, health score, stock level, assignment.
 
-*No screenshot of the history-tracking Setup page was captured.* See section 10.
+Case is tracked too, which is how the record-type backfill in B.2 left an audit trail rather
+than changing 15 records invisibly.
+
+**Figure C-16 — Case History: the tracked Record Type change, with who and when**
+
+![Case history](screenshots/part8/8.11-case-history-field-tracking.jpg)
+
+`SELECT COUNT() FROM CaseHistory` returns 60. The entry at the top is the record-type
+stamping: *Field: Case Record Type, New Value: Breakdown, 04/12/2026*. A field history table
+is the cheapest audit you can have, and this is the case for turning it on before you need it
+rather than after.
+
+*Not captured:* the history-tracking Setup page itself. The related list above is the stronger
+evidence of the two — it shows tracking actually recording something, rather than a checkbox
+saying it should.
 
 #### C.7 Security proof
 
@@ -754,8 +785,18 @@ page-level notice, with the message written in the rule itself.
 
 ![Validation rule firing](screenshots/part5/5.9-validation-rule-machine-code-format.jpg)
 
-*Not built:* none of the rules carry a **bypass permission**. A rule currently applies to
-administrators too. See section 10.
+**One rule carries a bypass permission.** `Breakdown_Needs_Machine` now opens with
+`NOT($Permission.Bypass_Validation)`, so a holder of the `Bypass_Validation` custom permission
+can save a breakdown case without a machine. Only `Data_Load_Admin` holds it.
+
+The use is migrating history. A rule written today cannot be satisfied by records created
+before it existed, and the alternatives are both bad: deactivate the rule during the load and
+hope nobody saves anything else meanwhile, or edit history to fit a rule that did not apply
+when it was made. A named permission says who may bypass it and leaves a trail.
+
+The other rules deliberately do **not** carry it. A bypass on every rule is the same as no
+rules — this one is bypassable because data migration is a real need, and `Machine_Code_Format`
+is not, because there is no legitimate reason to create a badly-formatted machine code.
 
 #### D.2 Record-triggered Flows
 
@@ -1076,9 +1117,31 @@ throw new AssignmentException(
     'No engineer could be assigned: four of the five engineers are deactivated.');
 ```
 
-*Not built:* there is **no recursion guard and no on/off switch** on `TriggerHandler`. No
-recursion occurs today because no handler updates the object that fired it, but the guard is
-a standard part of this pattern and its absence is a genuine gap. See section 10.
+**The recursion guard and the bypass switch** both live on `TriggerHandler`, so every handler
+inherits them.
+
+**Recursion guard.** `processed` is a static `Map<String, Set<Id>>` keyed by handler *and*
+context — `CaseTriggerHandler.afterUpdate` rather than just `CaseTriggerHandler` — so a record
+that legitimately passes through before-insert and then after-insert is not mistaken for
+recursion. The guard applies to **update only**, deliberately: an insert cannot recurse on the
+same record, because the record did not exist a moment ago. Guarding insert as well would be
+belt-and-braces that costs a map lookup and buys nothing.
+
+**Two bypass switches**, because they answer different questions.
+
+| Switch | How | For |
+|---|---|---|
+| `TriggerHandler.bypass('CaseTriggerHandler')` | Apex, this transaction only | A script that updates records for a reason the automation should ignore |
+| `Bypass_Triggers` custom permission | Permission set, no deploy | The CSV load, where automation would run once per row of a file already correct |
+
+The first one earned its place immediately: the SLA correction in B.2 updated four Cases
+purely to clear a flag, and had no business re-running the repeat-failure check on each of
+them.
+
+`TriggerHandlerTest.aBypassedHandlerDoesNotRunAndTheBypassLifts` proves both halves — that a
+bypassed handler does not reach `MachineFailureService`, and that `clearBypass` restores it.
+The second half matters more than it looks: a bypass that is set and never lifted is a silent
+permanent hole rather than a temporary one.
 
 #### E.4 SOQL
 
@@ -1125,7 +1188,7 @@ public with sharing class MaintenanceBatch implements Database.Batchable<SObject
 
 ![Batch completed](screenshots/part6/6.9-apex-jobs-batch-completed.jpg)
 
-*Not built:* no Queueable, no Platform Events, no callouts and no REST API. Nothing in the
+*Declared, not built:* no Queueable, no Platform Events, no callouts and no REST API. Nothing in the
 build needed chaining or an external system; the QR code is generated from a public image
 URL rather than by callout. See section 10.
 
@@ -1171,8 +1234,15 @@ is no reason to reduce it. The heaviest anonymous script measured uses **7 SOQL 
 
 #### E.7 UML class diagram
 
-**Not produced.** The class relationships are described in prose above and the inheritance is
-visible in the source, but no UML diagram exists. See section 10.
+**[`UML-Apex-Classes.md`](UML-Apex-Classes.md)** — a Mermaid class diagram of every Apex
+class, with the inheritance, the trigger-to-handler dispatch, the handler-to-service calls and
+the batch, plus a short reading guide.
+
+The two things it is meant to make obvious at a glance: the three triggers contain no logic at
+all (each is one line calling its handler), and no service is called from only one place —
+`MachineHealthService` and `MachineFailureService` are each reached both from a trigger and
+from `MaintenanceBatch`, which is why the nightly run is not a second implementation of
+anything.
 
 ---
 
@@ -1183,7 +1253,7 @@ visible in the source, but no UML diagram exists. See section 10.
 #### F.1 Test data factory and test classes
 
 **`TestDataFactory.cls`** builds accounts, models, machines, parts, readings and visits so no
-test depends on org data. **Fifteen test classes, 85 assertions plus two setup methods — 87 test runs, all passing.**
+test depends on org data. **Fifteen test classes, 87 assertions plus two setup methods — 89 test runs, all passing.**
 
 - **Positive:** `AMCPricingServiceTest` asserts the pricing tier and fee for a machine under
   two years old.
@@ -1253,7 +1323,7 @@ the assignment is real. `TestDataFactory.createUser` already wrapped the User an
 
 #### F.2 Test results and code coverage
 
-**Overall org coverage 96%** against a required 85%. 87 test runs, 100% pass rate.
+**Overall org coverage 96%** against a required 85%. 89 test runs, 100% pass rate.
 Full transcript: [`docs/test-runs/2026-12-04-RunLocalTests.txt`](test-runs/2026-12-04-RunLocalTests.txt)
 (the earlier 78-test run is kept at
 [`2026-12-03-RunLocalTests.txt`](test-runs/2026-12-03-RunLocalTests.txt)).
@@ -1427,7 +1497,7 @@ high without the controller tests doing the heavy lifting.
 `Machines_with_AMC_Contracts`, `Machines_with_Cases`, `Machines_with_Health`,
 `Machines_with_Service_Visits`, `Service_Visits_with_Parts`.
 
-**Sixteen reports** (the brief asked for nine), each answering a stated business question:
+**Seventeen reports** (the brief asked for nine), each answering a stated business question:
 
 | Report | Business question | Format |
 |---|---|---|
@@ -1518,7 +1588,42 @@ the same machine. EQ-1009's three cases and its visit SV-00004 line up on one ba
 - **Folder:** all fourteen live in the `EquipCare_360` folder, shared to the manager and
   executive groups.
 
-*Not built:* **no cross filters and no report subscriptions.** See section 10.
+**One cross filter.** `Uncovered Machines - No AMC` answers a question a plain filter cannot:
+*which machines have no AMC contract at all?* The absence of a related record is not a value
+on the machine, so there is no field to filter on — only a cross filter expresses it.
+
+**Figure H-10 — ten machines with no contract, cross-checked against SOQL**
+
+![Cross filter](screenshots/part9/9.10-cross-filter-uncovered-machines.jpg)
+
+Ten rows: Gujarat 6, Maharashtra 2, Rajasthan 2. `SELECT COUNT() FROM Installed_Machine__c
+WHERE Id NOT IN (SELECT Installed_Machine__c FROM AMC_Contract__c)` also returns 10. It is
+also a genuinely useful report rather than a feature demonstration — those ten machines are
+the renewal pipeline nobody has called yet.
+
+> **The metadata for a cross filter is undiscoverable by guessing.** Three deploys were
+> rejected or silently ignored. `<primaryTableColumn>Installed_Machine__c</primaryTableColumn>`
+> fails with "no CustomField named Installed_Machine__c"; `Installed_Machine__c.Id` **deploys
+> successfully and is then dropped** — the report runs, returns all 20 rows, and
+> `crossFilters` comes back `[]` from the Analytics API. The real value is the literal token
+> **`CUST_ID`**:
+>
+> ```xml
+> <crossFilters>
+>     <operation>without</operation>
+>     <primaryTableColumn>CUST_ID</primaryTableColumn>
+>     <relatedTable>AMC_Contract__c</relatedTable>
+>     <relatedTableJoinColumn>Installed_Machine__c</relatedTableJoinColumn>
+> </crossFilters>
+> ```
+>
+> Same lesson as the joined report in H.1: build it in the report builder, retrieve it, and
+> read what Salesforce actually writes. A deploy reporting Succeeded is not the same as the
+> org doing what you asked.
+
+*Not built:* **report subscriptions.** A subscription emails a report on a schedule, and this
+org has one active user besides the administrator — there is nobody to subscribe. Declared
+rather than demonstrated.
 
 #### H.3 Dashboard
 
@@ -1641,7 +1746,7 @@ reimplementing it.
 Repository: `https://github.com/Manaswini9421/Salesforce-project`, with a README mapping all
 thirteen parts, and one commit per part carrying its findings in the message.
 
-*Not done:* **the Apex test run in a second org.** All 87 tests pass in the development org;
+*Not done:* **the Apex test run in a second org.** All 89 tests pass in the development org;
 they have not been run anywhere else. See section 10.
 
 #### I.3 Demo video
@@ -1741,10 +1846,11 @@ five persona users.
 | T-15b | Joined report | Run Machine Service History (Joined) | Three blocks grouped across by machine code, each returning rows | Pass | Figures H-2, H-3 |
 | T-16 | Dashboard filter | Filter to Gujarat | Every component narrows; count matches SOQL (8) | Pass | Figures H-6, H-8 |
 | T-17 | Bulk, 200 records | Price 200 machines; insert 200 usages | 200 results; ledger correct; no limit breach | Pass | `AMCPricingServiceTest`, `InventoryServiceTest` |
+| T-24 | Trigger bypass and guard | Bypass `CaseTriggerHandler`, insert three breakdowns on one machine, lift the bypass | No Quality Review raised while bypassed; `clearBypass` restores it | Pass (2 tests) | `TriggerHandlerTest`; E.3 |
 | T-20 | Record type stamping | Insert Cases of Type Breakdown, Electrical, Preventive Maintenance, Quality Review with no RecordTypeId | Each stamped with the matching record type; a conflicting RecordTypeId is corrected | Pass (4 tests) | `CaseRecordTypesTest` |
 | T-21 | SLA applies to breakdowns only | Inspect `SLA_Breached__c` by record type | 3 genuine breaches, all Breakdown; the 4 false ones on scheduled work cleared | Pass | B.2; `fix_false_sla_breaches.apex` |
 | T-22 | Duplicate machine blocked | Insert a machine reusing an existing serial number | `DUPLICATES_DETECTED`, insert refused with the rule's message | Pass | B.6; `test_duplicate_rule.apex` |
-| T-23 | Lookup filter | Required filter on `Case.Installed_Machine__c` | Machine must match the case's account, or the account must be blank; all 87 tests still pass | Pass | A.3 |
+| T-23 | Lookup filter | Required filter on `Case.Installed_Machine__c` | Machine must match the case's account, or the account must be blank; all 89 tests still pass | Pass | A.3 |
 | T-19 | Dynamic dashboard | Open **My Service View** | Header reads "Viewing as <the current user>"; components scoped by the viewer's own sharing, not by a filter | Pass | Figure H-9 |
 | T-18 | Security in Apex, under `System.runAs` | Run as a Service Engineer and as a Sales Executive | Engineer: AMC Contract not accessible and a `WITH USER_MODE` query throws; machine readable but **not** updateable; `Sale_Value__c`, `Profit__c`, `Total_AMC_Revenue__c` invisible. Sales: the identical query is permitted, and `Annual_Fee__c` is readable | Pass (4 tests) | `SecurityModelTest`; Figure F-0; F.1 |
 
@@ -1821,7 +1927,7 @@ twelve-scene runsheet in [`DEMO-RUNSHEET.md`](DEMO-RUNSHEET.md) is the basis for
 EquipCare 360 is a working Salesforce application that follows an industrial machine through
 its entire life: twelve custom objects, eleven Flows, an approval process, nineteen production Apex
 classes, three triggers, a nightly batch, six Lightning Web Components, seven permission sets,
-sixteen reports and a nine-component executive dashboard, all deployed and all verified
+seventeen reports and a nine-component executive dashboard, all deployed and all verified
 against real data. For the business it closes the gap between selling a machine and servicing it — renewals
 are raised automatically, faults reach a qualified engineer with the SLA clock enforced, stock
 falls as parts are fitted, and a failing machine is flagged before the customer complains.
@@ -1834,7 +1940,7 @@ was found by a test. Both were found by *looking at the thing a user would look 
 habit, and the discipline of reading every number back out of the org instead of trusting
 what I thought I had built, is the part I will carry into a Salesforce Developer role.
 
-The project has been tested — 87 Apex test runs at 96% coverage, twenty-three end-to-end test cases,
+The project has been tested — 89 Apex test runs at 96% coverage, twenty-four end-to-end test cases,
 and the security model proved persona by persona — and documented in thirteen part write-ups
 plus this document. Section 10 states honestly what remains undone.
 
@@ -1937,7 +2043,7 @@ proved by a script that tries it. Needed two deploys, because matching rules act
 asynchronously.
 
 **A.3 One lookup filter** on `Case.Installed_Machine__c` — the machine must belong to the
-case's account. Required rather than optional, so it binds Apex and the API too; all 87 tests
+case's account. Required rather than optional, so it binds Apex and the API too; all tests
 still pass, which is how that was checked rather than hoped.
 
 ### Closed: H.4 dynamic dashboard — and the gap that was never a gap
@@ -2009,32 +2115,53 @@ This also removes the weakest argument in the document: that LWC did the screen 
 Both now exist, and they do different things — the components read and act on existing data,
 the screen flow guides someone through creating it.
 
-### Never built (decide whether to build or declare)
+### Closed: the last seven build items
 
-| Milestone | Status | Smallest honest fix |
+All closed on 4 December 2026. Each links to the section that carries the detail.
+
+| Milestone | What was built | Where |
 |---|---|---|
-| E.7 UML class diagram | **Not produced** | One diagram of `TriggerHandler` + three subclasses + the service layer |
-| E.3 Recursion guard / trigger switch | **None** | Add a static `Set<Id>` guard and a bypass flag to `TriggerHandler` |
-| D.1 Validation bypass permission | **None** | Add `$Permission.Bypass_Validation` to one rule |
-| C.2 Permission set groups | **None** | Group the five persona sets, or declare direct assignment |
-| C.5 Teams and manual sharing | **None** | Declare: sharing rules cover the requirement |
-| E.5 Queueable, Platform Events, callouts | **None** | Declare: nothing in scope needed them |
-| H.2 Cross filters, subscriptions | **None** | One cross filter ("machines without contracts") is quick |
+| E.7 UML class diagram | Mermaid class diagram of every Apex class, with a reading guide | [`UML-Apex-Classes.md`](UML-Apex-Classes.md), E.7 |
+| E.3 Recursion guard / trigger switch | Per-handler-per-context guard on update; an Apex bypass and a `Bypass_Triggers` custom permission | E.3, `TriggerHandlerTest` |
+| D.1 Validation bypass permission | `Bypass_Validation` on `Breakdown_Needs_Machine`, held only by `Data_Load_Admin` | D.1 |
+| C.2 Permission set groups | `EquipCare_Service_Desk` groups the three service-desk sets | C.2 |
+| H.2 Cross filter | `Uncovered Machines - No AMC` — 10 rows, SOQL-matched | H.2, Figure H-10 |
+| B.6 Storage Usage | Setup screenshot: 370 KB of 5 MB, 7% | B.6, Figure B-9 |
+| C.6 Field history tracking | Case History related list showing a tracked Record Type change | C.6, Figure C-16 |
 
-### Missing evidence for things that *do* exist
+**The cross filter was the one that bit.** `<primaryTableColumn>Installed_Machine__c.Id</...>`
+**deploys successfully and is then silently dropped** — the report runs and returns every row.
+The value Salesforce actually wants is the literal token `CUST_ID`, which no amount of reading
+the field names would have produced. Found the same way as the joined report: build it in the
+UI, retrieve it, read what the org wrote. See H.2.
 
-| Needed | What exists |
+### Declared, not built — and why
+
+These are template milestones this build does not contain. Each is a decision with a reason,
+not an omission.
+
+| Milestone | Why not |
 |---|---|
-| B.5 Data loading screenshot | The load is real and the failed-row file is committed — just never photographed |
-| B.6 Storage Usage page | One screenshot from Setup |
-| C.6 Field history tracking | **Six objects, twelve fields are tracked** — needs the Setup screenshot and one History related list |
-| F.3 Debug logs / Flow debug | Logs were used throughout; needs a trace flag, log inspector and Flow debug screenshot |
-| I.2 Second-org test run | Run `sf apex run test` in a second Developer Edition org and screenshot it |
-| Section 5 paired T-nn screenshots | Evidence exists as figures and transcripts, not paired input/output shots |
+| C.5 Teams and manual sharing | Both grant access **per record, by hand**. Every access rule here is categorical — by region, by persona, by object — so four sharing rules cover it, and unlike a manual share they are testable. |
+| E.5 Queueable, Platform Events, callouts | Nothing in scope needs them. There is no external system to call, no cross-transaction handoff, and the one long-running job is a Batchable, which is the right tool for 200-record chunks. |
+| H.2 Report subscriptions | A subscription emails a report on a schedule. This org has one active user besides the administrator; there is nobody to subscribe. |
+| B.2 Record types beyond Case | Account, Opportunity and the custom objects do not fork. Case did, and that is where they are. |
+
+### Evidence not captured, with the reason
+
+| Needed | Why it is not here |
+|---|---|
+| B.5 Data loading screenshot | The load is real and the failed-row file is committed; it was simply never photographed, and the data cannot be re-loaded into an org that already holds it without first deleting it. |
+| F.3 Debug logs / Flow debug | Logs were used throughout the build — the transcripts in `scripts/apex/` are the output. A trace-flag screenshot was never taken. |
+| I.2 Second-org test run | Needs a second Developer Edition org, which is a sign-up rather than a build step. All 89 tests pass here. |
+| H.4 Dashboard under a second user | All four Salesforce licences are in use; see the H.4 entry above for the full reason and the measurement behind it. |
+| Section 5 paired T-nn screenshots | Evidence exists as figures and Apex transcripts rather than paired input/output shots. |
 
 ### Outstanding regardless
 
-- **Demo video** — not recorded. Script, timings and reset are ready.
+- **Demo video** — not recorded. Script, timings and reset are ready in
+  [`DEMO-RUNSHEET.md`](DEMO-RUNSHEET.md), and the presentation script is in
+  [`PRESENTATION-SCRIPT.md`](PRESENTATION-SCRIPT.md).
 - **Personal details** — learner name and ID, batch, trainer, submission date at the top of
   this document.
 - **Project title** — confirm with your trainer whether EquipCare 360 is accepted, since the

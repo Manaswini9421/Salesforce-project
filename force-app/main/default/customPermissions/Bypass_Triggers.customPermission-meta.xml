@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Switches every Apex trigger handler off for the holder. Intended for the CSV data load, where the automation would otherwise run once per row of a file that is already correct. Assigned to Data_Load_Admin and to nobody else.</description>
+    <isLicensed>false</isLicensed>
+    <label>Bypass Triggers</label>
+</CustomPermission>

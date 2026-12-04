@@ -102,9 +102,9 @@ written in.
 - [x] Login As **screenshots for all five personas**, each costing a licence rotation and a fresh sign-in
 
 ### Analytics and testing
-- [x] 16 reports (the guide asks for nine), including one matrix and one joined, and two dashboards — the Executive Dashboard's nine components and the dynamic My Service View
+- [x] 17 reports (the guide asks for nine), including one matrix, one joined and one with a cross filter, and two dashboards — the Executive Dashboard's nine components and the dynamic My Service View
 - [x] The dashboard's **Region** and **Machine Model** filters, deployed as metadata
-- [x] Coverage above 90% — **96%**, 87 test runs (including four `System.runAs` security tests and four on Case record types), all passing; transcript and Setup screenshot committed
+- [x] Coverage above 90% — **96%**, 89 test runs (including four `System.runAs` security tests and four on Case record types), all passing; transcript and Setup screenshot committed
 - [x] Dashboard and reports **opened and photographed**, filters shown narrowing the numbers
 
 ### Presentation

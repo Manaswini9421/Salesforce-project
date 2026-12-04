@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lets the holder save a record that a validation rule would normally refuse. Needed when migrating historical data that was created before a rule existed and cannot now be made to satisfy it. Assigned to Data_Load_Admin and to nobody else.</description>
+    <isLicensed>false</isLicensed>
+    <label>Bypass Validation</label>
+</CustomPermission>

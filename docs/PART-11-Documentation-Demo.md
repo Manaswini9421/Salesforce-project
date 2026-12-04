@@ -15,7 +15,7 @@ Evaluation metrics **9** and **10**.
 | 3 | Security matrix | [Part 8](PART-08-Security.md), Step 8.4 |
 | 4 | Architecture diagram | [below](#step-113--architecture) |
 | 5 | Automation catalogue | [below](#step-112--automation-catalogue) |
-| 6 | Test report | [Part 10](PART-10-Testing.md) — 87 test runs, 96% coverage |
+| 6 | Test report | [Part 10](PART-10-Testing.md) — 89 test runs, 96% coverage |
 | 7 | Login As evidence | [Part 8](PART-08-Security.md), Step 8.6 and `screenshots/part8/` |
 | 8 | Demo script | [below](#step-114--the-demo-script-about-12-minutes) |
 | 9 | Known limitations | [below](#step-116--known-limitations) |
@@ -97,7 +97,7 @@ Simulate button on the health dashboard — and travel down into **Logic**.
 │  Lightning app "EquipCare 360"                                           │
 │  Machine Timeline · Machine Health Dashboard · Engineer Assignment Board │
 │  Spare Parts Inventory · Machine QR Code · Machine Scanner               │
-│  16 reports · Executive + My Service View dashboards                     │
+│  17 reports · Executive + My Service View dashboards                     │
 └──────────────────────────────────────────────────────────────────────────┘
           │  ▲                                  ▲
           │  └─ Simulate IoT reading ───────────┘

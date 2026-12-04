@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Installed_Machine__c.Machine_Code__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Customer__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Machine_Model__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Warranty_End_Date__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Warranty_Status__c</field>
+    </columns>
+    <crossFilters>
+        <operation>without</operation>
+        <primaryTableColumn>CUST_ID</primaryTableColumn>
+        <relatedTable>AMC_Contract__c</relatedTable>
+        <relatedTableJoinColumn>Installed_Machine__c</relatedTableJoinColumn>
+    </crossFilters>
+    <description>Machines with no AMC contract at all. A cross filter answers this; a plain filter cannot, because the absence of a related record is not a value on the machine.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c.Region__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Uncovered Machines - No AMC</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$Installed_Machine__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Installed_Machine__c.Commissioning_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

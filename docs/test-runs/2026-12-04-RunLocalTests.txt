@@ -1,140 +1,142 @@
 === Test Results
 TEST NAME                                                                                 OUTCOME  MESSAGE  RUNTIME (MS)
 ────────────────────────────────────────────────────────────────────────────────────────  ───────  ───────  ────────────
-MachineHealthControllerTest.aMachineWithNoReadingsStillReturnsASnapshot                   Pass              118         
-MachineHealthControllerTest.askingForTheHealthOfSomethingThatIsNotAMachineIsReported      Pass              27          
-MachineHealthControllerTest.simulatingAnAbnormalReadingDrivesTheWholeChain                Pass              603         
-MachineHealthControllerTest.simulatingOnSomethingThatIsNotAMachineIsReportedNotThrownRaw  Pass              32          
-MachineHealthControllerTest.theOtherTwoScenariosStayInsideTheLimits                       Pass              271         
-MachineHealthControllerTest.theSnapshotCarriesTheReadingTheScoreAndTheLimits              Pass              121         
-MachineThresholdProviderTest.returnsARowForEveryConfiguredType                            Pass              35          
+TriggerHandlerTest.aBypassedHandlerDoesNotRunAndTheBypassLifts                            Pass              1169        
+TriggerHandlerTest.aHandlerThatOverridesNothingDoesNothing                                Pass              6           
+TriggerHandlerTest.clearAllBypassesLiftsEveryOne                                          Pass              5           
+MachineTimelineControllerTest.anUnknownMachineSurfacesAReadableError                      Pass              26          
+MachineTimelineControllerTest.everySourceAppearsOnTheTimeline                             Pass              71          
+MachineTimelineControllerTest.theTimelineComesBackNewestFirst                             Pass              33          
+InventoryServiceTest.linesWithoutAPartOrQuantityAreSkipped                                Pass              36          
+InventoryServiceTest.restockRefusesANonsenseQuantity                                      Pass              28          
+InventoryServiceTest.restockWritesAnInTransaction                                         Pass              148         
+InventoryServiceTest.twoHundredUsageRowsAcrossTwoHundredParts                             Pass              3511        
+InventoryServiceTest.twoLinesThatFitApartButNotTogetherAreBlocked                         Pass              57          
+InventoryServiceTest.usageBeyondStockIsBlocked                                            Pass              45          
+InventoryServiceTest.usageWithinStockIsAllowed                                            Pass              433         
+SparePartsControllerTest.aBadQuantityIsRefusedWithAMessage                                Pass              38          
+SparePartsControllerTest.aDatabaseFailureIsAlsoTurnedIntoAToast                           Pass              437         
+SparePartsControllerTest.restockingAddsStockAndWritesTheLedger                            Pass              113         
+SparePartsControllerTest.thePartsListComesBackSortedAndReadable                           Pass              21          
+CaseRecordTypesTest.anUnknownRecordTypeNameYieldsNullRatherThanThrowing                   Pass              43          
+CaseRecordTypesTest.escalatedExistsOnReactiveWorkAndNotOnScheduledWork                    Pass              71          
+CaseRecordTypesTest.everyTypeGetsItsRecordTypeWithoutBeingAsked                           Pass              1095        
+CaseRecordTypesTest.typeWinsOverWhateverRecordTypeArrives                                 Pass              156         
+MachineHealthControllerTest.aMachineWithNoReadingsStillReturnsASnapshot                   Pass              98          
+MachineHealthControllerTest.askingForTheHealthOfSomethingThatIsNotAMachineIsReported      Pass              23          
+MachineHealthControllerTest.simulatingAnAbnormalReadingDrivesTheWholeChain                Pass              858         
+MachineHealthControllerTest.simulatingOnSomethingThatIsNotAMachineIsReportedNotThrownRaw  Pass              27          
+MachineHealthControllerTest.theOtherTwoScenariosStayInsideTheLimits                       Pass              209         
+MachineHealthControllerTest.theSnapshotCarriesTheReadingTheScoreAndTheLimits              Pass              104         
+AMCPricingServiceTest.olderMachinesMoveUpTheTiers                                         Pass              570         
+AMCPricingServiceTest.repeatBreakdownsAddASurcharge                                       Pass              440         
+AMCPricingServiceTest.resultsComeBackInRequestOrder                                       Pass              3844        
+AMCPricingServiceTest.unknownMachineIsHandledNotThrown                                    Pass              33          
+AMCPricingServiceTest.youngMachinePaysSixPercentOfListPrice                               Pass              35          
+MachineFailureServiceTest.changingACaseToBreakdownIsCounted                               Pass              1187        
+MachineFailureServiceTest.emptyInputIsHandled                                             Pass              12          
+MachineFailureServiceTest.fourthBreakdownDoesNotRaiseASecondReview                        Pass              435         
+MachineFailureServiceTest.nonBreakdownCasesAreIgnored                                     Pass              146         
+MachineFailureServiceTest.thirdBreakdownFlagsTheMachine                                   Pass              329         
+MachineFailureServiceTest.twoBreakdownsDoNothing                                          Pass              164         
+MachineFailureServiceTest.twoHundredMachinesEachWithThreeBreakdowns                       Pass              11217       
+MachineLookupControllerTest.aKnownCodeResolvesToTheMachine                                Pass              40          
+MachineLookupControllerTest.anEmptyBoxAsksForACode                                        Pass              4           
+MachineLookupControllerTest.anUnknownCodeSaysSo                                           Pass              23          
+MachineLookupControllerTest.caseAndStraySpacesDoNotMatter                                 Pass              18          
+EngineerAssignmentControllerTest.aRecommendationForSomethingThatIsNotACaseIsReported      Pass              61          
+EngineerAssignmentControllerTest.aRefusedAssignmentComesBackAsAToastNotAStackTrace        Pass              41          
+EngineerAssignmentControllerTest.theAssignButtonHandsTheCaseOver                          Pass              502         
+EngineerAssignmentControllerTest.theQueueListShowsWhatIsWaitingAndDropsWhatIsOwned        Pass              174         
+EngineerAssignmentControllerTest.theRecommendButtonReturnsAndStoresTheTopThree            Pass              100         
+EngineerAssignmentServiceTest.aCaseWithoutAMachineCannotBeRanked                          Pass              96          
+EngineerAssignmentServiceTest.aPerfectMatchScoresTheTopOfTheRanking                       Pass              59          
+EngineerAssignmentServiceTest.assignTakesOwnershipAndBooksAVisit                          Pass              289         
+EngineerAssignmentServiceTest.assigningToADeactivatedUserExplainsWhyNot                   Pass              21          
+EngineerAssignmentServiceTest.assigningToSomeoneWhoDoesNotExistIsRefused                  Pass              14          
+EngineerAssignmentServiceTest.openCasesPushTheWorkloadScoreDown                           Pass              456         
+EngineerAssignmentServiceTest.recommendAndStoreWritesAllocationsAndReplacesThem           Pass              1101        
+EngineerAssignmentServiceTest.theRankingIsSortedHighestFirst                              Pass              62          
+EngineerAssignmentServiceTest.theRankingSortsHighestFirstAndLeavesTiesAlone               Pass              4           
+EngineerAssignmentServiceTest.theScoringHelpersAreCheckedDirectly                         Pass              5           
+SecurityModelTest.engineerCannotReadAMCContracts                                          Pass              50          
+SecurityModelTest.engineerSeesTheMachineButNotWhatItCost                                  Pass              49          
+SecurityModelTest.salesExecutiveCanReadAMCContracts                                       Pass              80          
+SecurityModelTest.salesExecutiveCanReadTheAnnualFee                                       Pass              50          
+MaintenanceServiceTest.aMachineWithNoHistoryIsZeroedNotLeftBlank                          Pass              98          
+MaintenanceServiceTest.amcRevenueIsSummedAcrossContracts                                  Pass              172         
+MaintenanceServiceTest.overduePlansAreFlaggedAndUnflagged                                 Pass              245         
+MaintenanceServiceTest.partsCostFollowsTheVisitsOnTheMachine                              Pass              979         
+MaintenanceServiceTest.theNightlyBatchDoesAllFourJobsInOnePass                            Pass              1142        
+MaintenanceServiceTest.theSchedulerQueuesTheBatch                                         Pass              420         
+MachineHealthServiceTest.abnormalReadingRaisesExactlyOneCase                              Pass              400         
+MachineHealthServiceTest.assessLatestForMachinesUsesTheNewestReading                      Pass              282         
+MachineHealthServiceTest.normalReadingGivesHealthyScore                                   Pass              85          
+MachineHealthServiceTest.scoreIsPureArithmeticAndCanBeCheckedByHand                       Pass              4           
+MachineHealthServiceTest.theHealthRecordIsUpdatedNotDuplicated                            Pass              105         
+MachineHealthServiceTest.twoHundredMachinesAssessedInOneInsert                            Pass              5111        
+MachineThresholdProviderTest.returnsARowForEveryConfiguredType                            Pass              43          
 MachineThresholdProviderTest.rowWithBlankSettingsAlsoFallsBack                            Pass              5           
 MachineThresholdProviderTest.unknownTypeFallsBackToTheDefaults                            Pass              6           
-AMCPricingServiceTest.olderMachinesMoveUpTheTiers                                         Pass              244         
-AMCPricingServiceTest.repeatBreakdownsAddASurcharge                                       Pass              360         
-AMCPricingServiceTest.resultsComeBackInRequestOrder                                       Pass              3312        
-AMCPricingServiceTest.unknownMachineIsHandledNotThrown                                    Pass              19          
-AMCPricingServiceTest.youngMachinePaysSixPercentOfListPrice                               Pass              24          
-MachineFailureServiceTest.changingACaseToBreakdownIsCounted                               Pass              1270        
-MachineFailureServiceTest.emptyInputIsHandled                                             Pass              9           
-MachineFailureServiceTest.fourthBreakdownDoesNotRaiseASecondReview                        Pass              358         
-MachineFailureServiceTest.nonBreakdownCasesAreIgnored                                     Pass              113         
-MachineFailureServiceTest.thirdBreakdownFlagsTheMachine                                   Pass              242         
-MachineFailureServiceTest.twoBreakdownsDoNothing                                          Pass              133         
-MachineFailureServiceTest.twoHundredMachinesEachWithThreeBreakdowns                       Pass              10555       
-MachineTimelineControllerTest.anUnknownMachineSurfacesAReadableError                      Pass              28          
-MachineTimelineControllerTest.everySourceAppearsOnTheTimeline                             Pass              88          
-MachineTimelineControllerTest.theTimelineComesBackNewestFirst                             Pass              30          
-InventoryServiceTest.linesWithoutAPartOrQuantityAreSkipped                                Pass              57          
-InventoryServiceTest.restockRefusesANonsenseQuantity                                      Pass              39          
-InventoryServiceTest.restockWritesAnInTransaction                                         Pass              931         
-InventoryServiceTest.twoHundredUsageRowsAcrossTwoHundredParts                             Pass              4546        
-InventoryServiceTest.twoLinesThatFitApartButNotTogetherAreBlocked                         Pass              60          
-InventoryServiceTest.usageBeyondStockIsBlocked                                            Pass              48          
-InventoryServiceTest.usageWithinStockIsAllowed                                            Pass              217         
-SparePartsControllerTest.aBadQuantityIsRefusedWithAMessage                                Pass              28          
-SparePartsControllerTest.aDatabaseFailureIsAlsoTurnedIntoAToast                           Pass              27          
-SparePartsControllerTest.restockingAddsStockAndWritesTheLedger                            Pass              96          
-SparePartsControllerTest.thePartsListComesBackSortedAndReadable                           Pass              152         
-CaseRecordTypesTest.anUnknownRecordTypeNameYieldsNullRatherThanThrowing                   Pass              26          
-CaseRecordTypesTest.escalatedExistsOnReactiveWorkAndNotOnScheduledWork                    Pass              54          
-CaseRecordTypesTest.everyTypeGetsItsRecordTypeWithoutBeingAsked                           Pass              493         
-CaseRecordTypesTest.typeWinsOverWhateverRecordTypeArrives                                 Pass              130         
-MachineHealthServiceTest.abnormalReadingRaisesExactlyOneCase                              Pass              403         
-MachineHealthServiceTest.assessLatestForMachinesUsesTheNewestReading                      Pass              290         
-MachineHealthServiceTest.normalReadingGivesHealthyScore                                   Pass              84          
-MachineHealthServiceTest.scoreIsPureArithmeticAndCanBeCheckedByHand                       Pass              7           
-MachineHealthServiceTest.theHealthRecordIsUpdatedNotDuplicated                            Pass              123         
-MachineHealthServiceTest.twoHundredMachinesAssessedInOneInsert                            Pass              5781        
-EngineerAssignmentControllerTest.aRecommendationForSomethingThatIsNotACaseIsReported      Pass              32          
-EngineerAssignmentControllerTest.aRefusedAssignmentComesBackAsAToastNotAStackTrace        Pass              22          
-EngineerAssignmentControllerTest.theAssignButtonHandsTheCaseOver                          Pass              325         
-EngineerAssignmentControllerTest.theQueueListShowsWhatIsWaitingAndDropsWhatIsOwned        Pass              130         
-EngineerAssignmentControllerTest.theRecommendButtonReturnsAndStoresTheTopThree            Pass              70          
-TriggerHandlerTest.aHandlerThatOverridesNothingDoesNothing                                Pass              28          
-EngineerAssignmentServiceTest.aCaseWithoutAMachineCannotBeRanked                          Pass              160         
-EngineerAssignmentServiceTest.aPerfectMatchScoresTheTopOfTheRanking                       Pass              87          
-EngineerAssignmentServiceTest.assignTakesOwnershipAndBooksAVisit                          Pass              412         
-EngineerAssignmentServiceTest.assigningToADeactivatedUserExplainsWhyNot                   Pass              37          
-EngineerAssignmentServiceTest.assigningToSomeoneWhoDoesNotExistIsRefused                  Pass              20          
-EngineerAssignmentServiceTest.openCasesPushTheWorkloadScoreDown                           Pass              797         
-EngineerAssignmentServiceTest.recommendAndStoreWritesAllocationsAndReplacesThem           Pass              1750        
-EngineerAssignmentServiceTest.theRankingIsSortedHighestFirst                              Pass              77          
-EngineerAssignmentServiceTest.theRankingSortsHighestFirstAndLeavesTiesAlone               Pass              9           
-EngineerAssignmentServiceTest.theScoringHelpersAreCheckedDirectly                         Pass              9           
-MachineLookupControllerTest.aKnownCodeResolvesToTheMachine                                Pass              35          
-MachineLookupControllerTest.anEmptyBoxAsksForACode                                        Pass              6           
-MachineLookupControllerTest.anUnknownCodeSaysSo                                           Pass              22          
-MachineLookupControllerTest.caseAndStraySpacesDoNotMatter                                 Pass              13          
-SecurityModelTest.engineerCannotReadAMCContracts                                          Pass              43          
-SecurityModelTest.engineerSeesTheMachineButNotWhatItCost                                  Pass              44          
-SecurityModelTest.salesExecutiveCanReadAMCContracts                                       Pass              82          
-SecurityModelTest.salesExecutiveCanReadTheAnnualFee                                       Pass              55          
-MaintenanceServiceTest.aMachineWithNoHistoryIsZeroedNotLeftBlank                          Pass              109         
-MaintenanceServiceTest.amcRevenueIsSummedAcrossContracts                                  Pass              214         
-MaintenanceServiceTest.overduePlansAreFlaggedAndUnflagged                                 Pass              329         
-MaintenanceServiceTest.partsCostFollowsTheVisitsOnTheMachine                              Pass              487         
-MaintenanceServiceTest.theNightlyBatchDoesAllFourJobsInOnePass                            Pass              1166        
-MaintenanceServiceTest.theSchedulerQueuesTheBatch                                         Pass              381         
 
 
 === Apex Code Coverage by Class
-CLASSES                         PERCENT  UNCOVERED LINES
-──────────────────────────────  ───────  ───────────────
-MachineThresholdProvider        100%                    
-CaseTriggerHandler              100%                    
-MaintenanceBatch                100%                    
-ServicePartUsageTriggerHandler  100%                    
-MaintenanceService              100%                    
-MaintenanceScheduler            100%                    
-SystemAccess                    100%                    
-MachineHealthService            96%      163,164,165,166
-InventoryService                100%                    
-EngineerAssignmentService       97%      95,96,182,183  
-AMCPricingService               100%                    
-MachineFailureService           100%                    
-MachineReadingTriggerHandler    100%                    
-TriggerHandler                  76%      10,11,15,16    
-MachineReadingTrigger           100%                    
-ServicePartUsageTrigger         100%                    
-CaseTrigger                     100%                    
-SparePartsController            86%      17,18          
-MachineHealthController         95%      84,105,106     
-EngineerAssignmentController    94%      44,45          
-MachineTimelineController       100%                    
-MachineLookupController         100%                    
-CaseRecordTypes                 100%                    
+CLASSES                         PERCENT  UNCOVERED LINES   
+──────────────────────────────  ───────  ──────────────────
+MachineThresholdProvider        100%                       
+CaseTriggerHandler              100%                       
+MaintenanceBatch                100%                       
+ServicePartUsageTriggerHandler  100%                       
+MaintenanceService              100%                       
+MaintenanceScheduler            100%                       
+SystemAccess                    100%                       
+MachineHealthService            96%      163,164,165,166   
+InventoryService                100%                       
+EngineerAssignmentService       97%      95,96,182,183     
+AMCPricingService               100%                       
+MachineFailureService           100%                       
+MachineReadingTriggerHandler    100%                       
+TriggerHandler                  85%      46,47,48,51,59,...
+MachineReadingTrigger           100%                       
+ServicePartUsageTrigger         100%                       
+CaseTrigger                     100%                       
+SparePartsController            86%      17,18             
+MachineHealthController         95%      84,105,106        
+EngineerAssignmentController    94%      44,45             
+MachineTimelineController       100%                       
+MachineLookupController         100%                       
+CaseRecordTypes                 100%                       
 
 
-=== Test Setup Time by Test Class for Run 707g700001GZXJK
+=== Test Setup Time by Test Class for Run 707g700001GaJhc
 TEST SETUP METHOD NAME                  SETUP TIME
 ──────────────────────────────────────  ──────────
-MachineHealthControllerTest.setup       426       
-AMCPricingServiceTest.setup             283       
-MachineFailureServiceTest.setup         252       
-MachineTimelineControllerTest.setup     1538      
-InventoryServiceTest.setup              621       
-SparePartsControllerTest.setup          85        
-MachineHealthServiceTest.setup          301       
-EngineerAssignmentControllerTest.setup  540       
-EngineerAssignmentServiceTest.setup     723       
-MachineLookupControllerTest.setup       259       
-SecurityModelTest.setUp                 2304      
-MaintenanceServiceTest.setup            397       
+MachineTimelineControllerTest.setup     1284      
+InventoryServiceTest.setup              487       
+SparePartsControllerTest.setup          200       
+MachineHealthControllerTest.setup       636       
+AMCPricingServiceTest.setup             512       
+MachineFailureServiceTest.setup         479       
+MachineLookupControllerTest.setup       256       
+EngineerAssignmentControllerTest.setup  1395      
+EngineerAssignmentServiceTest.setup     490       
+SecurityModelTest.setUp                 2436      
+MaintenanceServiceTest.setup            315       
+MachineHealthServiceTest.setup          279       
 
 
 === Test Summary
 NAME                 VALUE                                 
 ───────────────────  ──────────────────────────────────────
 Outcome              Passed                                
-Tests Ran            87                                    
+Tests Ran            89                                    
 Pass Rate            100%                                  
 Fail Rate            0%                                    
 Skip Rate            0%                                    
-Test Run Id          707g700001GZXJK                       
-Test Setup Time      7729 ms                               
-Test Execution Time  38546 ms                              
-Test Total Time      46275 ms                              
+Test Run Id          707g700001GaJhc                       
+Test Setup Time      8769 ms                               
+Test Execution Time  39669 ms                              
+Test Total Time      48438 ms                              
 Org Id               00Dg700000SdSXPEA3                    
 Username             23p61a67f2.3fe63d84ec0a@agentforce.com
 Org Wide Coverage    96%                                   

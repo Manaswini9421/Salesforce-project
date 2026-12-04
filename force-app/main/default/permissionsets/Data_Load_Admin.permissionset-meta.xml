@@ -7,4 +7,12 @@
         <enabled>true</enabled>
         <name>CreateAuditFields</name>
     </userPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Bypass_Triggers</name>
+    </customPermissions>
+    <customPermissions>
+        <enabled>true</enabled>
+        <name>Bypass_Validation</name>
+    </customPermissions>
 </PermissionSet>
