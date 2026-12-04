@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EquipCare Demo Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Stage monitor: one scene fills the view, the clock never leaves the corner of your eye. */
+:root {
+  --bg:        #eceae5;
+  --panel:     #f8f7f4;
+  --ink:       #1d1f24;
+  --ink-soft:  #5d6168;
+  --ink-faint: #8b9099;
+  --rule:      #d6d3cc;
+  --accent:    #b45309;
+  --accent-sf: #fdf0e0;
+  --ok:        #2f6b45;
+  --warn:      #9a6a06;
+  --late:      #a8321f;
+  --shadow:    0 1px 2px rgba(29,31,36,.06), 0 8px 24px rgba(29,31,36,.07);
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #15171c;
+    --panel:     #1d2026;
+    --ink:       #eef0f3;
+    --ink-soft:  #a8aeb8;
+    --ink-faint: #6e757f;
+    --rule:      #2e323a;
+    --accent:    #f0a04b;
+    --accent-sf: #2a2219;
+    --ok:        #6cc08b;
+    --warn:      #e0b350;
+    --late:      #f0806c;
+    --shadow:    0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        #15171c;
+  --panel:     #1d2026;
+  --ink:       #eef0f3;
+  --ink-soft:  #a8aeb8;
+  --ink-faint: #6e757f;
+  --rule:      #2e323a;
+  --accent:    #f0a04b;
+  --accent-sf: #2a2219;
+  --ok:        #6cc08b;
+  --warn:      #e0b350;
+  --late:      #f0806c;
+  --shadow:    0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+
+/* ---------- clock bar ---------- */
+.bar {
+  position: sticky; top: 0; z-index: 10; background: var(--bg);
+  border-bottom: 1px solid var(--rule); padding: 10px 0 12px;
+  display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+}
+.clock {
+  font-family: var(--display); font-weight: 700; font-size: 60px; line-height: .9;
+  letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.clock.running { color: var(--accent); }
+.drift {
+  font-family: var(--display); font-weight: 600; font-size: 26px;
+  font-variant-numeric: tabular-nums; padding: 2px 10px; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--panel); color: var(--ink-soft);
+}
+.drift.ok   { color: var(--ok);   border-color: color-mix(in srgb, var(--ok) 40%, var(--rule)); }
+.drift.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--rule)); }
+.drift.late { color: var(--late); border-color: color-mix(in srgb, var(--late) 45%, var(--rule)); }
+.bar-spacer { flex: 1 1 auto; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+button {
+  font-family: var(--body); font-size: 14px; font-weight: 600;
+  padding: 9px 15px; border-radius: 7px; border: 1px solid var(--rule);
+  background: var(--panel); color: var(--ink); cursor: pointer;
+}
+button:hover { border-color: var(--ink-faint); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] button.primary,
+:root:not([data-theme="light"]) button.primary { color: #221606; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) button.primary { color: #fff; } }
+button[disabled] { opacity: .45; cursor: not-allowed; }
+
+.track { height: 5px; background: var(--rule); border-radius: 3px; overflow: hidden; margin-top: 10px; }
+.track > div { height: 100%; width: 0; background: var(--accent); transition: width .3s linear; }
+
+/* ---------- scene ---------- */
+.scene { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 24px; margin-top: 20px; }
+.scene-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule); padding-bottom: 14px; margin-bottom: 18px; }
+.at { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1;
+  color: var(--accent); font-variant-numeric: tabular-nums; }
+.scene-title { font-family: var(--display); font-weight: 600; font-size: 32px;
+  line-height: 1.05; margin: 0; text-wrap: balance; }
+.budget { margin-left: auto; font-size: 13px; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lab { font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
+  color: var(--ink-faint); margin: 0 0 6px; }
+.do { font-size: 19px; font-weight: 500; margin: 0 0 20px; }
+.do code, .say code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .9em; background: var(--accent-sf); color: var(--accent);
+  padding: 1px 6px; border-radius: 4px; font-weight: 600; }
+.say { font-size: 21px; line-height: 1.45; margin: 0; max-width: 62ch;
+  border-left: 3px solid var(--accent); padding-left: 16px; color: var(--ink); }
+.fallback { margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--rule);
+  font-size: 14px; color: var(--ink-soft); }
+.fallback b { color: var(--ink); font-weight: 600; }
+.next { margin-top: 14px; font-size: 14px; color: var(--ink-faint); }
+.next b { color: var(--ink-soft); font-weight: 600; }
+
+/* ---------- panels ---------- */
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 20px 22px; margin-top: 20px; box-shadow: var(--shadow); }
+.card h2 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 0 0 4px; }
+.card p.sub { margin: 0 0 14px; color: var(--ink-soft); font-size: 14px; }
+.cmd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 7px;
+  padding: 11px 13px; overflow-x: auto; white-space: pre; margin: 0 0 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-faint); font-weight: 600; padding: 0 10px 7px 0; border-bottom: 1px solid var(--rule); }
+td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+td.num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.chk { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; font-size: 15px; }
+.chk input { margin: 4px 0 0; width: 17px; height: 17px; accent-color: var(--accent); flex: none; }
+.warnbox { border-left: 3px solid var(--warn); background: var(--bg);
+  padding: 12px 14px; border-radius: 0 7px 7px 0; font-size: 14px; color: var(--ink-soft); margin-top: 14px; }
+.warnbox b { color: var(--ink); }
+.log { margin-top: 20px; }
+.log td.d { font-variant-numeric: tabular-nums; font-weight: 600; }
+.hint { margin-top: 18px; font-size: 13px; color: var(--ink-faint); text-align: center; }
+kbd { font-family: var(--body); font-size: 11px; font-weight: 600; border: 1px solid var(--rule);
+  background: var(--panel); border-radius: 4px; padding: 1px 6px; }
+.done-head { font-family: var(--display); font-size: 40px; font-weight: 700; margin: 0 0 2px; }
+@media (max-width: 620px) {
+  .clock { font-size: 44px; } .at { font-size: 26px; } .scene-title { font-size: 25px; }
+  .say { font-size: 18px; } .do { font-size: 17px; } .scene { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="bar">
+    <div class="clock" id="clock">0:00</div>
+    <div class="drift" id="drift">ready</div>
+    <div class="bar-spacer"></div>
+    <div class="btns">
+      <button class="primary" id="go">Start</button>
+      <button id="prev" disabled>Back</button>
+      <button id="next" disabled>Next scene</button>
+      <button id="reset">Reset</button>
+    </div>
+  </div>
+  <div class="track"><div id="fill"></div></div>
+
+  <div id="stage"></div>
+
+  <div class="card" id="preflight">
+    <h2>Before you start</h2>
+    <p class="sub">Run this, then read the READY block it prints. Ten lines, all of them checked against the org.</p>
+    <pre class="cmd">sf apex run --file scripts/apex/demo_reset.apex --target-org equipcare</pre>
+    <table>
+      <thead><tr><th>Line</th><th>Expect</th><th>If not</th></tr></thead>
+      <tbody>
+        <tr><td>machines</td><td class="num">20</td><td>Reload the Part 4 data</td></tr>
+        <tr><td>readings</td><td class="num">30</td><td>Reload the Part 4 data</td></tr>
+        <tr><td>AMCs due by&nbsp;…</td><td class="num">4 or 5</td><td><b>0</b> means regenerate the sample data</td></tr>
+        <tr><td>low-stock parts</td><td class="num">2</td><td>Run the reset again</td></tr>
+        <tr><td>SP-014 stock</td><td class="num">3</td><td>Run the reset again</td></tr>
+        <tr><td>EQ-1001 health</td><td class="num">Healthy</td><td>Run the reset again</td></tr>
+        <tr><td>EQ-1001 quote discount</td><td class="num">0.00</td><td>Run the reset again</td></tr>
+        <tr><td>EQ-1005 breakdowns/90d</td><td class="num">2</td><td><b>The 7:45 scene will not fire.</b> See below</td></tr>
+        <tr><td>EQ-1007 breakdowns/90d</td><td class="num">3</td><td>Seeded. Leave it</td></tr>
+        <tr><td>open Quality Reviews</td><td class="num">1</td><td>Seeded. Leave it</td></tr>
+      </tbody>
+    </table>
+    <div class="warnbox">
+      <b>This demo ages.</b> EQ-1005's older breakdown was 3 October 2026, and it leaves the
+      90-day window on <b>1 January 2027</b>. After that the live flag at 7:45 stops firing
+      and the reset will report <b>1</b> instead of 2. Regenerate the sample data when it does.
+    </div>
+    <div style="margin-top:16px">
+      <div class="chk"><input type="checkbox" id="c1"><label for="c1">READY block read, all ten lines right</label></div>
+      <div class="chk"><input type="checkbox" id="c2"><label for="c2">Browser zoom 110%, notifications off</label></div>
+      <div class="chk"><input type="checkbox" id="c3"><label for="c3">Second window open and ready for Login As</label></div>
+      <div class="chk"><input type="checkbox" id="c4"><label for="c4">Signed in as the administrator, EquipCare 360 app open</label></div>
+    </div>
+  </div>
+
+  <div class="hint">
+    <kbd>Space</kbd> next scene &nbsp;·&nbsp; <kbd>B</kbd> back &nbsp;·&nbsp; <kbd>P</kbd> pause &nbsp;·&nbsp; <kbd>R</kbd> reset
+  </div>
+</div>
+
+<script>
+const SCENES = [
+  { at:0,   t:"Open",             budget:45,
+    do:"App home, architecture diagram.",
+    say:"EquipCare 360 connects sales, contracts, service and machine health in one system." },
+  { at:45,  t:"Machine 360",      budget:75,
+    do:"Open <code>EQ-1001</code>. Show the QR code, then the <code>Timeline</code> tab.",
+    say:"Every machine carries a QR label and its whole history in one timeline — installation, warranty, contracts, visits, breakdowns.",
+    fb:"Page renders blank? Open a fresh tab. It is the Lightning session cache, not the metadata." },
+  { at:120, t:"Warranty to AMC",  budget:75,
+    do:"Warranty end <code>31 Dec 2026</code>. The renewal Opportunity the scheduled Flow created. The quote at <code>₹60,000</code>.",
+    say:"The system noticed the warranty ending. The price is Apex: ten lakh times six percent, for a machine under two years old." },
+  { at:195, t:"Discount",         budget:60,
+    do:"On the quote set <code>Discount Percent = 12</code>. Submit for Approval. Status goes to <code>Needs Review</code>.",
+    say:"Above ten percent it stops being the sales person's decision.",
+    fb:"Nothing happens on submit? The field is Discount Percent, not the standard Discount — the standard one is read-only here." },
+  { at:255, t:"Approval",         budget:75,
+    do:"<b>Login As Karan Malhotra.</b> Open the approval, Approve. Status goes to <code>Approved</code>.",
+    say:"The approver is the submitter's Manager field, not a hard-coded user. Change who reports to whom and the routing follows.",
+    fb:"Does not route? Show the transcript from part5_prove_approval.apex." },
+  { at:330, t:"Routing",          budget:90,
+    do:"Back as admin. Raise a <code>Breakdown</code> on <code>EQ-1009</code>. Open the <b>Engineer Assignment Board</b>. Press <b>Assign</b>.",
+    say:"The case lands in a queue. The board ranks engineers: forty percent skill, thirty availability, twenty location, ten workload.",
+    fb:"INACTIVE_OWNER_OR_USER? Four of five engineers are deactivated by the licence ceiling. Say so — it is a documented limitation." },
+  { at:420, t:"Repeat failure",   budget:45,
+    do:"Show <code>EQ-1007</code>, already flagged, with its Quality Review case.",
+    say:"Three failures inside ninety days. This one came from the machine's real history.",
+    fb:"Running late? This is the scene to cut. It recovers about 45 seconds." },
+  { at:465, t:"Fire it live",     budget:75,
+    do:"On <code>EQ-1005</code> raise one Breakdown. The flag ticks and a Quality Review case appears.",
+    say:"That was its third. The flag and the review case are automatic — and the thresholds are Custom Metadata, so an admin changes them without code.",
+    fb:"Say it is coming BEFORE you save. Announce, then cause. If the flag does not tick, fall back to EQ-1007 and case 00001042." },
+  { at:540, t:"Health",           budget:75,
+    do:"EQ-1001 <code>Health</code> tab. Press <b>Normal</b>, then <b>Abnormal</b>.",
+    say:"Simulated IoT reading. The score drops into the red and a Preventive Maintenance case appears.",
+    fb:"Do not wait for the page to settle twice. The second press can go in while you are still talking." },
+  { at:615, t:"Parts",            budget:45,
+    do:"Add a Service Part Usage of <code>SP-014</code>. Open the <b>Inventory Desk</b>.",
+    say:"Using a part writes a stock transaction, reduces stock, and trips the low-stock alert." },
+  { at:660, t:"Security",         budget:45,
+    do:"<b>Login As Manaswini Prathuru.</b> Only her cases. No AMC tab. No dashboard.",
+    say:"Least privilege, enforced by sharing rules and permission sets." },
+  { at:705, t:"Close",            budget:45,
+    do:"Open the <b>Executive Dashboard</b>. Filter by <b>Region</b>.",
+    say:"Revenue, renewals due, SLA breaches and repeat-failure models — one region, or all of them." }
+];
+const TOTAL = 750; // 12:30
+
+const $ = id => document.getElementById(id);
+let startAt = null, paused = true, pausedMs = 0, pauseBegan = null, idx = 0, marks = [], tick = null;
+
+const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+const signed = s => (s > 0 ? "+" : s < 0 ? "−" : "") + mmss(Math.abs(s));
+
+function elapsed() {
+  if (startAt === null) return 0;
+  const now = paused && pauseBegan !== null ? pauseBegan : Date.now();
+  return (now - startAt - pausedMs) / 1000;
+}
+
+function renderScene() {
+  const s = SCENES[idx];
+  const n = SCENES[idx + 1];
+  $("stage").innerHTML =
+    '<div class="scene">' +
+      '<div class="scene-head">' +
+        '<div class="at">' + mmss(s.at) + '</div>' +
+        '<h1 class="scene-title">' + s.t + '</h1>' +
+        '<div class="budget">scene ' + (idx+1) + ' of ' + SCENES.length + ' · ' + s.budget + 's</div>' +
+      '</div>' +
+      '<p class="lab">Do</p><p class="do">' + s.do + '</p>' +
+      '<p class="lab">Say</p><p class="say">' + s.say + '</p>' +
+      (s.fb ? '<div class="fallback"><b>If it lags:</b> ' + s.fb + '</div>' : '') +
+      (n ? '<div class="next">Next at <b>' + mmss(n.at) + '</b> — ' + n.t + '</div>'
+         : '<div class="next">Last scene. Stop talking at <b>12:30</b>.</div>') +
+    '</div>';
+}
+
+function renderDone() {
+  const total = marks.length ? marks[marks.length - 1].left : elapsed();
+  const over = total - TOTAL;
+  let rows = "";
+  marks.forEach((m, i) => {
+    const d = m.left - (SCENES[i].at + SCENES[i].budget);
+    const cls = d <= 10 ? "ok" : d <= 30 ? "warn" : "late";
+    rows += '<tr><td>' + SCENES[i].t + '</td><td class="num">' + mmss(m.left) + '</td>' +
+            '<td class="num" style="color:var(--' + cls + ')">' + signed(d) + '</td></tr>';
+  });
+  $("stage").innerHTML =
+    '<div class="scene">' +
+      '<p class="done-head">' + mmss(total) + '</p>' +
+      '<p class="say" style="margin-bottom:18px">' +
+        (over <= 0 ? "Inside 12:30. That is a pass on time."
+                   : "That is " + mmss(over) + " over 12:30. Cut the 7:00 scene and open the dashboard while still talking.") +
+      '</p>' +
+      '<p class="lab">Where the time went</p>' +
+      '<table class="log"><thead><tr><th>Scene</th><th>Ended</th><th>Against plan</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="lab" style="margin-top:22px">Score this run honestly</p>' +
+      ['Finished under 12:30',
+       'Every automatic thing fired first time',
+       'Did not read from the screen',
+       'Said the EQ-1005 flag was coming <b>before</b> it appeared',
+       'Recovered without apologising when something lagged'
+      ].map((q,i) => '<div class="chk"><input type="checkbox" id="s'+i+'"><label for="s'+i+'">' + q + '</label></div>').join("") +
+      '<div class="fallback">The fourth line is the one that separates a demo from a tour. ' +
+      'Announce the outcome, then cause it. Press first and explain after, and the room has already looked away.</div>' +
+    '</div>';
+}
+
+function paint() {
+  const e = elapsed();
+  $("clock").textContent = mmss(e);
+  $("clock").classList.toggle("running", !paused && startAt !== null);
+  $("fill").style.width = Math.min(100, (e / TOTAL) * 100) + "%";
+  const d = $("drift");
+  if (startAt === null) { d.textContent = "ready"; d.className = "drift"; return; }
+  if (idx >= SCENES.length) { d.textContent = "done"; d.className = "drift"; return; }
+  const target = SCENES[idx].at + SCENES[idx].budget;
+  const off = e - target;
+  d.textContent = off < -1 ? signed(off) : off <= 1 ? "on time" : signed(off);
+  d.className = "drift " + (off <= 10 ? "ok" : off <= 30 ? "warn" : "late");
+}
+
+function startClock() {
+  if (startAt === null) { startAt = Date.now(); pausedMs = 0; }
+  else if (pauseBegan !== null) { pausedMs += Date.now() - pauseBegan; }
+  pauseBegan = null; paused = false;
+  $("go").textContent = "Pause"; $("next").disabled = false;
+  $("preflight").style.display = "none";
+  renderScene();
+  if (tick) clearInterval(tick);
+  tick = setInterval(paint, 200);
+  paint();
+}
+function pauseClock() {
+  if (paused || startAt === null) return;
+  paused = true; pauseBegan = Date.now();
+  $("go").textContent = "Resume";
+  if (tick) { clearInterval(tick); tick = null; }
+  paint();
+}
+function advance() {
+  if (startAt === null || idx >= SCENES.length) return;
+  marks[idx] = { left: elapsed() };
+  idx++;
+  $("prev").disabled = idx === 0;
+  if (idx >= SCENES.length) {
+    pauseClock(); $("go").disabled = true; $("next").disabled = true; renderDone();
+  } else { renderScene(); }
+  paint();
+}
+function back() {
+  if (idx === 0) return;
+  idx--; marks.length = idx;
+  $("go").disabled = false; $("next").disabled = false; $("prev").disabled = idx === 0;
+  renderScene(); paint();
+}
+function resetAll() {
+  if (tick) { clearInterval(tick); tick = null; }
+  startAt = null; paused = true; pausedMs = 0; pauseBegan = null; idx = 0; marks = [];
+  $("go").textContent = "Start"; $("go").disabled = false;
+  $("next").disabled = true; $("prev").disabled = true;
+  $("stage").innerHTML = ""; $("preflight").style.display = "";
+  paint();
+}
+
+$("go").addEventListener("click", () => (paused ? startClock() : pauseClock()));
+$("next").addEventListener("click", advance);
+$("prev").addEventListener("click", back);
+$("reset").addEventListener("click", resetAll);
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea")) return;
+  const k = e.key.toLowerCase();
+  if (e.code === "Space") { e.preventDefault(); startAt === null ? startClock() : advance(); }
+  else if (k === "b") { e.preventDefault(); back(); }
+  else if (k === "p") { e.preventDefault(); paused ? startClock() : pauseClock(); }
+  else if (k === "r") { e.preventDefault(); resetAll(); }
+});
+paint();
+</script>
+</body>
+</html>
