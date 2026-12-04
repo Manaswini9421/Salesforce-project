@@ -1,0 +1,1461 @@
+# EquipCare 360 — Salesforce CRM Project Documentation
+
+*Completed against the* Salesforce CRM Project Documentation Guidelines *template. Every
+figure in this document is a screenshot taken from the live Developer Edition org, and every
+number was read back out of that org rather than assumed.*
+
+| Item | Details |
+|---|---|
+| Project | **EquipCare 360** — Industrial Equipment Service and Maintenance CRM |
+| Learner name and ID | *[your name and learner ID]* |
+| Batch and trainer | *[batch, trainer name]* |
+| Submission date | *[DD Month YYYY]* |
+| Developer Edition org | `https://orgfarm-b7bf90ecdb-dev-ed.develop.my.salesforce.com` |
+| Git repository | `https://github.com/Manaswini9421/Salesforce-project` |
+| Demo video (unlisted) | *[not yet recorded — see the gap register, section 10]* |
+
+**Declaration:** this work is my own and all sources are listed in the Appendix. *[name, date]*
+
+> **A note on the template.** The guidelines list four project titles (VoltCare 360,
+> PropNest Realty 360, CampusConnect 360, MediBook 360). This build follows the
+> **EquipCare 360** brief. If your batch expects one of the four listed names, confirm with
+> your trainer before submitting — the structure below maps to the template section by
+> section regardless.
+
+> **Read section 10 before you submit.** It is an honest register of what this org does and
+> does not contain. Several milestones in the template were never built, and the document
+> says so rather than claiming them.
+
+---
+
+## 1. Project Overview
+
+**ABC Industrial Machines** is an Ahmedabad manufacturer that sells industrial equipment —
+CNC machines, air compressors, hydraulic presses, industrial pumps and vacuum dryers — to
+factories across Gujarat, Maharashtra and Rajasthan, and then services that equipment for
+the rest of its life. Before EquipCare 360 the sale lived in one system, the warranty in a
+spreadsheet, and the service history in the engineers' heads. EquipCare 360 is the single
+system that follows a machine from the day it is sold to the day it is replaced: who bought
+it, what it is worth, when its warranty lapses, which contract covers it, every fault it has
+ever had, every part ever fitted and how healthy it is today.
+
+**Key features:** machine lifecycle tracking with a QR-labelled 360° timeline; automated
+warranty-to-AMC renewal with Apex pricing; skills-based engineer assignment with SLA
+escalation; and rule-based predictive maintenance driven by simulated IoT readings.
+
+## 2. Objectives
+
+The CRM exists to stop revenue and reputation leaking through the gaps between selling a
+machine and looking after it. Every objective below is measurable inside the org today.
+
+- **Never miss a renewal.** Two scheduled Flows look 90 days ahead at warranties and AMC
+  contracts and raise a renewal Opportunity with an Apex-calculated price. *Business value:*
+  recurring service revenue stops depending on somebody remembering.
+- **Get the right engineer to the right machine, fast.** Cases route to a queue, escalate if
+  unassigned after four hours, and are ranked by a weighted score across skill, availability,
+  location and workload. *Business value:* shorter downtime for the customer and a defensible
+  reason for every assignment.
+- **See a failure before the customer reports it.** Machine readings are scored against
+  thresholds held in Custom Metadata; a third breakdown inside 90 days flags the machine and
+  opens a quality review for the whole model. *Business value:* preventive visits instead of
+  emergency ones, and early warning of a design fault.
+- **Show each person only their own work.** Private org-wide defaults, a five-level role
+  hierarchy, three sharing rules and five persona permission sets mean an engineer sees their own
+  cases and nothing else. *Business value:* customer commercial data stays with the people
+  who need it.
+
+## 3. Requirement Analysis and Scope
+
+**Business requirements.** Sales needs to know which machines are coming off warranty and
+what the renewal is worth. Service needs faults to reach a qualified engineer without a
+manager triaging every one by hand, and needs the SLA clock to be enforced rather than
+remembered. Inventory needs stock to fall automatically when a part is fitted and to be
+warned before a part runs out. Management needs one view of revenue, renewals, SLA breaches
+and repeat-failure models by region. Everyone needs to be prevented from seeing commercial
+data that is not theirs.
+
+**Scope.** *In scope:* the machine lifecycle from Closed Won to decommissioning; AMC
+contracts, quoting and discount approval; case routing, escalation and engineer assignment;
+spare-part consumption and stock; machine health scoring and preventive maintenance;
+reporting and an executive dashboard; a five-persona security model. *Out of scope:*
+integration with a real IoT gateway (readings are simulated), payments and invoicing,
+multi-currency and multi-time-zone operation, a customer-facing portal, and field-service
+scheduling or route optimisation.
+
+**Personas and licence plan.** The org has **4 Salesforce licences and 3 are permanently
+used**, which shaped the whole security exercise: the five personas cannot all be active at
+once, so they were created inactive and rotated one at a time.
+
+| Persona | Test user | Role | Permission set |
+|---|---|---|---|
+| System Administrator | PRATHURU MANASWINI | — | System Administrator profile |
+| Service Engineer | Manaswini Prathuru | Service Engineer | `EquipCare_Service_Engineer` |
+| Service Manager | Karan Malhotra | Service Manager | `EquipCare_Service_Manager` |
+| Sales Executive | Ananya Rao | Sales Executive | `EquipCare_Sales_Executive` |
+| Inventory Manager | Divya Menon | Inventory Manager | `EquipCare_Inventory_Manager` |
+| Executive | Rohan Gupta | Executive | `EquipCare_Executive` |
+
+**Data model.** Twelve custom objects plus Account, Contact, Case, Opportunity and Quote.
+`Installed_Machine__c` is the hub: everything that happens to a machine hangs off it, with
+Master-Detail where the child has no independent life (readings, visits, part usage) and
+Lookup where it does (contracts, cases).
+
+**Security model.** Org-wide defaults are Private on the four objects that carry commercial
+or personal weight and Public Read Only on reference data. A five-level role hierarchy rolls
+access upward, three sharing rules open specific slices sideways, and five persona permission sets —
+**no profile was cloned** — grant object and field access additively.
+
+**Figure 3-1 — ERD from Schema Builder**
+
+![Schema Builder ERD](screenshots/part2/step-2.15b-schema-builder-erd-1.jpg)
+
+A hand-drawn, readable version of the same model is in [`ERD-EquipCare360.md`](ERD-EquipCare360.md).
+
+**Figure 3-0 — org foundation: India / INR / IST, and My Domain**
+
+![Company information](screenshots/part1/step-1.1-company-information-india-inr-ist.jpg)
+
+![My Domain](screenshots/part1/step-1.2-my-domain.jpg)
+
+The org is single-currency INR and single-time-zone IST by design, which is why every figure
+in this document shows rupees and IST timestamps. My Domain is enabled, which Lightning Web
+Components require.
+
+**Figure 3-2 — User licences in Company Information**
+
+![User licences](screenshots/part1/step-1.3a-user-licenses.jpg)
+
+This is the constraint that drove the persona rotation: four Salesforce licences, three
+already consumed.
+
+---
+
+## 4. Implementation by Epic
+
+---
+
+### Epic A — Data Modelling and Relational Database Design (10 marks)
+
+**User stories covered:** US-01 to US-12 (machine, customer, contract, fault, part, reading,
+visit, engineer, allocation, plan, health, model).
+
+#### A.1 Objects and tabs
+
+Twelve custom objects, each with a purpose that a business person would recognise. Record
+names are auto-numbers where the record is an event (`SV-0000`, `MR-0000`) and text where a
+human names it (`Machine_Code__c` such as `EQ-1001`).
+
+| Object | Purpose | Records today |
+|---|---|---|
+| `Installed_Machine__c` | One physical machine at a customer site | 20 |
+| `Machine_Model__c` | The product catalogue entry it was built from | 5 |
+| `AMC_Contract__c` | Annual maintenance contract covering a machine | 10 |
+| `Machine_Reading__c` | One temperature/vibration/pressure reading | 30 |
+| `Machine_Health__c` | Latest computed health score and risk level | 10 |
+| `Service_Visit__c` | An engineer's visit to a machine | 1 |
+| `Service_Part_Usage__c` | Junction: parts consumed on a visit | 0 |
+| `Spare_Part__c` | A stocked part with reorder level | 20 |
+| `Inventory_Transaction__c` | Stock ledger entry, in or out | 0 |
+| `Engineer_Skill__c` | What an engineer can work on, and how well | 15 |
+| `Engineer_Allocation__c` | Which engineer is assigned to which case | 3 |
+| `Maintenance_Plan__c` | Scheduled preventive maintenance | 10 |
+
+`Service_Part_Usage__c` and `Inventory_Transaction__c` sit at zero by design: the demo
+creates them live, and the reset script clears them again.
+
+**Figure A-1 — the twelve custom objects in Setup**
+
+![Twelve custom objects](screenshots/part2/step-2.0-twelve-custom-objects-list.jpg)
+
+**Figure A-2 — all twelve as tabs inside the EquipCare 360 app**
+
+![App tabs](screenshots/part2/step-2.15a-app-tabs-all-12-objects.jpg)
+
+#### A.2 Fields and data types
+
+`Installed_Machine__c` carries 18 fields and is the richest object; the full dictionary is in
+Appendix A. The choices worth defending:
+
+- **Auto-number** on event objects (`Service_Visit__c`, `Machine_Reading__c`) so no human
+  invents an identifier.
+- **`Machine_Code__c` as the business key** (`EQ-1001`), unique and externally meaningful —
+  it is what is printed on the QR label on the machine itself.
+- **Global value sets** for Region and Machine Type, so the same list is reused on five
+  objects and changing it changes it everywhere.
+- **Help text** on every field whose meaning is not obvious from the label.
+
+**Figure A-3 — Installed Machine fields**
+
+![Installed Machine fields](screenshots/part2/step-2.6a-installed-machine-fields-top.jpg)
+
+![Installed Machine fields continued](screenshots/part2/step-2.6b-installed-machine-fields-mid.jpg)
+
+**Figure A-4 — global value sets, reused across objects**
+
+![Global value sets](screenshots/part2/step-2.2-global-value-sets.jpg)
+
+**Figure A-5 — Case and Opportunity picklist values**
+
+![Case Type picklist](screenshots/part2/step-2.13a-case-type-picklist-values.jpg)
+
+![Opportunity Type picklist](screenshots/part2/step-2.13b-opportunity-type-picklist-values.jpg)
+
+#### A.3 Relationships, with justification
+
+**Five Master-Detail:**
+
+| Child → Parent | Why Master-Detail |
+|---|---|
+| `Machine_Reading__c` → `Installed_Machine__c` | A reading is meaningless without its machine, must inherit its sharing, and is rolled up |
+| `Service_Visit__c` → `Installed_Machine__c` | A visit happened *to* a machine; delete the machine and the visit history goes with it |
+| `Service_Part_Usage__c` → `Service_Visit__c` | Usage only exists in the context of a visit |
+| `Service_Part_Usage__c` → `Spare_Part__c` | The second master makes this a **junction object** |
+| `Inventory_Transaction__c` → `Spare_Part__c` | A ledger line belongs to exactly one part and must roll up |
+
+**The junction.** `Service_Part_Usage__c` has two Master-Detail parents, which is what makes
+the many-to-many work: a visit uses many parts, a part is used on many visits. It is not a
+bare join table — it carries `Quantity_Used__c` and `Unit_Cost_At_Use__c`, so the cost is
+captured at the moment of use rather than re-derived later from a price that may have moved.
+
+**Figure A-6 — the junction object's two Master-Detail parents**
+
+![Junction object](screenshots/part2/step-2.12-service-part-usage-junction.jpg)
+
+**Eighteen Lookups**, each where the child outlives the parent. The two worth calling out:
+`AMC_Contract__c → Installed_Machine__c` is a Lookup, not Master-Detail, because a contract
+has a commercial life of its own and must survive the machine record being re-pointed;
+`Case → Installed_Machine__c` is a Lookup because a case can legitimately be raised before
+anyone knows which machine it concerns.
+
+*Not built:* no lookup filters are defined. See section 10.
+
+#### A.4 Formula and roll-up summary fields
+
+**Ten formula fields and three roll-up summaries.** The ones that carry real logic:
+
+| Field | Definition | Edge case it handles |
+|---|---|---|
+| `Installed_Machine__c.Warranty_End_Date__c` | `Commissioning_Date__c + 365` | Null commissioning date returns null rather than 1970 |
+| `Installed_Machine__c.Warranty_Status__c` | In Warranty / Expiring / Expired by date bands | A machine commissioned today reads "In Warranty", not "Expiring" |
+| `Installed_Machine__c.Profit__c` | `Sale_Value__c − Total_Labour_Cost__c − Total_Parts_Cost__c` | Reads zero, not blank, when a machine has had no service |
+| `Spare_Part__c.Low_Stock__c` | `Available_Quantity__c ≤ Reorder_Level__c` | Checkbox, so it can be filtered and counted in reports |
+| `Service_Visit__c.First_Time_Fix_Num__c` | 1/0 numeric mirror of a checkbox | **Built because a report row-level formula rejects a checkbox** — see F.4 |
+
+| Roll-up | On | Operation |
+|---|---|---|
+| `Total_Labour_Cost__c` | `Installed_Machine__c` | SUM of visit labour cost |
+| `Parts_Cost__c` | `Service_Visit__c` | SUM of part usage total cost |
+| `Total_Used__c` | `Spare_Part__c` | SUM of quantity used |
+
+The three roll-ups chain: part usage rolls into a visit, the visit rolls into the machine,
+and the machine's `Profit__c` formula reads the result. Fitting one part changes a number on
+the machine record three levels up.
+
+**Figure A-7 — formula results on a live record (warranty and financials)**
+
+![Warranty and financials on a record](screenshots/part3/step-3.3b-record-page-warranty-financials.jpg)
+
+#### A.5 Data model diagram
+
+Schema Builder export at **Figure 3-1** above; the authored ERD, which is readable and
+explains each relationship choice, is [`ERD-EquipCare360.md`](ERD-EquipCare360.md).
+
+---
+
+### Epic B — Solution Configuration and Data Management (6 marks)
+
+**User stories covered:** US-13 to US-20.
+
+#### B.1 Lightning app
+
+**EquipCare 360**, built in App Manager with **23 navigation items** in business order — 9
+standard tabs (Account, Contact, Lead, Opportunity, Quote, Case, Task, Reports, Dashboards),
+the 12 custom object tabs, and 2 custom Lightning page tabs (Service Control Room, Inventory
+Desk) — plus a utility bar and assignment to the relevant profiles. `isNavPersonalizationDisabled` is set
+to true so every user sees the same navigation — without it, new tabs show "Page doesn't
+exist" for users who had already personalised their bar.
+
+**Figure B-1 — app details in App Manager**
+
+![App details](screenshots/part1/step-1.8a-new-lightning-app-details.jpg)
+
+**Figure B-2 — navigation items**
+
+![Navigation items](screenshots/part1/step-1.8b-app-navigation-items.jpg)
+
+**Figure B-3 — assigned profiles**
+
+![Assigned profiles](screenshots/part1/step-1.8c-app-user-profiles.jpg)
+
+**Figure B-4 — the app in the App Launcher, and open**
+
+![App Launcher](screenshots/part1/step-1.8d-app-launcher.jpg)
+
+![App open](screenshots/part1/step-1.8e-equipcare360-app-open.jpg)
+
+**Figure B-5 — the utility bar: Scan Machine, docked bottom-left**
+
+![Utility bar in app](screenshots/part7/7.10-utility-bar-scan-machine-in-app.jpg)
+
+![Utility bar panel open](screenshots/part7/7.11-utility-bar-panel-open.jpg)
+
+![Scanner opens EQ-1001](screenshots/part7/7.12-utility-scanner-opens-EQ-1001.jpg)
+
+The utility bar hosts the `machineScanner` LWC: type or scan a machine code anywhere in the
+app and the record opens. It is deployed as metadata, with `label` and `icon` declared as
+`<type>decorator</type>` properties — a pass-through property fails with
+"missing required decorator property", which cost three deploy cycles to work out.
+
+#### B.2 Record types and page layouts
+
+**Four page layouts** are deployed and in use. **No record types were created** — the
+business process does not fork by record type anywhere in this build, so adding them would
+have been decoration. This is a genuine deviation from the template; see section 10.
+
+#### B.3 Lightning pages, Dynamic Forms and Path
+
+The `Installed_Machine__c` record page is a custom Lightning page with a tabbed layout:
+Details, Warranty and Financials, Related, and three LWC tabs. **Dynamic Forms** is used to
+place field sections individually rather than embedding the whole page layout.
+
+**Figure B-6 — the record page, three views**
+
+![Machine details](screenshots/part3/step-3.3a-record-page-machine-details.jpg)
+
+![Warranty and financials](screenshots/part3/step-3.3b-record-page-warranty-financials.jpg)
+
+![Related lists](screenshots/part3/step-3.3c-record-page-related-lists.jpg)
+
+**Figure B-7 — Dynamic Forms field sections**
+
+![Dynamic Forms](screenshots/part3/step-3.4a-dynamic-forms-machine-details.jpg)
+
+**Figure B-7a — a custom list view: Machines at Risk**
+
+![Machines at risk list view](screenshots/part3/step-3.5-listview-machines-at-risk.jpg)
+
+Filtered on health status and warranty, so a manager opens one list rather than sorting the
+whole fleet.
+
+*Not built:* **Path** is not configured on any object. See section 10.
+
+#### B.4 Business-process setup
+
+| Piece | What it is |
+|---|---|
+| Queue | `Unassigned_Service_Cases` — every new case lands here |
+| Public groups | Four regional manager groups, all populated |
+| Escalation | Record-triggered Flow with a 4-hour scheduled path, not an escalation rule |
+| Quotes | Enabled, with the Quotes related list on all four Opportunity layouts |
+| Approval | Quote discount over 10% routes to the submitter's manager |
+
+Case assignment and escalation are done with **Flow rather than assignment/escalation
+rules**, deliberately: the routing needed to read a field on the related machine, which an
+assignment rule cannot do, and keeping both in one Flow means one place to debug.
+
+**Figure B-8 — the case queue**
+
+![Queue](screenshots/part1/step-1.7a-queue-unassigned-service-cases.jpg)
+
+**Figure B-9 — public groups**
+
+![Public groups](screenshots/part1/step-1.7b-public-groups.jpg)
+
+**Figure B-10 — Quotes enabled and on the layouts**
+
+![Quotes enabled](screenshots/part1/step-1.6a-quotes-enabled.jpg)
+
+![Quotes related list](screenshots/part1/step-1.6b-quotes-related-list-layouts.jpg)
+
+#### B.5 Data loading
+
+Data was loaded with the **Salesforce CLI** (`sf data import`/`sf data query`) from
+versioned CSV files in [`data/`](../data/) rather than the Data Import Wizard, so the load is
+repeatable and reviewable in git. Files load in dependency order, parents first:
+
+| # | File | Rows | Upsert key |
+|---|---|---|---|
+| 01 | `01_accounts.csv` | 10 | `Account_Code__c` |
+| 02 | `02_contacts.csv` | 15 | — |
+| 03 | `03_machine_models.csv` | 5 | `Model_Code__c` |
+| 04 | `04_spare_parts.csv` | 20 | `Part_Code__c` |
+| 05 | `05_installed_machines.csv` | 20 | `Machine_Code__c` |
+| 06 | `06_amc_contracts.csv` | 10 | — |
+| 07 | `07_machine_readings.csv` | 30 | — |
+| 08 | `08_cases.csv` | 14 | — |
+| 09 | `09_maintenance_plans.csv` | 10 | — |
+| 10 | `10_engineer_skills.csv` | 15 | — |
+
+**External IDs are the upsert keys**, which is what makes the second run a no-op rather than
+a duplicate set. One load genuinely failed and the error file is kept in the repository at
+[`data/load-results/cases-failed-createddate-permission.csv`](../data/load-results/) — cases
+would not accept a backdated `CreatedDate` until **Set Audit Fields upon Record Creation**
+was enabled in Setup. That permission is an org preference and cannot be deployed as
+metadata; it has to be ticked by hand first.
+
+*No screenshot exists for the load itself.* See section 10.
+
+#### B.6 Duplicate rules, matching rules and storage
+
+**Not built.** No duplicate rules or matching rules are defined, and no Storage Usage
+screenshot was captured. Duplicate prevention currently relies on the external-ID upsert keys
+above, which prevents duplicates on reload but not on manual entry. See section 10.
+
+---
+
+### Epic C — Multi-tier Security Model (8 marks)
+
+**User stories covered:** US-21 to US-30. This is the most thoroughly evidenced epic in the
+build: every row of the access matrix was proved twice — once by logging in as the persona
+and photographing the screen, and once independently by querying `UserRecordAccess`.
+
+#### C.1 User management
+
+Nine users, five roles, one profile family. **No profile was cloned** — all access beyond the
+baseline is granted by permission set, which is the modern practice and makes the matrix
+readable.
+
+**Figure C-1 — all users**
+
+![All users](screenshots/part1/step-1.3b-all-users.jpg)
+
+**Figure C-2 — user licences**
+
+![Licences](screenshots/part1/step-1.3a-user-licenses.jpg)
+
+#### C.2 Profiles and permission sets, with an access matrix
+
+**Seven permission sets.** Five are the personas; two are utility (`Data_Load_Admin` for the
+CSV load, `EquipCare_Demo_Simulation` for the custom permission behind the Simulate buttons).
+
+| Object | Engineer | Manager | Sales | Inventory | Executive |
+|---|---|---|---|---|---|
+| `Installed_Machine__c` | R | R/W | — | — | R |
+| Financial fields on it | hidden | visible | — | — | visible |
+| `AMC_Contract__c` | — | — | R | — | R |
+| `Case` | own only | all | — | — | R |
+| `Spare_Part__c` | R | R | — | R/W/C/D | R |
+| Executive Dashboard | — | ✓ | — | — | ✓ |
+
+*Not built:* **permission set groups** are not used — seven sets assigned directly. See
+section 10.
+
+#### C.3 Field-level security
+
+The financial fields on `Installed_Machine__c` (`Sale_Value__c`, `Profit__c`,
+`Total_AMC_Revenue__c`, `Total_Labour_Cost__c`, `Total_Parts_Cost__c`) are **hidden from the
+Service Engineer** and visible to the Manager and Executive. An engineer needs to fix the
+machine, not know what the customer paid.
+
+**Figure C-3 — the same record, engineer's view: financials absent**
+
+![Financials hidden from engineer](screenshots/part8/8.2-engineer-machine-financials-hidden.jpg)
+
+**Figure C-4 — the same record, manager's view: financials present**
+
+![Manager sees financials](screenshots/part8/8.8-karan-malhotra-edits-EQ-1001-with-financials.jpg)
+
+Two screenshots of one record under two users is the clearest proof field-level security can
+offer, and it is worth presenting as a pair.
+
+#### C.4 Org-wide defaults and role hierarchy
+
+| Object | OWD | Why |
+|---|---|---|
+| `Installed_Machine__c` | Private | Carries sale value and profit |
+| `AMC_Contract__c` | Private | Commercial terms |
+| `Case` | Private | An engineer should see their own work |
+| `Opportunity` | Private | Standard commercial practice |
+| `Spare_Part__c`, `Machine_Model__c`, `Machine_Health__c`, `Maintenance_Plan__c`, `Engineer_Skill__c` | Public Read Only | Reference data everyone needs |
+| `Machine_Reading__c`, `Service_Visit__c`, `Service_Part_Usage__c`, `Inventory_Transaction__c`, `Contact` | Controlled by Parent | Children inherit, by design |
+
+**Role hierarchy:** Executive → Service Manager → Service Engineer, with Sales Executive and
+Inventory Manager alongside. **All engineers share one role**, which is deliberate: it means
+the hierarchy does *not* let one engineer see another's cases, and the case-visibility proof
+below is therefore a real test rather than an artefact of the tree.
+
+#### C.5 Sharing rules
+
+Three, each opening one deliberate slice sideways: `Installed_Machine__c` and
+`AMC_Contract__c` to the regional manager groups, and `Spare_Part__c` to the inventory group.
+
+*Not built:* no account teams, case teams or manual sharing. See section 10.
+
+#### C.6 Field history tracking
+
+**Six objects with history tracking enabled and twelve fields tracked:**
+`AMC_Contract__c`, `Engineer_Allocation__c`, `Installed_Machine__c`, `Machine_Health__c`,
+`Service_Visit__c`, `Spare_Part__c`. The tracked fields are the ones that carry money, risk
+or ownership — sale value, health score, stock level, assignment.
+
+*No screenshot of the history-tracking Setup page was captured.* See section 10.
+
+#### C.7 Security proof
+
+Five personas, sixteen screenshots, each one a specific claim proved on screen.
+
+**Figure C-5 — Service Engineer sees only her own cases**
+
+![Engineer sees own cases](screenshots/part8/8.1-engineer-sees-only-own-cases.jpg)
+
+**Figure C-6 — Service Engineer: no AMC access (insufficient privileges)**
+
+![Engineer no AMC](screenshots/part8/8.4-engineer-no-amc-access.jpg)
+
+**Figure C-7 — Service Engineer's timeline: no AMC, no other engineers' cases**
+
+![Engineer timeline restricted](screenshots/part8/8.3-engineer-timeline-no-amc-no-others-cases.jpg)
+
+**Figure C-8 — Sales Executive: home and tabs**
+
+![Ananya home](screenshots/part8/8.5-ananya-rao-sales-home-and-tabs.jpg)
+
+**Figure C-9 — Sales Executive denied a machine record**
+
+![Ananya no machine](screenshots/part8/8.6-ananya-rao-no-access-to-EQ-1001.jpg)
+
+**Figure C-10 — Sales Executive reads an AMC contract (the access she should have)**
+
+![Ananya reads AMC](screenshots/part8/8.7-ananya-rao-reads-amc-contract.jpg)
+
+**Figure C-11 — Service Manager opens an admin-owned case**
+
+![Karan opens case](screenshots/part8/8.9-karan-malhotra-opens-admin-owned-case.jpg)
+
+**Figure C-12 — Service Manager denied an AMC contract**
+
+![Karan no AMC](screenshots/part8/8.10-karan-malhotra-no-access-to-amc.jpg)
+
+**Figure C-13 — Inventory Manager: full CRUD on a spare part**
+
+![Divya CRUD](screenshots/part8/8.11-divya-menon-full-crud-on-spare-part.jpg)
+
+![Divya spare parts list](screenshots/part8/8.12-divya-menon-spare-parts-list-SP-014.jpg)
+
+**Figure C-14 — Inventory Manager denied a machine record**
+
+![Divya no machine](screenshots/part8/8.13-divya-menon-no-access-to-EQ-1001.jpg)
+
+**Figure C-15 — Executive: read everywhere, edit nowhere**
+
+![Rohan reads machine](screenshots/part8/8.14-rohan-gupta-reads-EQ-1001-no-edit.jpg)
+
+![Rohan reads case](screenshots/part8/8.15-rohan-gupta-reads-admin-owned-case-no-edit.jpg)
+
+![Rohan reads AMC](screenshots/part8/8.16-rohan-gupta-reads-amc-contract-no-edit.jpg)
+
+> **A finding worth reporting.** The "Log out as …" link in the impersonation banner does
+> **not** hand the session back to the administrator in this browser — it ends the session
+> outright and returns the login page. Tested deliberately, twice. Combined with the licence
+> ceiling, that meant every persona cost one full sign-in cycle: rotate the licence,
+> sign in as admin, Login As, photograph, lose the session. Sixteen screenshots, five
+> sign-ins.
+
+---
+
+### Epic D — Business Logic Automation, Declarative (12 marks)
+
+**User stories covered:** US-31 to US-42.
+
+> **Evidence warning.** This is the largest epic by marks and the thinnest by evidence: no
+> screenshots were taken while Part 5 was built. The configuration is all deployed and
+> working, and every item below can be verified in the org in under a minute, but the
+> figures are missing. Capturing them is the single highest-value action before submission —
+> see section 10.
+
+#### D.1 Validation rules
+
+**Eight rules**, one per object where a bad value would corrupt something downstream.
+
+| Object | Rule | Business rule it enforces |
+|---|---|---|
+| `Installed_Machine__c` | `Machine_Code_Format` | The code must look like `EQ-nnnn` — it is printed on a physical label |
+| `AMC_Contract__c` | `End_Date_After_Start_Date` | A contract cannot end before it starts |
+| `Case` | `Breakdown_Needs_Machine` | A Breakdown case must name a machine, or routing has nothing to read |
+| `Spare_Part__c` | `No_Negative_Stock` | Stock cannot go below zero |
+| `Service_Part_Usage__c` | `Quantity_Must_Be_Positive` | You cannot use −2 of a part |
+| `Machine_Reading__c` | `Reading_In_Valid_Range` | A sensor value outside physical range is bad data, not an alert |
+| `Service_Visit__c` | `Completed_Needs_Work_Notes` | A visit cannot be closed with no record of what was done |
+| `Engineer_Skill__c` | `Skill_Level_1_to_5` | Skill level feeds the assignment weighting and must stay in range |
+
+**Figure D-1 — a validation rule in Setup**
+
+![Validation rule](screenshots/part3/step-3.1-validation-rule-installed-machine.jpg)
+
+*Not built:* none of the rules carry a **bypass permission**. A rule currently applies to
+administrators too. See section 10.
+
+#### D.2 Record-triggered Flows
+
+**Seven**, each with its before/after choice made for a reason.
+
+| Flow | When | What it does | Why that timing |
+|---|---|---|---|
+| `RT_Machine_Assign_Code` | Before save | Stamps the `EQ-nnnn` code | Same-record field change — before-save costs no extra DML |
+| `RT_Opp_ClosedWon_Create_Machine` | After save | Creates the machine from a won opportunity | Creates a *different* record, so it must be after |
+| `RT_Case_Before_Assign_Queue` | Before save | Sets the owner to the queue | Same-record change |
+| `RT_Case_After_SLA_Escalation` | After save + scheduled path | Escalates an unassigned case after 4 hours | Needs the saved record to schedule from |
+| `RT_PartUsage_Before_SetCost` | Before save | Stamps unit cost at time of use | Same-record; freezes the price |
+| `RT_PartUsage_After_CreateTxn` | After save | Writes the stock ledger entry | Creates a different record |
+| `RT_InvTxn_After_AdjustStock` | After save | Adjusts the part's available quantity | Updates the parent |
+
+**Fault handling** is real: every Flow's fault path writes to `SF_Log_Flow_Fault`, and one
+failure was forced deliberately to prove the path fires rather than assuming it.
+
+> **A finding.** `RT_Case_After_SLA_Escalation` originally had **no entry criteria**. A data
+> reload re-saved already-closed cases, every one of them re-entered the Flow, and the SLA
+> path fired on cases that had been shut for weeks. The fix is an entry condition of
+> `Status != Closed`. An after-save Flow with no entry criteria runs on every save, including
+> the ones you did not make.
+
+**Figure D-1a — the custom notification type the Flows raise**
+
+![Custom notifications](screenshots/part1/step-1.6c-custom-notifications-available.jpg)
+
+> **A finding.** The Flow stores the notification type's **org-specific 18-character Id**,
+> not its developer name. Deploy this metadata to a different org and that Id must be
+> re-pointed by hand.
+
+**Figure D-2 — a Flow in Flow Builder**
+
+![Flow wired to Apex](screenshots/part6/6.10-flow-calculate-amc-price-wired.jpg)
+
+#### D.3 Screen flow
+
+**Not built.** All ten Flows are `AutoLaunchedFlow`; there is no screen flow in the org. The
+interactive work a screen flow would normally do is done by Lightning Web Components instead
+(Epic G), which is a defensible architectural choice but does not satisfy this milestone as
+written. See section 10.
+
+#### D.4 Scheduled Flows and scheduled paths
+
+**Two scheduled Flows**, both running daily at 02:00 IST:
+
+- `SCH_Warranty_Renewal_90Day` — finds machines whose warranty ends within 90 days and raises
+  a renewal Opportunity, guarded by `Warranty_Renewal_Opp_Created__c` so it cannot duplicate.
+- `SCH_AMC_Renewal_90Day` — the same for contracts coming to term, guarded by
+  `Renewal_Opp_Created__c`.
+
+**One scheduled path** on `RT_Case_After_SLA_Escalation`: 4 hours after creation, escalate if
+still unassigned. Both the positive and negative cases were tested — an assigned case does
+*not* escalate.
+
+**Figure D-3 — the nightly scheduled job**
+
+![Scheduled job](screenshots/part6/6.4-scheduled-jobs-nightly-0100-IST.jpg)
+
+**Figure D-4 — a renewal Opportunity the scheduled Flow created, priced by Apex**
+
+![Renewal opportunity](screenshots/part6/6.5-renewal-opportunity-EQ-1001-60000.jpg)
+
+#### D.5 Approval process
+
+`Quote_Discount_Approval` on Quote.
+
+| Setting | Value |
+|---|---|
+| Entry criteria | `Quote.Discount_Percent__c` greater than 10 |
+| Approver | **Manager** via the user hierarchy field — not a hard-coded user |
+| On submission | Status → Needs Review; record locked (`recordEditability = AdminOnly`) |
+| On approval | Status → Approved, unlocked |
+| On rejection | Status → Denied, unlocked, final rejection |
+
+> **The most serious defect found in the whole build, and it was found last.** This approval
+> process had **never been submitted once** in the life of the project — `ProcessInstance`
+> was empty — and as built it could not be. The entry criteria read **`Quote.Discount`**, a
+> standard field that is a read-only roll-up of `QuoteLineItem` discounts. This project
+> prices AMC renewals in `Proposed_Amount__c`, with no price book and no quote line items
+> anywhere, so `Quote.Discount` was permanently `0` and `greater than 10` could never match.
+> It was deployed, active and unreachable — and silent, because an approval process whose
+> criteria can never be true raises no error. It simply never fires.
+>
+> **Fix:** a custom `Quote.Discount_Percent__c` (Percent, writeable) now carries the
+> criteria, with field-level security granted in three permission sets. Proved end to end by
+> [`scripts/apex/part5_prove_approval.apex`](../scripts/apex/part5_prove_approval.apex):
+>
+> ```
+> == submit success: true, instance status: Pending
+> == status after submit: Needs Review   expect Needs Review
+> == routed to: Karan Malhotra
+> == approve success: true, instance status: Approved
+> == status after approve: Approved      expect Approved
+> ```
+>
+> **Prevention:** deploying a component is not the same as exercising it. Submit one record
+> by hand and watch where it goes.
+
+#### D.6 Bulk test
+
+Bulk behaviour is proved in Apex rather than through a 200-record UI update:
+`AMCPricingServiceTest` prices **200 machines** in one transaction and asserts 200 results,
+and `InventoryServiceTest` inserts **200 part-usage records** and asserts the resulting
+ledger. Both pass. A declarative 200-record list-view update was not performed separately;
+see section 10.
+
+---
+
+### Epic E — Apex Programming and Platform Fundamentals (12 marks)
+
+**User stories covered:** US-43 to US-55. **Nineteen production classes** — six services
+(pricing, assignment, inventory, failure, health, maintenance), five LWC controllers, three
+trigger handlers, the virtual base handler, a batch, a scheduler, a Custom Metadata provider
+and a `without sharing` helper — plus `TestDataFactory` and **three triggers**. Full source is
+in [`force-app/main/default/classes`](../force-app/main/default/classes).
+
+**Figure E-1 — the Apex classes**
+
+![Apex classes](screenshots/part6/6.1-apex-classes-list.jpg)
+
+![Apex classes continued](screenshots/part6/6.2-apex-classes-list-cont.jpg)
+
+**Figure E-2 — the three triggers**
+
+![Apex triggers](screenshots/part6/6.3-apex-triggers.jpg)
+
+#### E.1 Object-oriented design
+
+The inheritance here is real, but it is **not** an interface plus an abstract class. It is a
+`virtual` base class with three subclasses, plus the platform's `Comparable` interface
+implemented twice:
+
+```apex
+public virtual with sharing class TriggerHandler {
+    public void run() {
+        if (Trigger.isBefore) {
+            if (Trigger.isInsert)      { beforeInsert(Trigger.new); }
+            else if (Trigger.isUpdate) { beforeUpdate(Trigger.new, Trigger.oldMap); }
+        } else if (Trigger.isAfter) {
+            if (Trigger.isInsert)      { afterInsert(Trigger.new); }
+            // ...
+        }
+    }
+    // subclasses override only the methods they need
+}
+```
+
+`CaseTriggerHandler`, `MachineReadingTriggerHandler` and `ServicePartUsageTriggerHandler`
+each extend it. `Comparable` is implemented by `EngineerAssignmentService.Recommendation`
+(to rank engineers by score) and `MachineTimelineController.TimelineEvent` (to sort a mixed
+timeline by date) — the natural use of an interface, where two unrelated inner classes both
+need to be sortable.
+
+*Deviation:* the template asks for an interface **and** an abstract class. This build has a
+virtual base and an implemented platform interface. See section 10.
+
+#### E.2 Custom metadata — nothing hard-coded
+
+`Machine_Threshold__mdt`, five records, one per machine type, holding max temperature, max
+vibration, failure count, failure window and the preventive-case score. `getAll()` costs
+**no SOQL query**, so thresholds can be read inside a loop without touching limits:
+
+```apex
+public static Machine_Threshold__mdt forType(String machineType) {
+    if (byType == null) {
+        byType = new Map<String, Machine_Threshold__mdt>();
+        for (Machine_Threshold__mdt t : Machine_Threshold__mdt.getAll().values()) {
+            byType.put(t.Machine_Type__c, t);
+        }
+    }
+    return byType.get(machineType);
+}
+```
+
+An administrator changes a threshold in Setup; no code is deployed. This is the answer to
+"why not a constant?" in the viva.
+
+**Figure E-3 — the custom metadata type and its records**
+
+![Custom metadata type](screenshots/part2/step-2.14-custom-metadata-type.jpg)
+
+![Threshold records](screenshots/part2/step-2.14-machine-threshold-records.jpg)
+
+#### E.3 Trigger and handler
+
+One trigger per object, all logic in the handler, all handlers bulkified — every service
+method takes a `Set<Id>` or a `List<SObject>`, never a single record, and every SOQL and DML
+statement sits outside the loop.
+
+Errors reach the user in a sentence they can act on rather than a stack trace:
+
+```apex
+public class AssignmentException extends Exception {}
+// ...
+throw new AssignmentException(
+    'No engineer could be assigned: four of the five engineers are deactivated.');
+```
+
+*Not built:* there is **no recursion guard and no on/off switch** on `TriggerHandler`. No
+recursion occurs today because no handler updates the object that fired it, but the guard is
+a standard part of this pattern and its absence is a genuine gap. See section 10.
+
+#### E.4 SOQL
+
+- **Relationship queries** traverse parent and child: `Installed_Machine__r.Machine_Code__c`
+  on Case, and child subqueries in `MachineTimelineController`.
+- **Aggregate queries** with `GROUP BY` in `AMCPricingService`:
+
+  ```apex
+  SELECT Installed_Machine__c k, COUNT(Id) n FROM Case
+  WHERE Type = 'Breakdown' AND Installed_Machine__c IN :machineIds
+  GROUP BY Installed_Machine__c
+  ```
+
+- **Bind variables** everywhere (`:machineIds`, `:since`) — no string concatenation, so no
+  SOQL injection.
+
+> **A finding.** `GROUP BY Region__c` is rejected with *"field Region__c can not be grouped
+> in a query call"* because it is a **formula** field. Aggregates cannot group by a formula;
+> the workaround is `SELECT COUNT() ... WHERE Region__c = 'Gujarat'` per value, or a
+> non-formula copy of the field.
+
+#### E.5 Asynchronous Apex
+
+- **`MaintenanceBatch` (`Database.Batchable`)** — nightly, chunks of 200, each chunk in its
+  own transaction with fresh limits. It re-scores health, re-evaluates repeat failures,
+  refreshes machine financials and flags overdue plans.
+- **`MaintenanceScheduler` (`Schedulable`)** — schedules the batch nightly at 02:00 IST.
+
+```apex
+public with sharing class MaintenanceBatch implements Database.Batchable<SObject> {
+    public Database.QueryLocator start(Database.BatchableContext bc) {
+        return Database.getQueryLocator([SELECT Id FROM Installed_Machine__c]);
+    }
+    public void execute(Database.BatchableContext bc, List<SObject> scope) {
+        Set<Id> machineIds = new Map<Id, SObject>(scope).keySet();
+        MachineHealthService.assessLatestForMachines(machineIds);
+        MachineFailureService.evaluate(machineIds);
+        // ...
+    }
+}
+```
+
+**Figure E-4 — the batch completed in Apex Jobs**
+
+![Batch completed](screenshots/part6/6.9-apex-jobs-batch-completed.jpg)
+
+*Not built:* no Queueable, no Platform Events, no callouts and no REST API. Nothing in the
+build needed chaining or an external system; the QR code is generated from a public image
+URL rather than by callout. See section 10.
+
+#### E.5a What the services actually produced
+
+The three screenshots below are the *results* of the Apex above, on real records — the
+evidence that the health and failure services do what E.5 claims.
+
+**Figure E-5 — `MachineHealthService` scored EQ-1009 Critical**
+
+![EQ-1009 critical](screenshots/part6/6.6-EQ-1009-critical-health.jpg)
+
+**Figure E-6 — `MachineFailureService` flagged EQ-1007 after its third breakdown**
+
+![EQ-1007 quality review flag](screenshots/part6/6.8-EQ-1007-quality-review-flag.jpg)
+
+**Figure E-7 — and opened the Quality Review case for the whole model**
+
+![Quality review case](screenshots/part6/6.7-quality-review-case-EQ-1007.jpg)
+
+The flag and the case are written by `MachineFailureService.evaluate()`, which is `without
+sharing` on purpose: the failure count must see every breakdown case on the machine, not only
+the ones the running user may read. It writes one checkbox and one case and returns nothing
+to the UI, which is the narrow, defensible reason to widen sharing.
+
+#### E.6 Governor limits
+
+Salesforce is multi-tenant: one database and one application-server pool serve every
+customer, so each transaction gets a fixed ration. The limits are not a nuisance — they are
+what stops one tenant starving the others.
+
+| | Synchronous | Asynchronous |
+|---|---|---|
+| SOQL queries | 100 | 200 |
+| DML statements | 150 | 150 |
+| CPU time | 10,000 ms | 60,000 ms |
+| Heap | 6 MB | 12 MB |
+
+**This build's batch size is the default 200.** That is deliberate: the per-chunk work is
+four service calls over a small set of machines, well inside the synchronous ration, so there
+is no reason to reduce it. The heaviest anonymous script measured uses **7 SOQL of 100** and
+0 of the 10,000 CPU-milliseconds.
+
+#### E.7 UML class diagram
+
+**Not produced.** The class relationships are described in prose above and the inheritance is
+visible in the source, but no UML diagram exists. See section 10.
+
+---
+
+### Epic F — Testing and Analytical Problem Solving (6 marks)
+
+**User stories covered:** US-56 to US-60.
+
+#### F.1 Test data factory and test classes
+
+**`TestDataFactory.cls`** builds accounts, models, machines, parts, readings and visits so no
+test depends on org data. **Thirteen test classes, 78 tests, all passing.**
+
+- **Positive:** `AMCPricingServiceTest` asserts the pricing tier and fee for a machine under
+  two years old.
+- **Negative:** `InventoryServiceTest` asserts the stock block throws when quantity exceeds
+  what is available.
+- **Bulk (200):** `AMCPricingServiceTest` prices 200 machines in one transaction;
+  `InventoryServiceTest` inserts 200 usage records and asserts the ledger.
+
+*Not built:* **no test uses `System.runAs`.** Security is proved by Login As and by
+`UserRecordAccess` queries rather than in Apex. The template asks for `runAs` tests
+specifically. See section 10.
+
+#### F.2 Test results and code coverage
+
+**Overall org coverage 96%** against a required 85%. 78 tests, 100% pass rate, 42.9 seconds.
+Full transcript: [`docs/test-runs/2026-12-03-RunLocalTests.txt`](test-runs/2026-12-03-RunLocalTests.txt).
+
+| Class | Coverage |
+|---|---|
+| `CaseTrigger` | 100% |
+| `MachineTimelineController` | 100% |
+| `MachineLookupController` | 100% |
+| `MachineHealthController` | 95% |
+| `EngineerAssignmentController` | 94% |
+| `SparePartsController` | 86% |
+| `TriggerHandler` | 76% |
+
+Two classes sit below 90% and both are explainable: `TriggerHandler`'s uncovered lines are
+trigger contexts no trigger in this project uses, and `SparePartsController`'s are a `catch`
+that only fires if the SOQL itself fails. **Every class is above the 75% minimum.**
+
+**Figure F-1 — org-wide code coverage**
+
+![Code coverage 96%](screenshots/part10/10.1-org-code-coverage-96-percent.jpg)
+
+> **A note for the evaluator.** Lightning Setup no longer shows a per-class coverage column
+> on the Apex Classes page; the per-class figures above come from the CLI run, which is why
+> the transcript is committed rather than a Setup screenshot.
+
+#### F.3 Debug logs and Flow debug
+
+**No screenshots captured.** Debug logs were used throughout — the `SF_Log_Flow_Fault` object
+holds real fault records, and the anonymous-Apex scripts in [`scripts/apex/`](../scripts/apex/)
+all write `System.debug` output that was read back — but no trace flag, log inspector or Flow
+debug run was photographed. See section 10.
+
+#### F.4 Root-cause analysis
+
+The build hit many real defects and each was diagnosed rather than worked around. Eight worth
+presenting, in the template's format:
+
+| # | Symptom | How found | Root cause | Fix | Prevention |
+|---|---|---|---|---|---|
+| 1 | Dashboard Metric: *"This report cannot be used as the source for this component"* | **By opening the dashboard for the first time.** Every prior check ran the reports through `Reports.ReportManager`, and both run perfectly standalone | The source reports were **Tabular**. A Metric needs a grand total, which only a Summary report has | Added a `groupingsDown` and switched to `<format>Summary</format>` | Running a report is not the same as viewing the component built on it |
+| 2 | Approval process never fired | Writing the demo runsheet, then checking `ProcessInstance` | Entry criteria read `Quote.Discount`, a read-only roll-up of quote line items this project never creates — always 0 | Custom `Quote.Discount_Percent__c` | An unreachable criterion raises no error. Submit a record and watch it |
+| 3 | SLA path fired on long-closed cases | A data reload | `RT_Case_After_SLA_Escalation` had **no entry criteria**, so re-saving re-entered the Flow | Entry condition `Status != Closed` | After-save Flows run on every save, including ones you did not make |
+| 4 | Every report returned one blank row | Opening the first report | No `<timeFrameFilter>`, so the report defaulted to the current period | Added `timeFrameFilter` with `INTERVAL_CUSTOM` | Date-scoped reports need an explicit window |
+| 5 | Report counts too high | Numbers did not match SOQL | Outer joins padded the rows | `<outerJoin>false</outerJoin>` on the child table | Cross-check every report against a direct query |
+| 6 | Row-level formula: *"Source field is invalid or not supported"* | Building the first-time-fix report | The source was a **checkbox** | Added `First_Time_Fix_Num__c`, a 1/0 formula field | Report formulas need numbers, not booleans |
+| 7 | Restock Task silently never appeared | The Flow reported success | A Task's `WhatId` requires **Allow Activities** on the target object | Enabled Allow Activities on `Spare_Part__c` | A Flow succeeding is not the same as its action succeeding |
+| 8 | Permission set deploy: *"Variable does not exist: tmpVar1"* | Deploy failure | The set granted only **custom** fields; standard fields on Case, Account and Opportunity are permissionable too | Granted the standard fields | — |
+
+The order-of-execution step matters in #3: the escalation is an **after-save** Flow, so it
+runs after validation and assignment rules, on every save — which is precisely why a reload
+re-triggered it.
+
+---
+
+### Epic G — Web UI, Lightning Web Components and MVC (6 marks)
+
+**User stories covered:** US-61 to US-68. **Six LWC bundles**, five placed on pages and one in
+the utility bar.
+
+#### G.1 Components and where they sit
+
+| Component | Who uses it | Where |
+|---|---|---|
+| `machineTimeline` | Service Engineer, Manager | Machine record page, Timeline tab |
+| `machineHealthDashboard` | Engineer, Manager | Machine record page, Health tab |
+| `machineQrCode` | Everyone | Machine record page, Details |
+| `engineerAssignmentBoard` | Service Manager | Service Control Room tab |
+| `sparePartsInventory` | Inventory Manager | Inventory Desk tab |
+| `machineScanner` | Everyone | **Utility bar**, app-wide |
+
+**Figure G-1 — the record page with the LWC tabs and the QR code**
+
+![Record page tabs and QR](screenshots/part7/7.1-record-page-tabs-and-qr.jpg)
+
+**Figure G-2 — the machine timeline**
+
+![Machine timeline](screenshots/part7/7.2-machine-timeline-EQ-1001.jpg)
+
+**Figure G-3 — the Service Control Room tab**
+
+![Service control room](screenshots/part7/7.9-service-control-room-tab-in-app.jpg)
+
+#### G.2 JavaScript, template and CSS
+
+The standard shape, using `@wire` for reactive reads and imperative Apex for actions:
+
+```js
+import { LightningElement, api, wire } from 'lwc';
+import getTimeline from '@salesforce/apex/MachineTimelineController.getTimeline';
+
+export default class MachineTimeline extends LightningElement {
+    @api recordId;
+    @wire(getTimeline, { machineId: '$recordId' })
+    timeline;   // { data, error } — the template renders all three states from this
+}
+```
+
+`@api recordId` is populated by the record page; the `'$recordId'` binding makes the wire
+re-fire when it changes. Apex controllers are `@AuraEnabled(cacheable=true)` for reads, which
+is what lets the platform cache them and `refreshApex` invalidate them.
+
+#### G.3 Loading, empty and error states
+
+Every component renders all three. The health component is the clearest example: a spinner
+while the wire resolves, a "no readings yet" state when a machine has none, and a friendly
+message on error rather than a raw exception.
+
+**Figure G-4 — healthy state**
+
+![Machine health healthy](screenshots/part7/7.3-machine-health-healthy.jpg)
+
+**Figure G-5 — the filtered low-stock state**
+
+![Low stock filter](screenshots/part7/7.7-low-stock-filter.jpg)
+
+#### G.4 Action with toast and refresh
+
+`sparePartsInventory` has a Restock action, and `machineHealthDashboard` has Simulate Normal
+and Simulate Abnormal. Each calls imperative Apex, raises a `ShowToastEvent`, and calls
+`refreshApex` so the number on screen changes without a page reload.
+
+**Figure G-6 — simulate abnormal: the score drops to Critical and a case appears**
+
+![Simulate abnormal](screenshots/part7/7.4-simulate-abnormal-critical.jpg)
+
+**Figure G-7 — the inventory desk, and the badge after restocking**
+
+![Spare parts inventory](screenshots/part7/7.6-spare-parts-inventory.jpg)
+
+![After restock](screenshots/part7/7.8-after-restock-badge-1.jpg)
+
+**Figure G-8 — the engineer assignment board, ranked**
+
+![Assignment board](screenshots/part7/7.5-engineer-assignment-board-ranked.jpg)
+
+The board ranks engineers on a weighted score: **40% skill, 30% availability, 20% location,
+10% workload**. Every recommendation carries its reason, so a manager can defend the choice.
+
+#### G.5 MVC mapping
+
+| Layer | Files | Role |
+|---|---|---|
+| **Model** | `Installed_Machine__c`, `Machine_Reading__c`, `Case` and the service classes | The data and the rules that govern it |
+| **View** | `.html` templates and `.css` in each bundle | What the user sees; no business logic |
+| **Controller** | `MachineTimelineController`, `MachineHealthController`, `SparePartsController`, `EngineerAssignmentController`, `MachineLookupController` | `@AuraEnabled` methods marshalling between the two |
+
+The controllers deliberately contain **no business logic** — they delegate to the service
+classes, which is why the services are independently testable and why controller coverage is
+high without the controller tests doing the heavy lifting.
+
+---
+
+### Epic H — Custom Reporting and Analytics (5 marks)
+
+**User stories covered:** US-69 to US-75.
+
+#### H.1 Custom report types and reports
+
+**Five custom report types**, each joining a machine to one of its children:
+`Machines_with_AMC_Contracts`, `Machines_with_Cases`, `Machines_with_Health`,
+`Machines_with_Service_Visits`, `Service_Visits_with_Parts`.
+
+**Fourteen reports** (the brief asked for nine), each answering a stated business question:
+
+| Report | Business question | Format |
+|---|---|---|
+| `Total_Installed_Machines` | How many machines are in the field? | Summary |
+| `Upcoming_Warranty_Expiries` | Which warranties lapse next? | Summary |
+| `AMC_Renewals_Due_Next_90_Days` | What must sales chase this quarter? | Summary |
+| `AMC_Revenue_by_Region` | Where does service revenue come from? | Summary |
+| `AMC_Renewal_Rate` | Are we keeping contracts? | Summary |
+| `Open_Service_Cases_by_Priority` | What needs attention today? | Summary |
+| `SLA_Breaches_4_Hour_Escalations` | Where are we failing the SLA? | Summary |
+| `Machine_Failures_by_Model` | Which model fails most? | Summary |
+| `Repeat_Failure_Machines` | Which machines keep breaking? | Summary |
+| `Quality_Reviews_by_Model` | Which models triggered a review? | Summary |
+| `Machine_Risk_Tiers` | How is the fleet distributed by risk? | Summary + bucket |
+| `Machine_Profitability_Revenue_vs_Cost` | Which machines actually make money? | Summary |
+| `Engineer_Performance_and_First_Time_Fix_Rate` | Who fixes it first time? | Summary |
+| `Spare_Parts_Consumption_and_Low_Stock` | What are we running out of? | Tabular |
+
+*Not built:* **no matrix report and no joined report** — thirteen summary and one tabular.
+See section 10.
+
+**Figure H-1 — Open Service Cases by Priority**
+
+![Open cases by priority](screenshots/part9/9.4-report-open-cases-by-priority.jpg)
+
+**Figure H-2 — AMC Revenue by Region**
+
+![AMC revenue by region](screenshots/part9/9.5-report-amc-revenue-by-region.jpg)
+
+#### H.2 Bucket fields, summary formulas, folder sharing
+
+- **Bucket field:** `BucketField_Risk_Tier` on `Machine_Risk_Tiers`, grouping health scores
+  into readable tiers rather than showing raw numbers.
+- **Summary formulas:** two reports carry them, including the first-time-fix percentage,
+  which is why `First_Time_Fix_Num__c` had to exist.
+- **Folder:** all fourteen live in the `EquipCare_360` folder, shared to the manager and
+  executive groups.
+
+*Not built:* **no cross filters and no report subscriptions.** See section 10.
+
+#### H.3 Dashboard
+
+**EquipCare 360 Executive Dashboard — nine components:**
+
+| Type | Count | Why that chart |
+|---|---|---|
+| Metric | 5 | A single number the board reads at a glance: installed machines, revenue, renewals due, SLA breaches, repeat failures |
+| Donut | 2 | Part-to-whole — case priority mix and risk-tier distribution, where the proportion matters more than the absolute |
+| Bar | 1 | Ranking by model — horizontal, because model names are long |
+| Column | 1 | Revenue by region — few categories, compared by height |
+
+**Two filters**, Region and Machine Model, deployed as metadata. Dashboard filters map
+**positionally**: the Nth `dashboardFilterColumns` on a component matches the Nth
+`dashboardFilters` on the dashboard, so a component that cannot carry a filter simply has
+fewer entries and the filter skips it.
+
+**Figure H-3 — the dashboard, all regions**
+
+![Dashboard all regions](screenshots/part9/9.1-executive-dashboard-all-regions.jpg)
+
+**Figure H-4 — the Region filter**
+
+![Region filter options](screenshots/part9/9.2-region-filter-options.jpg)
+
+**Figure H-5 — the same dashboard filtered to Gujarat**
+
+![Dashboard Gujarat](screenshots/part9/9.3-dashboard-filtered-gujarat.jpg)
+
+The filtered view is the proof: every component narrows together, and the 8 Gujarat machines
+were cross-checked against `SELECT COUNT() FROM Installed_Machine__c WHERE Region__c =
+'Gujarat'`, which also returns 8.
+
+#### H.4 Dynamic dashboard seen by two users
+
+**Not built.** The dashboard runs as a fixed user, not as the viewer, and was not captured
+under two different users. See section 10.
+
+---
+
+### Epic I — Documentation, Presentation and Communication (5 marks)
+
+#### I.1 Solution design document
+
+Thirteen part write-ups in [`docs/`](.), Part 0 through Part 12, each with its own findings
+section. They contain the **ERD** ([`ERD-EquipCare360.md`](ERD-EquipCare360.md)), the
+**security matrix** ([Part 8](PART-08-Security.md), Step 8.4), the **automation inventory**
+([Part 5](PART-05-Automation.md)) and the **Flow versus Apex decisions** (Part 5 and
+[Part 6](PART-06-Apex.md)).
+
+**The Flow versus Apex rule used throughout:** Flow for anything an administrator should be
+able to change — field stamping, routing, scheduled renewals; Apex where the logic needs
+loops, aggregation, or several objects in one transaction — pricing, health scoring, engineer
+ranking, stock. Where a Flow needed Apex logic it calls an invocable method rather than
+reimplementing it.
+
+#### I.2 Git repository and README
+
+Repository: `https://github.com/Manaswini9421/Salesforce-project`, with a README mapping all
+thirteen parts, and one commit per part carrying its findings in the message.
+
+*Not done:* **the Apex test run in a second org.** All 78 tests pass in the development org;
+they have not been run anywhere else. See section 10.
+
+#### I.3 Demo video
+
+**Not yet recorded.** The script, timings and reset procedure are complete and rehearsable:
+
+- [`DEMO-RUNSHEET.md`](DEMO-RUNSHEET.md) — twelve scenes, real elapsed times, per-scene
+  fallbacks, shelf-life warnings
+- [`demo-teleprompter.html`](demo-teleprompter.html) — the same runsheet as a page with a
+  running clock and drift against plan
+- [`scripts/apex/demo_prepare.apex`](../scripts/apex/demo_prepare.apex) and
+  [`demo_reset.apex`](../scripts/apex/demo_reset.apex) — one-time setup and the per-run reset
+
+Timestamps for the nine required steps map to the runsheet as follows:
+
+| Step | Runsheet scene | At |
+|---|---|---|
+| Introduction | Open | 0:00 |
+| App overview | Machine 360 | 0:45 |
+| User interface | Warranty to AMC | 2:00 |
+| Automation | Discount → Approval → Routing | 3:15–5:30 |
+| Debugging | Repeat failure, then fire it live | 7:00–7:45 |
+| Highlights | Health, Parts | 9:00–10:15 |
+| Security | Security | 11:00 |
+| Reports and dashboards | Close | 11:45 |
+| Conclusion | Close | 12:30 |
+
+**Confirm the required length with your trainer** — the guidelines say 5 to 10 minutes and
+the project document says 15 to 20. This runsheet is timed at **12:30**.
+
+#### I.4 Technical questions
+
+**Multi-tenancy and governor limits.** One database and one application-server pool serve
+every Salesforce customer, so each transaction gets a fixed ration — 100 SOQL, 150 DML,
+10,000 ms CPU. The limits exist so one tenant cannot starve another. This build stays inside
+them by bulkifying every service method and moving the nightly fleet-wide work into a batch,
+where each chunk of 200 gets fresh limits.
+
+**Key relationship choice.** `Machine_Reading__c` is Master-Detail to `Installed_Machine__c`
+because a reading has no meaning without its machine, must inherit its sharing and is rolled
+up; `AMC_Contract__c` is a Lookup because a contract has a commercial life of its own and
+must survive the machine being re-pointed. The junction `Service_Part_Usage__c` has two
+masters and carries the cost at time of use, so history stays accurate when prices move.
+
+**Where Flow was chosen over Apex.** Field stamping, case routing, SLA escalation and the
+90-day renewals are all Flow, because an administrator should be able to change a threshold
+or a routing rule without a deployment. Pricing, health scoring, engineer ranking and stock
+adjustment are Apex, because they need loops, aggregates and multi-object transactions that
+Flow handles badly.
+
+**How the security layers work.** Four layers, narrowest last: org-wide defaults close
+everything (Private on the four commercial objects); the role hierarchy opens access upward;
+sharing rules open specific slices sideways to groups; permission sets grant object and field
+access additively — and field-level security hides the financial fields from engineers even
+on records they can open.
+
+**One bug fixed.** The dashboard's Metric components showed *"This report cannot be used as
+the source for this component"*. Both source reports were **Tabular**, and a Metric needs a
+grand total, which only a Summary report has. Fixed by adding a grouping and switching the
+format. It was found only by opening the dashboard — every earlier check ran the reports
+through `Reports.ReportManager`, where both run perfectly.
+
+---
+
+## 5. Testing
+
+**Testing approach.** Four layers, each proving something the others cannot. **Apex tests**
+(78, 96% coverage) prove the service logic, including negative paths and 200-record bulk
+behaviour. **Scripted org tests** in [`scripts/apex/`](../scripts/apex/) exercise the Flows,
+the approval and the triggers against real data and print what they found. **Login As** proves
+the security model on screen for all five personas, cross-checked independently by querying
+`UserRecordAccess`. **Data verification** re-reads every documented count out of the org
+rather than trusting the loader. Testing was performed as the System Administrator and as all
+five persona users.
+
+### Test cases
+
+| ID | Feature | Input | Expected | Result | Evidence |
+|---|---|---|---|---|---|
+| T-01 | Machine creation from Closed Won | Set an Opportunity to Closed Won | Machine created with an `EQ-nnnn` code, linked back; no duplicate on re-save | Pass | `scripts/apex/test_flow1_closed_won.apex` |
+| T-02 | Validation rules | Save a machine with a bad code, a contract ending before it starts, a negative stock figure | Each save blocked with its message | Pass | `scripts/apex/test_validation_rules.apex`; Figure D-1 |
+| T-03 | Case routing to queue | Create a Case | Owner becomes `Unassigned_Service_Cases` | Pass | Figure B-8 |
+| T-04 | SLA escalation | Leave a case unassigned 4 hours | Escalates; an assigned case does not | Pass (both directions) | Part 5 |
+| T-05 | Stock ledger | Record part usage | Transaction written, stock reduced, low-stock alert fires | Pass | `scripts/apex/test_flow4_stock.apex`; Figures G-7 |
+| T-06 | Quote discount approval | Discount Percent 12, submit | Status → Needs Review, locked, routed to the manager; approve → Approved | Pass | `part5_prove_approval.apex` transcript, D.5 |
+| T-07 | AMC pricing | Price a machine under 2 years old | 6% of sale value, plus repeat-breakdown surcharge | Pass | `part6_test_pricing.apex`; Figure D-4 |
+| T-08 | Health scoring | Simulate an abnormal reading | Score falls to Critical, preventive case raised | Pass | Figures G-6, E-5 |
+| T-09 | Repeat failure | Third breakdown inside 90 days | Machine flagged, Quality Review case opened | Pass | Figures E-6, E-7 |
+| T-10 | Engineer assignment | Press Assign on the board | Highest-scoring available engineer allocated, with reason | Pass | Figure G-8 |
+| T-11 | Nightly batch | Run `MaintenanceBatch` | Completes; health, failures, financials and plans refreshed | Pass | Figure E-4 |
+| T-12 | Security — engineer | Login As the engineer | Own cases only; no AMC tab; financial fields hidden | Pass | Figures C-5, C-6, C-3 |
+| T-13 | Security — sales | Login As Ananya Rao | AMC readable; machine record denied | Pass | Figures C-9, C-10 |
+| T-14 | Security — inventory | Login As Divya Menon | Full CRUD on parts; machine denied | Pass | Figures C-13, C-14 |
+| T-15 | Security — executive | Login As Rohan Gupta | Read everywhere, edit nowhere | Pass | Figure C-15 |
+| T-16 | Dashboard filter | Filter to Gujarat | Every component narrows; count matches SOQL (8) | Pass | Figures H-3, H-5 |
+| T-17 | Bulk, 200 records | Price 200 machines; insert 200 usages | 200 results; ledger correct; no limit breach | Pass | `AMCPricingServiceTest`, `InventoryServiceTest` |
+
+> **Format note.** The template asks for a paired *T-nn input* and *T-nn output* screenshot
+> under each row. The evidence above is a mixture of figures, committed script transcripts
+> and test assertions rather than paired before/after screenshots. Re-shooting the set in
+> that exact format is listed in section 10.
+
+**Apex tests and UAT.** Overall coverage **96%**; lowest class `TriggerHandler` at **76%**
+(above the 75% minimum). Figure F-1 and
+[the full transcript](test-runs/2026-12-03-RunLocalTests.txt) are the evidence. The
+**200-record bulk test passes** in two separate test classes (T-17). A 10-case UAT script
+with video timestamps does not yet exist, because the demo video has not been recorded — the
+twelve-scene runsheet in [`DEMO-RUNSHEET.md`](DEMO-RUNSHEET.md) is the basis for it.
+
+---
+
+## 6. Advantages and Disadvantages
+
+**Advantages**
+
+- **One record tells the whole story.** Opening `EQ-1001` shows the customer, the warranty
+  countdown, the contract, every fault, every part fitted, the current health score and a QR
+  label, on one page. Before this, that answer needed three systems and a phone call.
+- **The business can change the rules without a developer.** Failure thresholds, the 90-day
+  renewal window and the SLA clock live in Custom Metadata and Flow. An administrator edits a
+  threshold in Setup; nothing is deployed.
+- **Every assignment can be defended.** The board scores engineers 40/30/20/10 on skill,
+  availability, location and workload, and shows the reason for each recommendation — so a
+  manager can explain to a customer why that engineer was sent.
+- **Security is provable, not asserted.** Sixteen Login As screenshots plus independent
+  `UserRecordAccess` queries mean each row of the access matrix was demonstrated twice.
+
+**Disadvantages and limitations**
+
+- **IoT readings are simulated.** There is no physical sensor; a button inserts a reading.
+  *Handled by* routing it through the same service a real integration would call, so swapping
+  in a Platform Event changes the source and nothing else.
+- **"Predictive" maintenance is rule-based, not machine learning.** It is predictive in the
+  sense of acting before failure, not of learning from history. *Handled by* saying so
+  plainly rather than overselling it.
+- **The Developer Edition licence ceiling shapes the demo.** Four Salesforce licences, three
+  permanently used. The five personas cannot be active together, which is why the approval
+  demo has the administrator submit and Karan approve. *Handled by* a rotation script and by
+  documenting the constraint instead of hiding it.
+- **A Flow race is possible on the last unit of a part.** Two simultaneous usages could both
+  pass the stock check. *Handled by* noting it; the fix in production is a row lock or moving
+  the check into the Apex stock service.
+- **The QR image comes from a public service**, so the machine code leaves the org in an
+  image URL. Production would bundle a QR library as a static resource.
+- **Several template milestones were never built** — screen flow, record types, duplicate
+  rules, matrix and joined reports, UML, the demo video. Section 10 lists them all rather
+  than leaving an evaluator to discover them.
+
+---
+
+## 7. Future Scope
+
+- **Replace the simulated readings with a real IoT feed** over Platform Events, so the
+  existing health-scoring path runs unchanged on live telemetry.
+- **Predictive scoring that learns**, using Einstein or an external model over the accumulated
+  reading and failure history, instead of fixed thresholds.
+- **A customer portal** on Experience Cloud: log a fault, watch the engineer's ETA, approve a
+  quote and see the machine's service history without phoning anyone.
+- **Field-service scheduling and route optimisation**, so the assignment board proposes not
+  just who but when and in what order.
+- **Payment and messaging integration** — collect AMC renewal payments in-flow, and send
+  WhatsApp or SMS updates when an engineer is dispatched.
+
+---
+
+## 8. Conclusion
+
+EquipCare 360 is a working Salesforce application that follows an industrial machine through
+its entire life: twelve custom objects, ten Flows, an approval process, nineteen production Apex
+classes, three triggers, a nightly batch, six Lightning Web Components, seven permission sets,
+fourteen reports and a nine-component executive dashboard, all deployed and all verified
+against real data. For the business it closes the gap between selling a machine and servicing it — renewals
+are raised automatically, faults reach a qualified engineer with the SLA clock enforced, stock
+falls as parts are fitted, and a failing machine is flagged before the customer complains.
+
+What the build actually taught me is narrower and more useful than the feature list.
+**Deploying a component is not the same as exercising it.** Two of the worst defects in this
+project — an approval process that could never fire and two dashboard components that could
+never render — were both deployed, active, and completely silent about being broken. Neither
+was found by a test. Both were found by *looking at the thing a user would look at*. That
+habit, and the discipline of reading every number back out of the org instead of trusting
+what I thought I had built, is the part I will carry into a Salesforce Developer role.
+
+The project has been tested — 78 Apex tests at 96% coverage, seventeen end-to-end test cases,
+and the security model proved persona by persona — and documented in thirteen part write-ups
+plus this document. Section 10 states honestly what remains undone.
+
+---
+
+## 9. Appendix
+
+**A. Object and field dictionary**
+
+Seventeen objects carry custom fields. Full definitions:
+[`force-app/main/default/objects`](../force-app/main/default/objects).
+
+| Object | Custom fields | Object | Custom fields |
+|---|---|---|---|
+| `Installed_Machine__c` | 18 | `Machine_Reading__c` | 5 |
+| `Service_Visit__c` | 10 | `Machine_Health__c` | 5 |
+| `Engineer_Allocation__c` | 9 | `Inventory_Transaction__c` | 5 |
+| `AMC_Contract__c` | 9 | `Machine_Model__c` | 4 |
+| `Machine_Threshold__mdt` | 7 | `Quote` | 3 |
+| `Spare_Part__c` | 6 | `Opportunity` | 3 |
+| `Engineer_Skill__c` | 6 | `Case` | 3 |
+| `Service_Part_Usage__c` | 5 | `Account` | 2 |
+| `Maintenance_Plan__c` | 5 | | |
+
+**B. Full-size ERD** — [`ERD-EquipCare360.md`](ERD-EquipCare360.md) and Figure 3-1.
+
+**C. Code listings and validation rule formulas** —
+[`force-app/main/default/classes`](../force-app/main/default/classes) (Apex),
+[`flows`](../force-app/main/default/flows) (Flows), and each object's `validationRules`
+folder.
+
+**D. Demo video link and UAT timestamps** — not yet recorded. Script and timings:
+[`DEMO-RUNSHEET.md`](DEMO-RUNSHEET.md).
+
+**E. References** — Salesforce Developer Documentation (Apex Developer Guide, Lightning Web
+Components Developer Guide, SOQL and SOSL Reference, Metadata API Developer Guide); Trailhead
+modules on Data Modeling, Data Security, Flow Builder, Apex Testing and Lightning Web
+Components; Salesforce Help on approval processes, report types and dashboard filters.
+
+---
+
+## 10. Gap register — read this before submitting
+
+Everything in this document that the org does **not** contain, in one place, so nothing is
+discovered by an evaluator first. Ordered by marks at risk.
+
+### Highest value: Epic D has no screenshots at all (12 marks)
+
+Part 5 was built without photographing anything. The automation all works and can be shown in
+the org in minutes. **Capture these eight and the epic goes from thin to complete:**
+
+1. Flow Builder canvas for `RT_Opp_ClosedWon_Create_Machine` (before/after shown in the Start element)
+2. Flow Builder canvas for `RT_Case_After_SLA_Escalation`, with the **scheduled path** visible
+3. A **fault path** connector, and a record in `SF_Log_Flow_Fault`
+4. The Flows list in Setup showing all ten, active
+5. Approval process setup page: entry criteria and the Manager approver
+6. A Quote at Discount Percent 12, **submitted and locked**, status Needs Review
+7. The approval history on that Quote after approval
+8. A validation rule firing on screen, with its error message
+
+### Never built (decide whether to build or declare)
+
+| Milestone | Status | Smallest honest fix |
+|---|---|---|
+| D.3 Screen flow | **None** — all ten Flows are auto-launched | Build one small screen flow (for example, "Log a fault" with two screens), or declare that LWC does this job |
+| B.2 Record types | **None** | Declare: no process in this build forks by record type |
+| B.6 Duplicate and matching rules | **None** | One duplicate rule on Account or `Installed_Machine__c` takes ten minutes |
+| H.1 Matrix and joined reports | **None** — 13 summary, 1 tabular | Convert one existing report to Matrix (region × priority); add one joined report |
+| H.4 Dynamic dashboard | **Not built** | Set the dashboard to "Run as logged-in user" and screenshot it under two users |
+| E.7 UML class diagram | **Not produced** | One diagram of `TriggerHandler` + three subclasses + the service layer |
+| F.1 `System.runAs` tests | **None** | Add one `runAs` test asserting the engineer cannot read an AMC |
+| E.3 Recursion guard / trigger switch | **None** | Add a static `Set<Id>` guard and a bypass flag to `TriggerHandler` |
+| D.1 Validation bypass permission | **None** | Add `$Permission.Bypass_Validation` to one rule |
+| B.3 Path | **Not configured** | Add Path to Case status, or declare it |
+| A.3 Lookup filters | **None** | Add one (for example, Case → Machine limited to active machines) |
+| C.2 Permission set groups | **None** | Group the five persona sets, or declare direct assignment |
+| C.5 Teams and manual sharing | **None** | Declare: sharing rules cover the requirement |
+| E.5 Queueable, Platform Events, callouts | **None** | Declare: nothing in scope needed them |
+| H.2 Cross filters, subscriptions | **None** | One cross filter ("machines without contracts") is quick |
+
+### Missing evidence for things that *do* exist
+
+| Needed | What exists |
+|---|---|
+| B.5 Data loading screenshot | The load is real and the failed-row file is committed — just never photographed |
+| B.6 Storage Usage page | One screenshot from Setup |
+| C.6 Field history tracking | **Six objects, twelve fields are tracked** — needs the Setup screenshot and one History related list |
+| F.3 Debug logs / Flow debug | Logs were used throughout; needs a trace flag, log inspector and Flow debug screenshot |
+| I.2 Second-org test run | Run `sf apex run test` in a second Developer Edition org and screenshot it |
+| Section 5 paired T-nn screenshots | Evidence exists as figures and transcripts, not paired input/output shots |
+
+### Outstanding regardless
+
+- **Demo video** — not recorded. Script, timings and reset are ready.
+- **Personal details** — learner name and ID, batch, trainer, submission date at the top of
+  this document.
+- **Project title** — confirm with your trainer whether EquipCare 360 is accepted, since the
+  template lists four other names.
+
+### Shelf life
+
+Two demo scenes depend on dates. **EQ-1005's older breakdown leaves the 90-day window on
+1 January 2027**, after which the live repeat-failure reveal stops firing. The reset script
+warns when `EQ-1005 breakdowns/90d` reports 1 instead of 2. Regenerate the sample data if you
+are demonstrating after that date.
