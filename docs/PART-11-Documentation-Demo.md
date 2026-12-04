@@ -44,7 +44,7 @@ regions), Service Engineer (own cases and visits only, no financials), Sales Exe
 
 **The scale.** 12 custom objects, 10 Flows, 1 approval process, 14 Apex classes, 4
 triggers, 6 Lightning Web Components, 5 permission sets, 5 custom report types, 14
-reports, 1 dashboard, 12 test classes.
+reports, 2 dashboards, 14 test classes.
 
 ## Step 11.2 — Automation catalogue
 
@@ -97,7 +97,7 @@ Simulate button on the health dashboard — and travel down into **Logic**.
 │  Lightning app "EquipCare 360"                                           │
 │  Machine Timeline · Machine Health Dashboard · Engineer Assignment Board │
 │  Spare Parts Inventory · Machine QR Code · Machine Scanner               │
-│  16 reports · Executive Dashboard                                        │
+│  16 reports · Executive + My Service View dashboards                     │
 └──────────────────────────────────────────────────────────────────────────┘
           │  ▲                                  ▲
           │  └─ Simulate IoT reading ───────────┘

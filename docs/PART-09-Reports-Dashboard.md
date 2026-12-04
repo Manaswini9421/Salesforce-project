@@ -225,5 +225,6 @@ The Gujarat figure of 8 was cross-checked with
 - [x] Fourteen reports built and **verified by running them**, not assumed
 - [x] Both Step 9.3 techniques present: two summary formulas and a bucket field
 - [x] Executive Dashboard with nine components, run as the logged-in user
+- [x] `My Service View` — a second, purpose-built dynamic dashboard (added 4 December 2026); see H.4
 - [x] Folders shared with Executives and Service Managers, not with engineers
 - [x] Region and Machine Model dashboard filters, deployed as metadata

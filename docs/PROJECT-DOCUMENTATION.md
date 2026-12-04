@@ -1425,10 +1425,69 @@ The filtered view is the proof: every component narrows together, and the 8 Guja
 were cross-checked against `SELECT COUNT() FROM Installed_Machine__c WHERE Region__c =
 'Gujarat'`, which also returns 8.
 
-#### H.4 Dynamic dashboard seen by two users
+#### H.4 Dynamic dashboards
 
-**Not built.** The dashboard runs as a fixed user, not as the viewer, and was not captured
-under two different users. See section 10.
+This section used to read *"Not built. The dashboard runs as a fixed user."* **That was
+wrong**, and finding out why is the useful part.
+
+The Executive Dashboard has carried `<dashboardType>LoggedInUser</dashboardType>` since it was
+built. What made it look fixed is that the file *also* carries a `<runningUser>` element,
+two hundred lines further down:
+
+```xml
+<dashboardType>LoggedInUser</dashboardType>   <!-- line 44  -->
+...
+<runningUser>23p61a67f2...@agentforce.com</runningUser>   <!-- line 260 -->
+```
+
+Salesforce writes `runningUser` on retrieve whether or not it is in force; when
+`dashboardType` is `LoggedInUser` it is simply ignored. Reading the tail of the file and not
+the head produced a confident, false claim in this document — and the claim survived because
+nobody opened the dashboard and read its own header back. The org had been saying so the whole
+time:
+
+> *As of 03-Dec-2026, 7:52 pm · **Viewing as PRATHURU MANASWINI***
+
+**A second dashboard, where running as the viewer is the whole point.**
+`EquipCare_360_My_Service_View` was built on 4 December 2026 as a deliberately dynamic
+dashboard: three components — a Metric of machines the viewer can see, a bar chart of their
+open cases by priority, and a table of repeat-failure machines — each scoped by the viewer's
+own sharing rather than by a filter.
+
+**Figure H-9 — the dynamic dashboard, running as the logged-in user**
+
+![Dynamic dashboard](screenshots/part9/9.9-dynamic-dashboard-as-admin.jpg)
+
+The header is the evidence: **"Viewing as PRATHURU MANASWINI"**, not a fixed running user.
+Twenty machines, six High / two Medium / one Low open case, one repeat-failure machine in
+Maharashtra.
+
+*Not captured:* **the same dashboard under a second user.** Not for want of trying — the
+reason is worth recording rather than hiding:
+
+| | |
+|---|---|
+| Salesforce licences | **4 of 4 used** |
+| Active persona users | Karan Malhotra (Service Manager) only |
+| Engineer personas | all deactivated to free seats |
+
+A second screenshot therefore needs a user to be deactivated first, which is a change to the
+org's accounts rather than a documentation task. And a Manager-versus-admin pair would prove
+nothing anyway, which is measurable rather than assumed:
+
+```
+SELECT RecordId, HasReadAccess FROM UserRecordAccess
+WHERE UserId = '005...' (Karan Malhotra) AND RecordId IN (every machine)
+
+→ 20 of 20 readable, 20 of 20 editable
+```
+
+The Service Manager sees the entire fleet, so his dashboard and the administrator's would show
+the same 20. The comparison that would actually demonstrate the mechanism is **engineer versus
+manager**, because `Machines_To_Engineers` shares only the machines an engineer is allocated —
+and that is exactly the pair whose users are deactivated. The mechanism itself is proved
+instead by `SecurityModelTest` in F.1, which asserts the engineer's narrower access in Apex,
+under `System.runAs`, without needing a licence seat at all.
 
 ---
 
@@ -1553,6 +1612,7 @@ five persona users.
 | T-15b | Joined report | Run Machine Service History (Joined) | Three blocks grouped across by machine code, each returning rows | Pass | Figures H-2, H-3 |
 | T-16 | Dashboard filter | Filter to Gujarat | Every component narrows; count matches SOQL (8) | Pass | Figures H-6, H-8 |
 | T-17 | Bulk, 200 records | Price 200 machines; insert 200 usages | 200 results; ledger correct; no limit breach | Pass | `AMCPricingServiceTest`, `InventoryServiceTest` |
+| T-19 | Dynamic dashboard | Open **My Service View** | Header reads "Viewing as <the current user>"; components scoped by the viewer's own sharing, not by a filter | Pass | Figure H-9 |
 | T-18 | Security in Apex, under `System.runAs` | Run as a Service Engineer and as a Sales Executive | Engineer: AMC Contract not accessible and a `WITH USER_MODE` query throws; machine readable but **not** updateable; `Sale_Value__c`, `Profit__c`, `Total_AMC_Revenue__c` invisible. Sales: the identical query is permitted, and `Annual_Fee__c` is readable | Pass (4 tests) | `SecurityModelTest`; Figure F-0; F.1 |
 
 > **Format note.** The template asks for a paired *T-nn input* and *T-nn output* screenshot
@@ -1641,7 +1701,7 @@ was found by a test. Both were found by *looking at the thing a user would look 
 habit, and the discipline of reading every number back out of the org instead of trusting
 what I thought I had built, is the part I will carry into a Salesforce Developer role.
 
-The project has been tested — 83 Apex test runs at 96% coverage, eighteen end-to-end test cases,
+The project has been tested — 83 Apex test runs at 96% coverage, nineteen end-to-end test cases,
 and the security model proved persona by persona — and documented in thirteen part write-ups
 plus this document. Section 10 states honestly what remains undone.
 
@@ -1716,6 +1776,36 @@ that the `Machines_To_Engineers` sharing rule's Edit grant **does not** widen th
 object-level access (it does not, and a test now says so); and the `Annual_Fee__c` field-level
 security defect, closed below.
 
+### Closed: H.4 dynamic dashboard — and the gap that was never a gap
+
+This register listed *"H.4 Dynamic dashboard — Not built"*. It was built. The Executive
+Dashboard has had `<dashboardType>LoggedInUser</dashboardType>` all along; the file also
+carries a `<runningUser>` element two hundred lines lower, which Salesforce writes on retrieve
+and ignores when the type is `LoggedInUser`. Reading the tail of a file instead of the head
+produced a false "not built" that then propagated into H.4 and into this register, and it
+survived because nobody opened the dashboard and read its own header, which says
+**"Viewing as ..."** in plain language. Worse, [Part 9](PART-09-Reports-Dashboard.md) had it
+right the whole time — its own checklist reads *"Executive Dashboard with nine components,
+run as the logged-in user."* The summary document contradicted the part write-up it was
+summarising, and nothing caught it because nothing compares the two.
+
+That is the same lesson this project keeps learning from the other direction. Deploying a
+component is not the same as exercising it — and reading the source is not the same as reading
+the org.
+
+A second dashboard was built anyway, on 4 December 2026, because the Executive Dashboard being
+dynamic is arguably a design accident rather than a decision:
+`EquipCare_360_My_Service_View`, three components, each scoped by the viewer's own sharing.
+See H.4 and Figure H-9.
+
+**Still open, with the reason:** the same dashboard photographed under a *second* user. All
+four Salesforce licences are in use, every engineer persona is deactivated, and the only other
+active user is the Service Manager — who reads all 20 of 20 machines, so his view and the
+administrator's would be identical. The pair that would demonstrate anything is engineer
+versus manager. Freeing a seat is an account change for the project owner to make, not a
+documentation task. The underlying access difference is asserted instead by `SecurityModelTest`
+in F.1, under `System.runAs`.
+
 ### Closed: `Annual_Fee__c` is now readable by Sales
 
 Found by the tests above, decided by the project owner, closed on 4 December 2026.
@@ -1759,7 +1849,6 @@ the screen flow guides someone through creating it.
 |---|---|---|
 | B.2 Record types | **None** | Declare: no process in this build forks by record type |
 | B.6 Duplicate and matching rules | **None** | One duplicate rule on Account or `Installed_Machine__c` takes ten minutes |
-| H.4 Dynamic dashboard | **Not built** | Set the dashboard to "Run as logged-in user" and screenshot it under two users |
 | E.7 UML class diagram | **Not produced** | One diagram of `TriggerHandler` + three subclasses + the service layer |
 | E.3 Recursion guard / trigger switch | **None** | Add a static `Set<Id>` guard and a bypass flag to `TriggerHandler` |
 | D.1 Validation bypass permission | **None** | Add `$Permission.Bypass_Validation` to one rule |
