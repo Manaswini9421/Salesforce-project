@@ -73,7 +73,7 @@ last two rows by design.
 |---|---|---|---|---|
 | **0:00** | Open | App home, architecture diagram | "EquipCare 360 connects sales, contracts, service and machine health in one system." | 0:45 |
 | **0:45** | Machine 360 | **EQ-1001** → QR code → **Timeline** tab | "Every machine carries a QR label and its whole history in one timeline — installation, warranty, contracts, visits, breakdowns." | 1:15 |
-| **2:00** | Warranty → AMC | Warranty end **31 Dec 2026**; the renewal Opportunity the scheduled Flow created; the quote at **₹60,000** | "The system noticed the warranty ending. The price is Apex: ₹10,00,000 × 6% for a machine under two years old." | 1:15 |
+| **2:00** | Warranty → AMC | Warranty end **31 Dec 2026**; the renewal Opportunity the scheduled Flow created; the quote at **₹60,000** | "The system noticed the warranty ending. The price is Apex: 6% of the model's list price of ₹10,00,000 — not the discounted sale value — for a machine under two years old." | 1:15 |
 | **3:15** | Discount | On the quote set **Discount Percent = 12**, Submit for Approval. Status → **Needs Review** | "Above 10% it stops being the sales person's decision." | 1:00 |
 | **4:15** | Approval | **Login As Karan Malhotra**, open the approval, Approve. Status → **Approved** | "The approver is the submitter's Manager field, not a hard-coded user. Change who reports to whom and the routing follows." | 1:15 |
 | **5:30** | Routing | Back as admin. Raise a **Breakdown** on **EQ-1009** → **Engineer Assignment Board** → **Assign** | "The case lands in a queue. The board ranks engineers: 40% skill, 30% availability, 20% location, 10% workload." | 1:30 |

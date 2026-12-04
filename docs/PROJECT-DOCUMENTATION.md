@@ -676,6 +676,13 @@ falls out of the branch instead of being escalated anyway.
 
 **Figure D-10 — a renewal Opportunity the scheduled Flow created, priced by Apex**
 
+The ₹60,000 is 6% of the **machine model's** `Base_Price__c` (₹10,00,000), not 6% of the
+machine's own `Sale_Value__c` (₹9,30,000, the discounted price this customer actually paid).
+Servicing cost tracks what the equipment is, not what it was sold for, so `AMCPricingService`
+reads `Machine_Model__r.Base_Price__c`. Worth saying out loud in the demo, because both
+figures are on screen and they do not agree.
+
+
 ![Renewal opportunity](screenshots/part6/6.5-renewal-opportunity-EQ-1001-60000.jpg)
 
 #### D.5 Approval process
@@ -1318,7 +1325,7 @@ five persona users.
 | T-04 | SLA escalation | Leave a case unassigned 4 hours | Escalates; an assigned case does not | Pass (both directions) | Part 5 |
 | T-05 | Stock ledger | Record part usage | Transaction written, stock reduced, low-stock alert fires | Pass | `scripts/apex/test_flow4_stock.apex`; Figures G-7 |
 | T-06 | Quote discount approval | Discount Percent 12, submit | Status → Needs Review, locked, routed to the manager; approve → Approved | Pass | Figures D-11 to D-14; `part5_prove_approval.apex` transcript |
-| T-07 | AMC pricing | Price a machine under 2 years old | 6% of sale value, plus repeat-breakdown surcharge | Pass | `part6_test_pricing.apex`; Figure D-10 |
+| T-07 | AMC pricing | Price a machine under 2 years old | 6% of the **model's base price**, plus ₹5,000 per repeat breakdown | Pass | `part6_test_pricing.apex`; Figure D-10 |
 | T-08 | Health scoring | Simulate an abnormal reading | Score falls to Critical, preventive case raised | Pass | Figures G-6, E-5 |
 | T-09 | Repeat failure | Third breakdown inside 90 days | Machine flagged, Quality Review case opened | Pass | Figures E-6, E-7 |
 | T-10 | Engineer assignment | Press Assign on the board | Highest-scoring available engineer allocated, with reason | Pass | Figure G-8 |
