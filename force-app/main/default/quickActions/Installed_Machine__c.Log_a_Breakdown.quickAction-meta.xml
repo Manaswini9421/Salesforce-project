@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Launches the SCR_Log_Breakdown screen flow from the machine, so a call handler raises a breakdown without opening the Cases tab and without knowing which fields matter.</description>
+    <flowDefinition>SCR_Log_Breakdown</flowDefinition>
+    <label>Log a Breakdown</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

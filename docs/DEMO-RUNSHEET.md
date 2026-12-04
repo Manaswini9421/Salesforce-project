@@ -76,7 +76,7 @@ last two rows by design.
 | **2:00** | Warranty → AMC | Warranty end **31 Dec 2026**; the renewal Opportunity the scheduled Flow created; the quote at **₹60,000** | "The system noticed the warranty ending. The price is Apex: 6% of the model's list price of ₹10,00,000 — not the discounted sale value — for a machine under two years old." | 1:15 |
 | **3:15** | Discount | On the quote set **Discount Percent = 12**, Submit for Approval. Status → **Needs Review** | "Above 10% it stops being the sales person's decision." | 1:00 |
 | **4:15** | Approval | **Login As Karan Malhotra**, open the approval, Approve. Status → **Approved** | "The approver is the submitter's Manager field, not a hard-coded user. Change who reports to whom and the routing follows." | 1:15 |
-| **5:30** | Routing | Back as admin. Raise a **Breakdown** on **EQ-1009** → **Engineer Assignment Board** → **Assign** | "The case lands in a queue. The board ranks engineers: 40% skill, 30% availability, 20% location, 10% workload." | 1:30 |
+| **5:30** | Routing | Back as admin. On **EQ-1009** press **Log a Breakdown**, pick "Will not start" and "Stopped", submit → **Engineer Assignment Board** → **Assign** | "Nobody types a priority. They say the machine has stopped and the flow decides. The case lands in a queue, and the board ranks engineers: 40% skill, 30% availability, 20% location, 10% workload." | 1:30 |
 | **7:00** | Repeat failure | Show **EQ-1007** already flagged, with its Quality Review case | "Three failures inside 90 days. This one came from the machine's real history." | 0:45 |
 | **7:45** | …fire it live | On **EQ-1005** raise one Breakdown. Flag ticks, Quality Review case appears | "That was its third. The flag and the review case are automatic — and the thresholds are Custom Metadata, so an admin changes them without code." | 1:15 |
 | **9:00** | Health | EQ-1001 **Health** tab → **Normal**, then **Abnormal** | "Simulated IoT reading. The score drops into the red and a Preventive Maintenance case appears." | 1:15 |
@@ -176,7 +176,14 @@ was nowhere on the record to see the pending item or press Approve — the 4:15 
 died in front of the audience. The related list was added to the layout on 4 December 2026 and
 the whole scene was then performed in the UI end to end.
 
-**5. Two reset-checklist lines were wrong.** "1 EQ-1007 breakdown before the demo" — the
+**5. The breakdown is now raised through a screen flow.** `SCR_Log_Breakdown` was built on
+4 December 2026 and the 5:30 scene uses it instead of the New Case form. It costs no extra
+time, it closes the one remaining "never built" milestone worth real marks, and it gives the
+scene a better line: the caller answers *has it stopped?* and the flow derives the Priority
+the SLA rule runs on. If the flow fails live, raise the case from the Cases tab and say what
+it would have done — the routing scene after it is unaffected.
+
+**6. Two reset-checklist lines were wrong.** "1 EQ-1007 breakdown before the demo" — the
 seed loads three. "Engineers' skill records marked available" — ES-0010 is seeded
 unavailable *on purpose*, to make the availability weighting visible on the assignment
 board. Setting it available would quietly flatten the 5:30 scene.

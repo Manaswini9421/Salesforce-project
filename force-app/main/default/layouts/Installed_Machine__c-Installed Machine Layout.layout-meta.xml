@@ -147,6 +147,14 @@
         <fields>Health_Status__c</fields>
         <fields>Warranty_Status__c</fields>
     </miniLayout>
+    <platformActionList>
+        <actionListContext>Record</actionListContext>
+        <platformActionListItems>
+            <actionName>Installed_Machine__c.Log_a_Breakdown</actionName>
+            <actionType>QuickAction</actionType>
+            <sortOrder>0</sortOrder>
+        </platformActionListItems>
+    </platformActionList>
     <relatedLists>
         <fields>NAME</fields>
         <fields>Visit_Date__c</fields>

@@ -590,9 +590,11 @@ administrators too. See section 10.
 
 **Seven**, each with its before/after choice made for a reason.
 
-**Figure D-3 — all ten Flows in Setup, every one Active**
+**Figure D-3 — all eleven Flows in Setup, every one Active**
 
-![Flows list](screenshots/part5/5.1-all-ten-flows-active.jpg)
+Ten auto-launched and one screen flow, all Unmanaged, all Active.
+
+![Flows list](screenshots/part5/5.1-all-eleven-flows-active.jpg)
 
 | Flow | When | What it does | Why that timing |
 |---|---|---|---|
@@ -644,10 +646,60 @@ One Start element and one action. Every fault path in the project ends here.
 
 #### D.3 Screen flow
 
-**Not built.** All ten Flows are `AutoLaunchedFlow`; there is no screen flow in the org. The
-interactive work a screen flow would normally do is done by Lightning Web Components instead
-(Epic G), which is a defensible architectural choice but does not satisfy this milestone as
-written. See section 10.
+`SCR_Log_Breakdown` — guided breakdown intake, launched from an Installed Machine by the
+**Log a Breakdown** quick action.
+
+The problem it solves is a real one in this domain. Raising a breakdown correctly means
+knowing that `Type` must be `Breakdown` or the routing never reads the machine, that
+`Priority` drives the four-hour SLA, and that the machine and its account both have to be
+stamped. A call handler taking a phone call from a factory floor knows none of that, and the
+Cases tab does not teach it. So the flow asks two questions in the caller's own words and
+derives the rest.
+
+| Element | What it does |
+|---|---|
+| Get Records — Get Machine | Reads the machine from the `recordId` the quick action passes in |
+| Decision — Machine Found | If the record cannot be read, a screen says so plainly and **nothing is created** |
+| Screen — Describe The Fault | Shows the machine's code, type, region, warranty and health as context, then asks **"What is it doing?"** (six symptoms) and **"How bad is it right now?"** (three states), plus a required free-text box |
+| Decision — How Bad Is It | Stopped → **High**, Degraded → **Medium**, Intermittent → **Low** |
+| Create Records — Create Case | Type `Breakdown`, Origin `Phone`, Status `New`, subject built by formula, machine and account stamped from the lookup |
+| Get Records — Get Case | Re-reads the new Case to get its auto-number |
+| Screen — Breakdown Logged | Names the case number and priority, and says what happens next |
+
+**The severity question is the point.** The caller is never asked to choose a Priority. They
+are asked whether the machine has stopped, which is something they can actually see, and the
+Decision turns that into the Priority the SLA rule depends on. A dropdown labelled "Priority"
+would have pushed an internal convention onto someone who has no way to judge it.
+
+Both record elements carry **fault paths into `SF_Log_Flow_Fault`**, the same subflow every
+other Flow uses, so a failure here emails the administrator rather than showing a raw error.
+
+**Figure D-15 — the screen flow in Flow Builder**
+
+![Screen flow canvas](screenshots/part5/5.12-screen-flow-canvas.jpg)
+
+**Figure D-16 — the first screen, with live machine context**
+
+![Describe the fault](screenshots/part5/5.10-screen-flow-describe-the-fault.jpg)
+
+**Figure D-17 — the confirmation screen**
+
+![Breakdown logged](screenshots/part5/5.11-screen-flow-confirmation-case-logged.jpg)
+
+Proved end to end on **EQ-1020** on 4 December 2026. The run produced Case **00001056**:
+
+```
+Subject   Breakdown: Abnormal noise or vibration - EQ-1020
+Type      Breakdown          Priority  High        (from "Stopped", not typed)
+Status    New                Origin    Phone
+Owner     Unassigned Service Cases     (set by RT_Case_Before_Assign_Queue)
+Account   Saurashtra Foods             Machine   EQ-1020
+```
+
+The owner is the queue, which means the screen flow handed off cleanly to the existing
+record-triggered automation: the Case is now inside the same four-hour SLA path as one raised
+any other way. That is the test worth running on a screen flow — not whether it saves a
+record, but whether what it saves behaves like every other record of its kind.
 
 #### D.4 Scheduled Flows and scheduled paths
 
@@ -1325,6 +1377,7 @@ five persona users.
 | T-04 | SLA escalation | Leave a case unassigned 4 hours | Escalates; an assigned case does not | Pass (both directions) | Part 5 |
 | T-05 | Stock ledger | Record part usage | Transaction written, stock reduced, low-stock alert fires | Pass | `scripts/apex/test_flow4_stock.apex`; Figures G-7 |
 | T-06 | Quote discount approval | Discount Percent 12, submit | Status → Needs Review, locked, routed to the manager; approve → Approved | Pass | Figures D-11 to D-14; `part5_prove_approval.apex` transcript |
+| T-06a | Screen flow intake | Launch **Log a Breakdown** on EQ-1020, pick "Abnormal noise", "Stopped", describe it | Case created, Type Breakdown, Priority **High** derived from severity, owner = Unassigned Service Cases queue, machine and account stamped | Pass | Case 00001056; Figures D-15 to D-17 |
 | T-07 | AMC pricing | Price a machine under 2 years old | 6% of the **model's base price**, plus ₹5,000 per repeat breakdown | Pass | `part6_test_pricing.apex`; Figure D-10 |
 | T-08 | Health scoring | Simulate an abnormal reading | Score falls to Critical, preventive case raised | Pass | Figures G-6, E-5 |
 | T-09 | Repeat failure | Third breakdown inside 90 days | Machine flagged, Quality Review case opened | Pass | Figures E-6, E-7 |
@@ -1384,7 +1437,7 @@ twelve-scene runsheet in [`DEMO-RUNSHEET.md`](DEMO-RUNSHEET.md) is the basis for
   the check into the Apex stock service.
 - **The QR image comes from a public service**, so the machine code leaves the org in an
   image URL. Production would bundle a QR library as a static resource.
-- **Several template milestones were never built** — screen flow, record types, duplicate
+- **Several template milestones were never built** — record types, duplicate
   rules, matrix and joined reports, UML, the demo video. Section 10 lists them all rather
   than leaving an evaluator to discover them.
 
@@ -1408,7 +1461,7 @@ twelve-scene runsheet in [`DEMO-RUNSHEET.md`](DEMO-RUNSHEET.md) is the basis for
 ## 8. Conclusion
 
 EquipCare 360 is a working Salesforce application that follows an industrial machine through
-its entire life: twelve custom objects, ten Flows, an approval process, nineteen production Apex
+its entire life: twelve custom objects, eleven Flows, an approval process, nineteen production Apex
 classes, three triggers, a nightly batch, six Lightning Web Components, seven permission sets,
 fourteen reports and a nine-component executive dashboard, all deployed and all verified
 against real data. For the business it closes the gap between selling a machine and servicing it — renewals
@@ -1486,11 +1539,22 @@ Two things were fixed rather than photographed while capturing them:
   `SF_Log_Flow_Fault` is a reusable **subflow** that emails the administrator. The claim was
   corrected in D.2 and F.3.
 
+### Closed: D.3 screen flow (was the largest "never built" item)
+
+`SCR_Log_Breakdown` was built, deployed, activated and run end to end on 4 December 2026 —
+see D.3 and Figures D-15 to D-17. It is reachable from the **Log a Breakdown** quick action on
+any Installed Machine, and the Case it creates lands in the Unassigned Service Cases queue
+like any other, so it inherits the existing SLA and repeat-failure automation rather than
+sitting beside it.
+
+This also removes the weakest argument in the document: that LWC did the screen flow's job.
+Both now exist, and they do different things — the components read and act on existing data,
+the screen flow guides someone through creating it.
+
 ### Never built (decide whether to build or declare)
 
 | Milestone | Status | Smallest honest fix |
 |---|---|---|
-| D.3 Screen flow | **None** — all ten Flows are auto-launched | Build one small screen flow (for example, "Log a fault" with two screens), or declare that LWC does this job |
 | B.2 Record types | **None** | Declare: no process in this build forks by record type |
 | B.6 Duplicate and matching rules | **None** | One duplicate rule on Account or `Installed_Machine__c` takes ten minutes |
 | H.1 Matrix and joined reports | **None** — 13 summary, 1 tabular | Convert one existing report to Matrix (region × priority); add one joined report |
