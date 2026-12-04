@@ -102,7 +102,7 @@ written in.
 - [x] Login As **screenshots for all five personas**, each costing a licence rotation and a fresh sign-in
 
 ### Analytics and testing
-- [x] 14 reports (the guide asks for nine) and one dashboard with nine components
+- [x] 16 reports (the guide asks for nine), including one matrix and one joined, and one dashboard with nine components
 - [x] The dashboard's **Region** and **Machine Model** filters, deployed as metadata
 - [x] Coverage above 90% — **96%**, 78 tests, all passing; transcript and Setup screenshot committed
 - [x] Dashboard and reports **opened and photographed**, filters shown narrowing the numbers

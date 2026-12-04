@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Installed_Machine__c.Cases__r$CaseNumber</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Cases__r$Type</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c$Machine_Code__c</field>
+    </columns>
+    <columns>
+        <field>Installed_Machine__c.Cases__r$Status</field>
+    </columns>
+    <description>Where the urgent work is, not just how much there is. Region runs down and Priority across, so one row says whether a region generates High-priority breakdowns or routine work. Region is a formula field: SOQL will not GROUP BY one, reports will.</description>
+    <format>Matrix</format>
+    <groupingsAcross>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c.Cases__r$Priority</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsAcross>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Installed_Machine__c$Region__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Service Demand - Region by Priority</name>
+    <reportType>Machines_with_Cases__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <timeFrameFilter>
+        <dateColumn>Installed_Machine__c$Commissioning_Date__c</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

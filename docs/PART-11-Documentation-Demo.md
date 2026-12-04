@@ -97,7 +97,7 @@ Simulate button on the health dashboard — and travel down into **Logic**.
 │  Lightning app "EquipCare 360"                                           │
 │  Machine Timeline · Machine Health Dashboard · Engineer Assignment Board │
 │  Spare Parts Inventory · Machine QR Code · Machine Scanner               │
-│  14 reports · Executive Dashboard                                        │
+│  16 reports · Executive Dashboard                                        │
 └──────────────────────────────────────────────────────────────────────────┘
           │  ▲                                  ▲
           │  └─ Simulate IoT reading ───────────┘

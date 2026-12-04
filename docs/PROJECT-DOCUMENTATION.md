@@ -1190,7 +1190,7 @@ high without the controller tests doing the heavy lifting.
 `Machines_with_AMC_Contracts`, `Machines_with_Cases`, `Machines_with_Health`,
 `Machines_with_Service_Visits`, `Service_Visits_with_Parts`.
 
-**Fourteen reports** (the brief asked for nine), each answering a stated business question:
+**Sixteen reports** (the brief asked for nine), each answering a stated business question:
 
 | Report | Business question | Format |
 |---|---|---|
@@ -1208,15 +1208,67 @@ high without the controller tests doing the heavy lifting.
 | `Machine_Profitability_Revenue_vs_Cost` | Which machines actually make money? | Summary |
 | `Engineer_Performance_and_First_Time_Fix_Rate` | Who fixes it first time? | Summary |
 | `Spare_Parts_Consumption_and_Low_Stock` | What are we running out of? | Tabular |
+| `Service_Demand_Region_by_Priority` | Where is the urgent work concentrated? | **Matrix** |
+| `Machine_Service_History_Joined` | What is this machine's whole history? | **Joined** |
 
-*Not built:* **no matrix report and no joined report** — thirteen summary and one tabular.
-See section 10.
+Thirteen summary, one tabular, one matrix, one joined.
 
-**Figure H-1 — Open Service Cases by Priority**
+**The matrix answers a question a summary report cannot.** `Open_Service_Cases_by_Priority`
+already says *how much* work there is. It cannot say *where*, because a summary report groups
+in one direction only — adding Region underneath Priority gives a nested list, not a
+comparison. The matrix puts Region down and Priority across, so one row reads as a sentence:
+Maharashtra has four High-priority cases against Gujarat's and Rajasthan's two each, out of
+seven, four and four. That is a staffing decision, and it is invisible in a list.
+
+Region is a **formula field** (`TEXT(Customer__r.Region__c)`). SOQL refuses to `GROUP BY` a
+formula — this project hit that exact error while checking the data. The report engine groups
+on it without complaint, which is a real reason to reach for a report rather than an
+aggregate query.
+
+**Figure H-1 — the matrix report**
+
+![Matrix report](screenshots/part9/9.6-matrix-report-region-by-priority.jpg)
+
+**The joined report puts three report types on one page.** `Machines_with_Cases`,
+`Machines_with_Service_Visits` and `Machines_with_AMC_Contracts` all share `Installed_Machine__c`,
+which is what makes them joinable, and the blocks are grouped across by **Machine Code**. The
+result is the machine-history view the Timeline tab gives for one machine, but for the whole
+fleet at once: EQ-1007's four cases sit on the same row band as its visits and its contract.
+
+**Figure H-2 — the joined report, Cases block**
+
+![Joined report](screenshots/part9/9.7-joined-report-cases-block.jpg)
+
+**Figure H-3 — two blocks side by side**
+
+Scrolling right brings the Service Visits block alongside the Cases block, still aligned on
+the same machine. EQ-1009's three cases and its visit SV-00004 line up on one band.
+
+![Joined report two blocks](screenshots/part9/9.8-joined-report-two-blocks-side-by-side.jpg)
+
+> **A finding, and a trap worth knowing.** The matrix report deployed cleanly, was Active, and
+> returned **nothing**. No error. A `Report` deployed without an explicit `<timeFrameFilter>`
+> does not get "All Time" — it silently defaults to **Current FQ** on whatever date column the
+> report type offers, here the machine's Commissioning Date. Fifteen records became zero. The
+> fix is to state the filter:
+>
+> ```xml
+> <timeFrameFilter>
+>     <dateColumn>Installed_Machine__c$Commissioning_Date__c</dateColumn>
+>     <interval>INTERVAL_CUSTOM</interval>
+> </timeFrameFilter>
+> ```
+>
+> Salesforce's own report builder warns about this in the empty-preview message — "Set the
+> Commissioning Date filter to All Time" — but a metadata deploy says nothing at all. The same
+> default bites every block of a joined report separately, along with a **Show Me: My installed
+> machines** scope filter: six filters to change by hand for three blocks.
+
+**Figure H-4 — Open Service Cases by Priority**
 
 ![Open cases by priority](screenshots/part9/9.4-report-open-cases-by-priority.jpg)
 
-**Figure H-2 — AMC Revenue by Region**
+**Figure H-5 — AMC Revenue by Region**
 
 ![AMC revenue by region](screenshots/part9/9.5-report-amc-revenue-by-region.jpg)
 
@@ -1247,15 +1299,15 @@ See section 10.
 `dashboardFilters` on the dashboard, so a component that cannot carry a filter simply has
 fewer entries and the filter skips it.
 
-**Figure H-3 — the dashboard, all regions**
+**Figure H-6 — the dashboard, all regions**
 
 ![Dashboard all regions](screenshots/part9/9.1-executive-dashboard-all-regions.jpg)
 
-**Figure H-4 — the Region filter**
+**Figure H-7 — the Region filter**
 
 ![Region filter options](screenshots/part9/9.2-region-filter-options.jpg)
 
-**Figure H-5 — the same dashboard filtered to Gujarat**
+**Figure H-8 — the same dashboard filtered to Gujarat**
 
 ![Dashboard Gujarat](screenshots/part9/9.3-dashboard-filtered-gujarat.jpg)
 
@@ -1387,7 +1439,9 @@ five persona users.
 | T-13 | Security — sales | Login As Ananya Rao | AMC readable; machine record denied | Pass | Figures C-9, C-10 |
 | T-14 | Security — inventory | Login As Divya Menon | Full CRUD on parts; machine denied | Pass | Figures C-13, C-14 |
 | T-15 | Security — executive | Login As Rohan Gupta | Read everywhere, edit nowhere | Pass | Figure C-15 |
-| T-16 | Dashboard filter | Filter to Gujarat | Every component narrows; count matches SOQL (8) | Pass | Figures H-3, H-5 |
+| T-15a | Matrix report | Run Service Demand - Region by Priority | 3 regions down, 3 priorities across, 15 records; Maharashtra 4 High | Pass | Figure H-1 |
+| T-15b | Joined report | Run Machine Service History (Joined) | Three blocks grouped across by machine code, each returning rows | Pass | Figures H-2, H-3 |
+| T-16 | Dashboard filter | Filter to Gujarat | Every component narrows; count matches SOQL (8) | Pass | Figures H-6, H-8 |
 | T-17 | Bulk, 200 records | Price 200 machines; insert 200 usages | 200 results; ledger correct; no limit breach | Pass | `AMCPricingServiceTest`, `InventoryServiceTest` |
 
 > **Format note.** The template asks for a paired *T-nn input* and *T-nn output* screenshot
@@ -1463,7 +1517,7 @@ twelve-scene runsheet in [`DEMO-RUNSHEET.md`](DEMO-RUNSHEET.md) is the basis for
 EquipCare 360 is a working Salesforce application that follows an industrial machine through
 its entire life: twelve custom objects, eleven Flows, an approval process, nineteen production Apex
 classes, three triggers, a nightly batch, six Lightning Web Components, seven permission sets,
-fourteen reports and a nine-component executive dashboard, all deployed and all verified
+sixteen reports and a nine-component executive dashboard, all deployed and all verified
 against real data. For the business it closes the gap between selling a machine and servicing it — renewals
 are raised automatically, faults reach a qualified engineer with the SLA clock enforced, stock
 falls as parts are fitted, and a failing machine is flagged before the customer complains.
@@ -1539,6 +1593,18 @@ Two things were fixed rather than photographed while capturing them:
   `SF_Log_Flow_Fault` is a reusable **subflow** that emails the administrator. The claim was
   corrected in D.2 and F.3.
 
+### Closed: H.1 matrix and joined reports
+
+Both built on 4 December 2026 and both return data — see H.1 and Figures H-1 to H-3.
+`Service_Demand_Region_by_Priority` is a matrix, Region down by Priority across;
+`Machine_Service_History_Joined` is a three-block joined report on the shared
+`Installed_Machine__c` object, grouped across blocks by machine code.
+
+The joined report was built in the report builder rather than hand-written, because the
+`MultiBlock` metadata shape is not what it looks like: blocks are `<block>` elements with a
+`blockId` of `B0`/`B1`/`B2` and a `joinTable` naming the shared object, not the `<reportBlocks>`
+the name suggests. It was retrieved into source afterwards, so the repository has it.
+
 ### Closed: D.3 screen flow (was the largest "never built" item)
 
 `SCR_Log_Breakdown` was built, deployed, activated and run end to end on 4 December 2026 —
@@ -1557,7 +1623,6 @@ the screen flow guides someone through creating it.
 |---|---|---|
 | B.2 Record types | **None** | Declare: no process in this build forks by record type |
 | B.6 Duplicate and matching rules | **None** | One duplicate rule on Account or `Installed_Machine__c` takes ten minutes |
-| H.1 Matrix and joined reports | **None** — 13 summary, 1 tabular | Convert one existing report to Matrix (region × priority); add one joined report |
 | H.4 Dynamic dashboard | **Not built** | Set the dashboard to "Run as logged-in user" and screenshot it under two users |
 | E.7 UML class diagram | **Not produced** | One diagram of `TriggerHandler` + three subclasses + the service layer |
 | F.1 `System.runAs` tests | **None** | Add one `runAs` test asserting the engineer cannot read an AMC |
