@@ -104,7 +104,7 @@ written in.
 ### Analytics and testing
 - [x] 16 reports (the guide asks for nine), including one matrix and one joined, and one dashboard with nine components
 - [x] The dashboard's **Region** and **Machine Model** filters, deployed as metadata
-- [x] Coverage above 90% — **96%**, 78 tests, all passing; transcript and Setup screenshot committed
+- [x] Coverage above 90% — **96%**, 83 test runs (including four `System.runAs` security tests), all passing; transcript and Setup screenshot committed
 - [x] Dashboard and reports **opened and photographed**, filters shown narrowing the numbers
 
 ### Presentation

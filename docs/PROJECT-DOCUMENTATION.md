@@ -432,10 +432,16 @@ CSV load, `EquipCare_Demo_Simulation` for the custom permission behind the Simul
 |---|---|---|---|---|---|
 | `Installed_Machine__c` | R | R/W | — | — | R |
 | Financial fields on it | hidden | visible | — | — | visible |
-| `AMC_Contract__c` | — | — | R | — | R |
+| `AMC_Contract__c` | — | R | R | — | R |
 | `Case` | own only | all | — | — | R |
 | `Spare_Part__c` | R | R | — | R/W/C/D | R |
 | Executive Dashboard | — | ✓ | — | — | ✓ |
+
+The Manager row for `AMC_Contract__c` used to read `—`. Writing the `System.runAs` tests in
+F.1 forced a line-by-line reading of the permission sets and that cell was simply wrong:
+`EquipCare_Service_Manager` has had `allowRead` on the object all along. A matrix written from
+intent rather than from the metadata will drift, which is the argument for asserting it in
+Apex instead.
 
 *Not built:* **permission set groups** are not used — seven sets assigned directly. See
 section 10.
@@ -457,6 +463,20 @@ machine, not know what the customer paid.
 
 Two screenshots of one record under two users is the clearest proof field-level security can
 offer, and it is worth presenting as a pair.
+
+**An open question on `AMC_Contract__c.Annual_Fee__c`.** Writing the control test in F.1 turned
+up an asymmetry nobody had noticed. The Sales Executive reads the AMC Contract object and every
+field the renewal workflow touches — `Status__c`, `Days_Remaining__c`, `Renewal_Priority_Score__c`
+— but **not** `Annual_Fee__c`. The Service Manager and the Executive both read it. Sales
+meanwhile reads `Opportunity.Amount` and `Quote.Proposed_Amount__c`: the same money, one step
+downstream, on the renewal Opportunity that is priced from this very fee. Hiding the fee from
+the person who renews the contract looks like an oversight rather than a policy.
+
+It is left as it stands, deliberately. Widening who can see a price is a decision for the
+project owner, not something a test should quietly change. Instead the current behaviour is
+**pinned** by `SecurityModelTest.salesExecutiveCannotReadTheAnnualFee_underReview`, which
+asserts today's state and says in its own comment that it should be deleted if the field is
+opened up. The failing test is then the notification that the decision was made.
 
 #### C.4 Org-wide defaults and role hierarchy
 
@@ -1012,7 +1032,7 @@ visible in the source, but no UML diagram exists. See section 10.
 #### F.1 Test data factory and test classes
 
 **`TestDataFactory.cls`** builds accounts, models, machines, parts, readings and visits so no
-test depends on org data. **Thirteen test classes, 78 tests, all passing.**
+test depends on org data. **Fourteen test classes, 82 assertions plus one setup method — 83 test runs, all passing.**
 
 - **Positive:** `AMCPricingServiceTest` asserts the pricing tier and fee for a machine under
   two years old.
@@ -1020,15 +1040,73 @@ test depends on org data. **Thirteen test classes, 78 tests, all passing.**
   what is available.
 - **Bulk (200):** `AMCPricingServiceTest` prices 200 machines in one transaction;
   `InventoryServiceTest` inserts 200 usage records and asserts the ledger.
+- **Security, under `System.runAs`:** `SecurityModelTest` — four tests, below.
 
-*Not built:* **no test uses `System.runAs`.** Security is proved by Login As and by
-`UserRecordAccess` queries rather than in Apex. The template asks for `runAs` tests
-specifically. See section 10.
+##### The security model, asserted rather than described
+
+Epic C claims that a Service Engineer can open the machine they are sent to but cannot see
+what it cost or what the customer pays to have it maintained. Until `SecurityModelTest.cls`
+existed, that claim was only ever checked by hand — by logging in as a persona and looking,
+which proves it on the day and proves nothing the morning after someone edits a permission
+set. Every assertion in the class runs inside `System.runAs`, so a careless edit now breaks
+the build instead of leaking money figures to the field.
+
+**What is actually being tested, and why it is not a plain SOQL query.** Apex runs in system
+mode by default, so `[SELECT Id FROM AMC_Contract__c]` would happily hand an engineer every
+contract in the org and prove nothing at all. The tests therefore go through the describe
+layer (`Schema.sObjectType.X.isAccessible()`, `fields.getMap().get(f).getDescribe()`) and
+through **`WITH USER_MODE`**, which makes a query obey the running user's permissions. Those
+are the mechanisms the LWC controllers and the Flows actually rely on, so those are the ones
+worth asserting.
+
+| Test | What it pins down |
+|---|---|
+| `engineerCannotReadAMCContracts` | `AMC_Contract__c` is not accessible to an engineer, and a `WITH USER_MODE` query against it throws `System.QueryException` rather than returning rows |
+| `engineerSeesTheMachineButNotWhatItCost` | The machine **is** accessible, is **not** updateable, and `Sale_Value__c`, `Profit__c` and `Total_AMC_Revenue__c` are all invisible |
+| `salesExecutiveCanReadAMCContracts` | The control: the identical user-mode query that is refused for an engineer *runs* for Sales |
+| `salesExecutiveCannotReadTheAnnualFee_underReview` | Pins the open FLS question described in C.3 |
+
+**Two findings came out of writing it.**
+
+> **The sharing rule does not widen object access, and nothing had checked that.**
+> `Machines_To_Engineers` grants **Edit** on the machine, which it must: `Service_Visit__c`
+> and `Machine_Reading__c` are Master-Detail children and inherit the parent's record access,
+> so an engineer who could only Read the machine could not log a visit against it. The rule's
+> own description says as much. What no one had verified is that the *object* permission stays
+> read-only, so the engineer still cannot edit the machine itself. Record-level access must
+> not widen object-level access; `Assert.isFalse(...isUpdateable())` is now the thing that
+> says so.
+
+> **A control test that asserts a row count asserts the wrong thing.** The first version of
+> `salesExecutiveCanReadAMCContracts` expected one row and got zero. That is correct
+> behaviour: `AMC_Contract__c` is Private, the `AMC_To_Sales` rule shares to the Sales
+> Executive **role**, and a test user created by `TestDataFactory` has no role. Object access
+> said yes; record access said nothing-for-you. Asserting a row count would have been
+> asserting the test user's rolelessness. The assertion that carries meaning is that the
+> query **is permitted at all** — because for the engineer the identical statement throws.
+
+**`@TestSetup` is load-bearing here.** Both persona users are created in the setup method on
+purpose: a permission set assigned in the same transaction as the `runAs` is not reliably in
+force. Setup data is committed before any test method runs, so by the time `runAs` executes
+the assignment is real. `TestDataFactory.createUser` already wrapped the User and
+`PermissionSetAssignment` inserts in their own `System.runAs` block to dodge
+`MIXED_DML_OPERATION` — it had simply never been called by a single test until now.
 
 #### F.2 Test results and code coverage
 
-**Overall org coverage 96%** against a required 85%. 78 tests, 100% pass rate, 42.9 seconds.
-Full transcript: [`docs/test-runs/2026-12-03-RunLocalTests.txt`](test-runs/2026-12-03-RunLocalTests.txt).
+**Overall org coverage 96%** against a required 85%. 83 tests, 100% pass rate, 40.2 seconds.
+Full transcript: [`docs/test-runs/2026-12-04-RunLocalTests.txt`](test-runs/2026-12-04-RunLocalTests.txt)
+(the earlier 78-test run is kept at
+[`2026-12-03-RunLocalTests.txt`](test-runs/2026-12-03-RunLocalTests.txt)).
+
+**Figure F-0 — every test class green, `SecurityModelTest` among them**
+
+![All test classes passed](screenshots/part10/10.2-security-tests-all-classes-passed.jpg)
+
+The count moved from 78 to 83 because Salesforce counts a `@TestSetup` method as a test run:
+four new assertions plus `SecurityModelTest.setUp`. Coverage stayed at 96%, and that is the
+honest reading — `SecurityModelTest` asserts permissions rather than exercising Apex, so it
+covers no new lines and no coverage gain should be claimed for it.
 
 | Class | Coverage |
 |---|---|
@@ -1343,7 +1421,7 @@ reimplementing it.
 Repository: `https://github.com/Manaswini9421/Salesforce-project`, with a README mapping all
 thirteen parts, and one commit per part carrying its findings in the message.
 
-*Not done:* **the Apex test run in a second org.** All 78 tests pass in the development org;
+*Not done:* **the Apex test run in a second org.** All 83 tests pass in the development org;
 they have not been run anywhere else. See section 10.
 
 #### I.3 Demo video
@@ -1443,6 +1521,7 @@ five persona users.
 | T-15b | Joined report | Run Machine Service History (Joined) | Three blocks grouped across by machine code, each returning rows | Pass | Figures H-2, H-3 |
 | T-16 | Dashboard filter | Filter to Gujarat | Every component narrows; count matches SOQL (8) | Pass | Figures H-6, H-8 |
 | T-17 | Bulk, 200 records | Price 200 machines; insert 200 usages | 200 results; ledger correct; no limit breach | Pass | `AMCPricingServiceTest`, `InventoryServiceTest` |
+| T-18 | Security in Apex, under `System.runAs` | Run as a Service Engineer and as a Sales Executive | Engineer: AMC Contract not accessible and a `WITH USER_MODE` query throws; machine readable but **not** updateable; `Sale_Value__c`, `Profit__c`, `Total_AMC_Revenue__c` invisible. Sales: the identical query is permitted | Pass (4 tests) | `SecurityModelTest`; Figure F-0; F.1 |
 
 > **Format note.** The template asks for a paired *T-nn input* and *T-nn output* screenshot
 > under each row. The evidence above is a mixture of figures, committed script transcripts
@@ -1530,7 +1609,7 @@ was found by a test. Both were found by *looking at the thing a user would look 
 habit, and the discipline of reading every number back out of the org instead of trusting
 what I thought I had built, is the part I will carry into a Salesforce Developer role.
 
-The project has been tested — 78 Apex tests at 96% coverage, seventeen end-to-end test cases,
+The project has been tested — 83 Apex test runs at 96% coverage, eighteen end-to-end test cases,
 and the security model proved persona by persona — and documented in thirteen part write-ups
 plus this document. Section 10 states honestly what remains undone.
 
@@ -1593,6 +1672,29 @@ Two things were fixed rather than photographed while capturing them:
   `SF_Log_Flow_Fault` is a reusable **subflow** that emails the administrator. The claim was
   corrected in D.2 and F.3.
 
+### Closed: F.1 `System.runAs` tests
+
+Written on 4 December 2026 as `SecurityModelTest.cls` — four tests, all under `System.runAs`,
+covering the Service Engineer and the Sales Executive. The suite is now 83 runs at 96%
+coverage. See F.1 for what each one pins down, and Figure F-0.
+
+Writing them turned up three things the hand-checks had missed: the **C.2 access matrix was
+wrong** about the Manager and `AMC_Contract__c` (now corrected); nothing had ever verified
+that the `Machines_To_Engineers` sharing rule's Edit grant **does not** widen the engineer's
+object-level access (it does not, and a test now says so); and the open `Annual_Fee__c`
+question below.
+
+### Open, and a decision for the project owner: `Annual_Fee__c` is hidden from Sales
+
+`EquipCare_Sales_Executive` has `readable=false` on `AMC_Contract__c.Annual_Fee__c`, while
+`EquipCare_Service_Manager` and `EquipCare_Executive` both have it `true` — and Sales already
+reads `Opportunity.Amount` and `Quote.Proposed_Amount__c`, the same figure one step downstream
+on the renewal Opportunity priced from that very fee. It reads like an oversight, not a policy,
+but it is a decision about who sees a price and it has deliberately been left alone rather than
+changed from inside a test. Current behaviour is pinned by
+`SecurityModelTest.salesExecutiveCannotReadTheAnnualFee_underReview`; grant the read and that
+test fails, which is the signal to delete it. Discussed in C.3.
+
 ### Closed: H.1 matrix and joined reports
 
 Both built on 4 December 2026 and both return data — see H.1 and Figures H-1 to H-3.
@@ -1625,7 +1727,6 @@ the screen flow guides someone through creating it.
 | B.6 Duplicate and matching rules | **None** | One duplicate rule on Account or `Installed_Machine__c` takes ten minutes |
 | H.4 Dynamic dashboard | **Not built** | Set the dashboard to "Run as logged-in user" and screenshot it under two users |
 | E.7 UML class diagram | **Not produced** | One diagram of `TriggerHandler` + three subclasses + the service layer |
-| F.1 `System.runAs` tests | **None** | Add one `runAs` test asserting the engineer cannot read an AMC |
 | E.3 Recursion guard / trigger switch | **None** | Add a static `Set<Id>` guard and a bypass flag to `TriggerHandler` |
 | D.1 Validation bypass permission | **None** | Add `$Permission.Bypass_Validation` to one rule |
 | B.3 Path | **Not configured** | Add Path to Case status, or declare it |
