@@ -123,34 +123,37 @@ private class SecurityModelTest {
     }
 
     /**
-     * Writing the control above turned up something nobody had noticed.
+     * The fee the renewal is priced from, readable by the person who does the renewing.
      *
-     * The Sales Executive can read the AMC Contract object, its Status, its Days Remaining
-     * and its Renewal Priority Score - every field the renewal workflow uses - but NOT
-     * Annual_Fee__c. Adding it to the user-mode query made the test fail with "No such
+     * This test is the second half of a story worth keeping. Writing the control above turned
+     * up that the Sales Executive could read the AMC Contract object, its Status, its Days
+     * Remaining and its Renewal Priority Score - every field the renewal workflow uses - but
+     * NOT Annual_Fee__c. Adding it to the user-mode query made the test fail with "No such
      * column 'Annual_Fee__c' on entity 'AMC_Contract__c'", which is what field-level
-     * security looks like from inside Apex.
+     * security looks like from inside Apex. The Manager and the Executive both read it, and
+     * Sales already read the same money one step downstream on the renewal Opportunity priced
+     * from this very fee. It was an oversight, not a policy.
      *
-     * The Service Manager and the Executive both read that field. Sales does not, while
-     * reading Opportunity.Amount and Quote.Proposed_Amount__c - the same money, one step
-     * downstream, on the renewal Opportunity priced from this very fee. That asymmetry
-     * looks like an oversight rather than a policy, but widening who can see a price is a
-     * decision for the project owner, not for a test.
-     *
-     * So this test asserts today's behaviour and says plainly that it is under question.
-     * If the field is opened up to Sales, this test fails and should be deleted - which is
-     * the point of pinning it.
+     * Rather than fix it quietly, the previous version of this test asserted the broken state
+     * and said so in its name. When the project owner granted the read, that test failed - on
+     * purpose - and this one replaced it. It now guards the decision from the other side: hide
+     * the field from Sales again and the build breaks.
      */
     @IsTest
-    static void salesExecutiveCannotReadTheAnnualFee_underReview() {
+    static void salesExecutiveCanReadTheAnnualFee() {
         System.runAs(persona(SALES_LAST_NAME)) {
-            Assert.isFalse(
+            Assert.isTrue(
                 Schema.SObjectType.AMC_Contract__c.fields.getMap()
                     .get('Annual_Fee__c').getDescribe().isAccessible(),
-                'Recording the current state, not endorsing it: Sales cannot read '
-                + 'AMC_Contract__c.Annual_Fee__c, though the Manager and the Executive can '
-                + 'and Sales already reads the same figure on the renewal Opportunity. '
-                + 'See C.3 in the project documentation.');
+                'Sales prices the renewal Opportunity from Annual_Fee__c and must be able to '
+                + 'read it. See C.3 in the project documentation.');
+
+            // The describe says readable; this proves the query compiles and runs under the
+            // running user's permissions, which is the thing the renewal Flow depends on.
+            List<AMC_Contract__c> fees =
+                [SELECT Id, Annual_Fee__c FROM AMC_Contract__c WITH USER_MODE];
+            Assert.isNotNull(fees, 'A user-mode query selecting Annual_Fee__c must be '
+                                   + 'permitted for Sales');
         }
     }
 }

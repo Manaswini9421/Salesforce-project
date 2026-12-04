@@ -464,19 +464,43 @@ machine, not know what the customer paid.
 Two screenshots of one record under two users is the clearest proof field-level security can
 offer, and it is worth presenting as a pair.
 
-**An open question on `AMC_Contract__c.Annual_Fee__c`.** Writing the control test in F.1 turned
-up an asymmetry nobody had noticed. The Sales Executive reads the AMC Contract object and every
-field the renewal workflow touches — `Status__c`, `Days_Remaining__c`, `Renewal_Priority_Score__c`
-— but **not** `Annual_Fee__c`. The Service Manager and the Executive both read it. Sales
-meanwhile reads `Opportunity.Amount` and `Quote.Proposed_Amount__c`: the same money, one step
-downstream, on the renewal Opportunity that is priced from this very fee. Hiding the fee from
-the person who renews the contract looks like an oversight rather than a policy.
+**A field-level security defect found, decided and closed: `Annual_Fee__c`.** Writing the
+control test in F.1 turned up an asymmetry nobody had noticed. The Sales Executive read the
+AMC Contract object and every field the renewal workflow uses — `Status__c`,
+`Days_Remaining__c`, `Renewal_Priority_Score__c` — but **not** `Annual_Fee__c`. The Service
+Manager and the Executive both read it. Sales meanwhile read `Opportunity.Amount` and
+`Quote.Proposed_Amount__c`: the same money, one step downstream, on the renewal Opportunity
+priced from this very fee. Hiding the fee from the person who does the renewing was an
+oversight, not a policy.
 
-It is left as it stands, deliberately. Widening who can see a price is a decision for the
-project owner, not something a test should quietly change. Instead the current behaviour is
-**pinned** by `SecurityModelTest.salesExecutiveCannotReadTheAnnualFee_underReview`, which
-asserts today's state and says in its own comment that it should be deleted if the field is
-opened up. The failing test is then the notification that the decision was made.
+It was not fixed from inside the test. Widening who can see a price is a decision about the
+business, so the broken state was **pinned** instead, by a test named
+`salesExecutiveCannotReadTheAnnualFee_underReview` whose own comment said it should be deleted
+if the field were opened up. The project owner then granted the read, and the pin did exactly
+what a pin is for: it **failed**, by name, in the next run.
+
+> `SecurityModelTest.salesExecutiveCannotReadTheAnnualFee_underReview  Fail`
+> `System.AssertException: Recording the current state, not endorsing it: Sales cannot read`
+> `AMC_Contract__c.Annual_Fee__c...`
+
+`EquipCare_Sales_Executive` now has `readable=true` and `editable=false` on that field — read,
+not write, since Sales reads the fee to price a renewal and does not set it. Verified against
+the org rather than against the file:
+
+```
+$ sf data query -q "SELECT Field, PermissionsRead, PermissionsEdit FROM FieldPermissions
+                    WHERE Parent.Name='EquipCare_Sales_Executive'
+                    AND Field='AMC_Contract__c.Annual_Fee__c'"
+
+Field                           PermissionsRead  PermissionsEdit
+AMC_Contract__c.Annual_Fee__c   true             false
+```
+
+The failing test was replaced by `salesExecutiveCanReadTheAnnualFee`, which asserts the
+opposite and runs `SELECT Id, Annual_Fee__c FROM AMC_Contract__c WITH USER_MODE` as the Sales
+persona. The guard now points the other way: hide the field from Sales again and the build
+breaks. That round trip — assert the defect, let the decision fail the assertion, then assert
+the decision — is the part of this worth keeping.
 
 #### C.4 Org-wide defaults and role hierarchy
 
@@ -1064,9 +1088,9 @@ worth asserting.
 | `engineerCannotReadAMCContracts` | `AMC_Contract__c` is not accessible to an engineer, and a `WITH USER_MODE` query against it throws `System.QueryException` rather than returning rows |
 | `engineerSeesTheMachineButNotWhatItCost` | The machine **is** accessible, is **not** updateable, and `Sale_Value__c`, `Profit__c` and `Total_AMC_Revenue__c` are all invisible |
 | `salesExecutiveCanReadAMCContracts` | The control: the identical user-mode query that is refused for an engineer *runs* for Sales |
-| `salesExecutiveCannotReadTheAnnualFee_underReview` | Pins the open FLS question described in C.3 |
+| `salesExecutiveCanReadTheAnnualFee` | Sales reads `Annual_Fee__c`, the figure the renewal Opportunity is priced from — see the C.3 story below |
 
-**Two findings came out of writing it.**
+**Three findings came out of writing it**, and the third changed the org.
 
 > **The sharing rule does not widen object access, and nothing had checked that.**
 > `Machines_To_Engineers` grants **Edit** on the machine, which it must: `Service_Visit__c`
@@ -1084,6 +1108,14 @@ worth asserting.
 > said yes; record access said nothing-for-you. Asserting a row count would have been
 > asserting the test user's rolelessness. The assertion that carries meaning is that the
 > query **is permitted at all** — because for the engineer the identical statement throws.
+
+> **A test that pins a defect is how a decision gets made.** The control query would not
+> compile with `Annual_Fee__c` in it: Sales could not read the fee the renewal Opportunity is
+> priced from, while the Manager and the Executive could. Rather than quietly widen a money
+> field from inside a test, the broken state was asserted by a test named
+> `..._underReview`. The project owner granted the read; the pin failed by name in the next
+> run; and it was replaced by `salesExecutiveCanReadTheAnnualFee`, which guards the decision
+> from the other side. Full story and the org read-back in **C.3**.
 
 **`@TestSetup` is load-bearing here.** Both persona users are created in the setup method on
 purpose: a permission set assigned in the same transaction as the `runAs` is not reliably in
@@ -1521,7 +1553,7 @@ five persona users.
 | T-15b | Joined report | Run Machine Service History (Joined) | Three blocks grouped across by machine code, each returning rows | Pass | Figures H-2, H-3 |
 | T-16 | Dashboard filter | Filter to Gujarat | Every component narrows; count matches SOQL (8) | Pass | Figures H-6, H-8 |
 | T-17 | Bulk, 200 records | Price 200 machines; insert 200 usages | 200 results; ledger correct; no limit breach | Pass | `AMCPricingServiceTest`, `InventoryServiceTest` |
-| T-18 | Security in Apex, under `System.runAs` | Run as a Service Engineer and as a Sales Executive | Engineer: AMC Contract not accessible and a `WITH USER_MODE` query throws; machine readable but **not** updateable; `Sale_Value__c`, `Profit__c`, `Total_AMC_Revenue__c` invisible. Sales: the identical query is permitted | Pass (4 tests) | `SecurityModelTest`; Figure F-0; F.1 |
+| T-18 | Security in Apex, under `System.runAs` | Run as a Service Engineer and as a Sales Executive | Engineer: AMC Contract not accessible and a `WITH USER_MODE` query throws; machine readable but **not** updateable; `Sale_Value__c`, `Profit__c`, `Total_AMC_Revenue__c` invisible. Sales: the identical query is permitted, and `Annual_Fee__c` is readable | Pass (4 tests) | `SecurityModelTest`; Figure F-0; F.1 |
 
 > **Format note.** The template asks for a paired *T-nn input* and *T-nn output* screenshot
 > under each row. The evidence above is a mixture of figures, committed script transcripts
@@ -1681,19 +1713,21 @@ coverage. See F.1 for what each one pins down, and Figure F-0.
 Writing them turned up three things the hand-checks had missed: the **C.2 access matrix was
 wrong** about the Manager and `AMC_Contract__c` (now corrected); nothing had ever verified
 that the `Machines_To_Engineers` sharing rule's Edit grant **does not** widen the engineer's
-object-level access (it does not, and a test now says so); and the open `Annual_Fee__c`
-question below.
+object-level access (it does not, and a test now says so); and the `Annual_Fee__c` field-level
+security defect, closed below.
 
-### Open, and a decision for the project owner: `Annual_Fee__c` is hidden from Sales
+### Closed: `Annual_Fee__c` is now readable by Sales
 
-`EquipCare_Sales_Executive` has `readable=false` on `AMC_Contract__c.Annual_Fee__c`, while
-`EquipCare_Service_Manager` and `EquipCare_Executive` both have it `true` — and Sales already
-reads `Opportunity.Amount` and `Quote.Proposed_Amount__c`, the same figure one step downstream
-on the renewal Opportunity priced from that very fee. It reads like an oversight, not a policy,
-but it is a decision about who sees a price and it has deliberately been left alone rather than
-changed from inside a test. Current behaviour is pinned by
-`SecurityModelTest.salesExecutiveCannotReadTheAnnualFee_underReview`; grant the read and that
-test fails, which is the signal to delete it. Discussed in C.3.
+Found by the tests above, decided by the project owner, closed on 4 December 2026.
+`EquipCare_Sales_Executive` had `readable=false` on `AMC_Contract__c.Annual_Fee__c` while the
+Manager and the Executive both had it `true` — and Sales already read the same figure
+downstream on the renewal Opportunity priced from that fee. It now has `readable=true`,
+`editable=false`: Sales reads the fee to price a renewal, and does not set it.
+
+The pinning test `salesExecutiveCannotReadTheAnnualFee_underReview` failed by name once the
+read was granted, which is what it was written to do, and has been replaced by
+`salesExecutiveCanReadTheAnnualFee`. Narrative, the failure transcript and the org read-back
+are in C.3; the finding itself is in F.1.
 
 ### Closed: H.1 matrix and joined reports
 

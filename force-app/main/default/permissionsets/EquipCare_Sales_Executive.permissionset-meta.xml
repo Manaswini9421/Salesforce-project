@@ -22,7 +22,7 @@
     <fieldPermissions>
         <editable>false</editable>
         <field>AMC_Contract__c.Annual_Fee__c</field>
-        <readable>false</readable>
+        <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
         <editable>false</editable>
